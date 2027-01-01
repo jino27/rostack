@@ -1,0 +1,8 @@
+# Exact tool versions for this game. rostack's check script fails if one is missing or different.
+
+[tools]
+rojo = "rojo-rbx/rojo@7.8.1"
+selene = "Kampfkarren/selene@0.33.0"
+stylua = "JohnnyMorganz/StyLua@2.7.0"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.71.0"
+luau = "luau-lang/luau@0.751.0"

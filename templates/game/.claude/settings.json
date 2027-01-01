@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(*.rbxl)",
+      "Edit(*.rbxlx)",
+      "Edit(*.rbxm)",
+      "Edit(*.rbxmx)"
+    ],
+    "ask": [
+      "Bash(*rojo* upload*)",
+      "Bash(*rojo* syncback*)",
+      "Bash(*rojo* plugin install*)",
+      "Bash(*git* push*)",
+      "PowerShell(*rojo* upload*)",
+      "PowerShell(*rojo* syncback*)",
+      "PowerShell(*rojo* plugin install*)",
+      "PowerShell(*git* push*)"
+    ]
+  }
+}

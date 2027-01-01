@@ -1,0 +1,77 @@
+# Source registry
+
+All items checked 2027-01-01. Add new sources here before relying on them.
+
+**Status:** `reviewed`, `transcript_only`, `metadata_only`, `pending_manual_review`, `unavailable`.
+
+- For repositories, `reviewed` means the parts named under "Depth" were read. It never means a full audit.
+- For videos, `reviewed` means sampled frames were seen, and captions were read where they hold speech. It does not mean continuous viewing.
+
+Findings are in `docs/research/03-roblox.md` and `docs/research/03-vfx.md`.
+
+## Local files
+
+Reference only. Keep out of Git and do not publish.
+
+| File | Author | Topic | License | Status | Trust | Knowledge |
+|---|---|---|---|---|---|---|
+| `particle and model kit.rbxm` | Quantack, Antimatter, B1GPIG (kit); textures by others | Particle textures, models | Unclear; the makers say they do not own about 99% of the textures | `reviewed`, offline parse | Four simple scripts; not opened in Studio | `docs/research/01-inventory.md` section 5 |
+| `ui_skill.zip` | Unnamed owner; parts by several authors | Roblox UI skills, icons | Mixed: some MIT and CC0, much with none | `reviewed`, entry files only | Uses `loadstring`; review before running | `docs/research/01-inventory.md` section 5 |
+
+## Repositories
+
+| # | Repository | Topic | License | Commit, date | Status | Depth | Trust | Knowledge |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [lihfolk-cy/v2-vault](https://github.com/lihfolk-cy/v2-vault) | Skills, Obsidian vault | CC BY 4.0; assets proprietary | `43ba05d`, 2026-10-29 | `metadata_only` | File list and hook settings | Hook runs PowerShell with execution policy bypassed | Vault layout to compare in Session 4 |
+| 2 | [RoDesignerAI/roblox-skills](https://github.com/RoDesignerAI/roblox-skills) | 27 Roblox skills | MIT | `5bdca0c`, 2026-12-29 | `metadata_only` | File list and source credits | Promotes a vendor service | Model for crediting sources |
+| 3 | [AntB08/Roblox](https://github.com/AntB08/Roblox/tree/claude/roblox-knowledge-base) | Knowledge base | **None at root; copy nothing** | `0cfb6a7`, 2026-11-06 | `metadata_only` | File list | Mirrors other projects with their own licenses | Pointers to original sources |
+| 4 | [ohzw/roblox-dev-skills](https://github.com/ohzw/roblox-dev-skills) | 3D objects, maps, Open Cloud | MIT | `8488092`, 2026-12-28 | `metadata_only` | README | Uses an older Studio connection in its sample | None for the pilot |
+| 5 | [Frxctured/roblox-vfxmith](https://github.com/Frxctured/roblox-vfxmith) | Roblox VFX. **The user's named VFX system** | MIT; pack, gallery and asset ids excluded | `593834d`, 2026-12-24 | `reviewed` | Listed in `03-vfx.md` section 2 | Open about past backdoors; measurements are its own | `03-vfx.md` |
+| 6 | [adnvli/vfxskill](https://github.com/adnvli/vfxskill) | VFX and animation | MIT | `f17b9a6`, 2026-10-18 | `reviewed` | Main skill and camera guide only | Values measured by its author; uploads are permanent | Camera and capture notes |
+| 7 | [Willikk/Roblox](https://github.com/Willikk/Roblox) | Mesh VFX, R6 animation | **None; ideas only, copy nothing** | `c77902e`, 2026-09-28 | `reviewed` | VFX skill page only | Small, new project | Effect replication and camera pitfalls |
+| 8 | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | Blender | MIT | `b41afe2`, 2026-12-30 | `metadata_only` | Start of README | Not Roblox-specific | None for the pilot |
+| 9 | [kanaworksai-hue/effekseer-vfx-skill](https://github.com/kanaworksai-hue/effekseer-vfx-skill) | VFX for Godot and Unity | MIT, with notices | `ffed40b`, 2026-12-28 | `reviewed` | Review skill only | Not for Roblox | Independent frame review |
+| 10 | [Roblox/roblox-studio-agent-plugin](https://github.com/Roblox/roblox-studio-agent-plugin) | Official Studio connection | MIT | `57d7204`, 2026-11-09 | `reviewed` | README and security notes | Official | Read-only and changing tool lists |
+| 11 | [EL4CTEO/roblox-skills](https://github.com/EL4CTEO/roblox-skills) | 23 Roblox skills | MIT | `1cf65e4`, 2026-12-22 | `reviewed` | Studio MCP and testing skills, in part | Says its examples are type-checked | MCP loop, test options |
+| 12 | [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) | 23 short skills, benchmark | MIT | `df19f25`, 2026-12-02 | `reviewed` | Studio MCP, animation and camera skills, in part; README | Benchmark and field notes are its own | MCP traps, animation replication |
+| 13 | [cursor/plugins, pstack](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack) | Agent workflows | MIT, Lauren Tan | `6806285`, 2026-12-31 | `reviewed` | Listed in `02-pstack.md` section 9 | No published results | `docs/research/02-pstack.md` |
+
+## Official documentation
+
+| Source | Topic | License | Version | Status | Trust | Knowledge |
+|---|---|---|---|---|---|---|
+| [Roblox/creator-docs](https://github.com/Roblox/creator-docs) | Engine and Studio docs | CC BY 4.0 for docs text, as reported by another repository; not checked here | `589c6d4`, 2026-12-31 | `reviewed`, pilot pages only | Primary | `03-roblox.md` sections 2 to 5 |
+| [Rojo changelog and source](https://github.com/rojo-rbx/rojo) | Sync and deletion rules | Not checked | Read from `master`; latest release 7.8.1 | `reviewed`, in part | Primary | `03-roblox.md` section 5 |
+| [Claude Code docs](https://code.claude.com/docs/en/skills) | Skills and plugins | Not checked | Read 2027-01-01 | `reviewed`, through a summarizing reader | Primary | `02-pstack.md` |
+| [Studio testing APIs announcement](https://devforum.roblox.com/t/new-studio-testing-apis-and-assistant-improvements/4657854) | Multi-client tests | Not checked | 2026-05-28 | `reviewed`, through a summarizing reader | Roblox staff post | `03-roblox.md` section 4 |
+
+## Videos
+
+Creators keep their rights, so use these for study only. Dates come from `research_notes/`. Frames seen and lessons drawn from each video are in `docs/research/03-vfx.md` section 3.
+
+| # | Video | Channel | Topic | Date; length | Status | Evidence | Value |
+|---|---|---|---|---|---|---|---|
+| 1 | [Opus 5.6 shattered Roblox Studio](https://www.youtube.com/watch?v=S-WvEsizwEo) | Kler Builds | Roblox VFX | 2026-12-29; 0:16 | `reviewed` | 16 frames | Medium |
+| 2 | [Roblox VFX: Chromatic Opus](https://www.youtube.com/watch?v=V-zNBHnx1kY) | Plebarae | Roblox VFX | 2026-10-06; 0:17 | `reviewed` | 20 frames | Medium |
+| 3 | [Frigid Rush](https://www.youtube.com/watch?v=2fwT64lFtao) | Hazaze | Roblox VFX, animation | 2024-07-15; 0:20 | `reviewed` | 36 frames, 16 on the slam | **High** |
+| 4 | [Wind Moveset](https://www.youtube.com/watch?v=-RYr9ZNJPGM) | Pew | Roblox VFX | 2026-11-17; 1:02 | `reviewed` | 20 frames | Medium |
+| 5 | [Parry-Based Combat System](https://www.youtube.com/watch?v=d3NkSxD58Js) | SKATER STUDIOS | Combat | 2026-09-15; 5:29 | `reviewed` | 20 frames, sparse for its length | Low |
+| 6 | [Stylized Sword Modeling Part 1](https://www.youtube.com/watch?v=AETkOrg0wek) | PyroDev | Modeling | 2024-02-02; 54:20 | `reviewed` | Full captions, 9 frames | Later |
+| 7 | [Make Your Roblox Animations Feel REAL](https://www.youtube.com/watch?v=AH30avEEC9A) | Devgrams | Animation | 2026-06-07; 8:53 | `reviewed` | Full captions, 12 frames | **High** |
+| 8 | [How to Make Stylized Trees & Assets](https://www.youtube.com/watch?v=0_lkryX-CgM) | DatBoiEle | Environment art | 2025-08-04; 19:24 | `reviewed` | Full captions, 9 frames | Later |
+| 9 | [How to ACTUALLY Use VFX in Roblox](https://www.youtube.com/watch?v=TkNZETIu0CM) | Develuper | Roblox VFX | 2026-03-31; 9:24 | `reviewed` | Full captions, 9 frames | Medium; some advice rejected |
+| 10 | [Wall Run System](https://www.youtube.com/watch?v=Kg1O1IOMuXQ) | SKATER STUDIOS | Movement | 2026-07-26; 1:06 | `reviewed` | 16 frames | Low |
+| 11 | [VFX Pack 3 Showcase](https://www.youtube.com/watch?v=vw2VJnY1ZZY) | Smile_Dev | Roblox VFX | 2026-10-09; 1:00 | `reviewed` | 20 frames | Medium |
+| 12 | [Noob vs Pro Black Flash](https://www.youtube.com/watch?v=1jZidEUJ3JA) | Heavenly Murim | Animation | 2026-06-16; 0:17 | `reviewed` | 24 frames | Medium |
+| 13 | [Roblox VFX Tutorial Part 2](https://www.youtube.com/watch?v=JXoGT2PoOhs) | Ampro | Roblox VFX | 2024-02-18; 18:29 | `reviewed` | Full captions, 9 frames | Medium |
+| 14 | [Noob vs Pro Greatsword Slam](https://www.youtube.com/watch?v=hw0QNU41Sas) | Heavenly Murim | Animation, VFX | 2026-06-17; 0:17 | `reviewed` | 40 frames, 16 on the slam | **High** |
+| 15 | [Mastering Roblox Animation in 7 Days](https://www.youtube.com/watch?v=n8DAYzxTEO8) | StudioErrors | Animation | 2025-11-02; 8:27 | `reviewed` | Full captions, 9 frames, some black | Low |
+| 16 | [3D Game VFX. AI is evolving](https://www.youtube.com/watch?v=fShAmliAlWg) | Hovl Studio | Game VFX, not labeled Roblox | 2026-10-28; 0:07 | `reviewed` | 16 frames | Medium |
+
+Video 3 appeared twice in the original list. It is registered once.
+
+## Channel
+
+| Source | Topic | Status | Trust |
+|---|---|---|---|
+| [@Robloxvibecode shorts](https://www.youtube.com/@Robloxvibecode/shorts) | Promotes RoLibrary, a commercial product | `metadata_only`, from earlier notes | Low weight; individual shorts were not viewed |

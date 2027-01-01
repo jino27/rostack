@@ -1,0 +1,17 @@
+# Studio test results stay on this computer
+/evidence/
+
+# Roblox type definitions, downloaded for the type check (see CLAUDE.md)
+/types/
+
+# Generated files and local place copies
+/sourcemap.json
+/build/
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+
+# Personal Claude Code settings
+.claude/settings.local.json
+CLAUDE.local.md

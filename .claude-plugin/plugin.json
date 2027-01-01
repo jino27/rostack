@@ -1,0 +1,5 @@
+{
+  "name": "rostack",
+  "version": "0.1.0",
+  "description": "Builds Roblox games in small, checked steps: asks before risky actions, protects Studio content, and reports only what it has evidence for."
+}

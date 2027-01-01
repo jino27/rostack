@@ -1,0 +1,21 @@
+# Local reference assets. Never commit these: rights are not settled.
+/particle and model kit.rbxm
+/ui_skill.zip
+
+# Roblox binaries and archives in general
+*.rbxm
+*.rbxmx
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+*.zip
+
+# Evaluation results
+/evals/results/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+node_modules/
