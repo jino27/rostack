@@ -109,7 +109,8 @@ The VFX craft rules go in `roblox-abilities/references/vfx.md`.
 
 - **Milestone 2 (built 2027-01-01, not tested with a real model):** `/forge-grill`, `/forge-handoff`, `/forge-mode-arise`. `scripts/arise.mjs` does the setup, because a script can guarantee that no file is overwritten. `/forge-mode-arise` creates no `vault/`, as section 6 says. `/forge-grill` keeps its draft in the game's `docs/specs/`.
 - **When a vague request fails without it:** `intent-to-implementation`.
-- **Not planned:** a worker agent, a playbook library, automatic formatting hooks, knowledge-sync hooks.
+- **Added 2027-01-02, at the user's request:** 15 more workflows in `forge-mode` and the `game-craft` skill. Until then, both were to wait for a real need. The user wants rostack to cover every kind of game work, as pstack covers every kind of software work. See `docs/research/04-game-craft.md`.
+- **Not planned:** a worker agent, automatic formatting hooks, knowledge-sync hooks.
 
 `forge-mode` leaves open questions to `forge-grill` and the handoff to `forge-handoff`.
 
@@ -389,7 +390,7 @@ slam-pilot/                      the game
 |---|---|
 | Installing or forking pstack | Decided in Session 2 |
 | Installing vfxmith | Its value here is as a reference |
-| One skill per topic in the specs | Fills the skill list and tests nothing |
+| One skill per topic in the specs | Fills the skill list. `game-craft` covers all topics as one listed skill and opens one file per topic |
 | A permanent worker agent | One feature, one owner. The main session builds |
 | Approval written only as instructions | Cannot be relied on in this user's setup |
 | Changing PATH or removing Cargo's tools | Touches other projects. The check script avoids the need |

@@ -9,7 +9,7 @@ A [Claude Code](https://claude.com/claude-code) plugin for building Roblox games
 | Command | What it does |
 |---|---|
 | `/forge-mode-arise` | Sets up a new or existing game folder. It adds only missing files and never replaces yours. |
-| `/forge-mode` | Builds a feature or fixes a bug in small steps, with a check after each one. This is the main command. |
+| `/forge-mode` | Does one piece of game work in small steps, with a check after each one. This is the main command. It has 17 workflows: feature, bug, performance, refactor, research, prototype, design, animation, VFX, 3D model, map, UI, sound, saved data, purchases, playtest and release. |
 | `/forge-grill` | Settles an unclear request, one question at a time, after reading what the files already answer. |
 | `/forge-handoff` | Saves the current state to `HANDOFF.md` so a new session can continue. |
 
@@ -18,6 +18,7 @@ Claude can also start every command except `/forge-mode-arise` by itself when a 
 It also includes:
 
 - **`roblox-abilities`**: a guide Claude uses for attacks, dashes and similar moves. It covers server checks, hit detection, animation, effects and camera shake.
+- **`game-craft`**: the principles of animation, VFX, 3D models, environments and lighting, level design, UI, sound, game feel, camera, combat, game design and economy. Each has Roblox notes, a check list and its sources.
 - **`forge-reviewer`**: a read-only reviewer that looks for bugs and ways to cheat.
 - **A guard**: asks before risky shell commands and Studio scripts, such as uploading a place. It prevents accidents but is not a security boundary.
 
@@ -73,6 +74,7 @@ With the starter project, Rojo controls three folders: `Shared`, `Server` and `C
 | Studio content survives a Rojo sync | Passed in Studio |
 | A ground slam built with rostack's rules | Server checks, effect timing and two-player damage passed in Studio. Its feel and the real Reduced Motion setting are still open |
 | The four commands with a real model | Not tested |
+| The `game-craft` principles and the workflows other than feature and bug | Researched and written, not tried on a real task |
 | Better than plain Claude Code | Not measured. The evaluation is ready in [`evals/`](evals/README.md) but has not been run |
 
 ## Working on rostack
@@ -84,7 +86,7 @@ With the starter project, Rojo controls three folders: `Shared`, `Server` and `C
 Quick checks:
 
 ```
-node --test scripts/guard.test.mjs scripts/arise.test.mjs
+node --test scripts/guard.test.mjs scripts/arise.test.mjs scripts/links.test.mjs
 claude plugin validate .
 ```
 

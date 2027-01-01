@@ -15,5 +15,6 @@ A Claude Code plugin for building Roblox games. This file is for working on rost
 | The guard | `node --test scripts/guard.test.mjs` |
 | The guard, hooks or permission rules | `node scripts/guard-live.mjs` |
 | `templates/game/` or `arise.mjs` | `node --test scripts/arise.test.mjs` |
+| Anything in `skills/` | `node --test scripts/links.test.mjs` |
 | Any plugin file | `claude plugin validate .` |
 | `templates/game/` or `check.mjs` | `node scripts/check.mjs ../slam-pilot` |

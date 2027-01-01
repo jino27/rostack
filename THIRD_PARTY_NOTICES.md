@@ -10,6 +10,10 @@ Parts of these files are adapted from [pstack](https://github.com/cursor/plugins
 | `skills/forge-handoff/SKILL.md` | `poteto-mode/playbooks/pause-safely.md` |
 | `skills/forge-mode/workflows/feature.md` | `poteto-mode/playbooks/feature.md` |
 | `skills/forge-mode/workflows/bug.md` | `poteto-mode/playbooks/bug-fix.md` |
+| `skills/forge-mode/workflows/performance.md` | `poteto-mode/playbooks/perf-issue.md`, `benchmark-checklist/SKILL.md`, `principle-explain-the-number/SKILL.md` |
+| `skills/forge-mode/workflows/prototype.md` | `poteto-mode/playbooks/prototype.md` |
+| `skills/forge-mode/workflows/refactor.md` | `poteto-mode/playbooks/refactoring.md` |
+| `skills/forge-mode/workflows/research.md` | `poteto-mode/playbooks/investigation.md` |
 | `skills/forge-mode/references/studio-check.md` | `create-verification-skill/SKILL.md` |
 | `agents/forge-reviewer.md` | `interrogate/SKILL.md` |
 

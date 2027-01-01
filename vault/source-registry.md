@@ -45,6 +45,28 @@ Reference only. Keep out of Git and do not publish.
 | [Claude Code docs](https://code.claude.com/docs/en/skills) | Skills and plugins | Not checked | Read 2027-01-01 | `reviewed`, through a summarizing reader | Primary | `02-pstack.md` |
 | [Studio testing APIs announcement](https://devforum.roblox.com/t/new-studio-testing-apis-and-assistant-improvements/4657854) | Multi-client tests | Not checked | 2026-05-28 | `reviewed`, through a summarizing reader | Roblox staff post | `03-roblox.md` section 4 |
 
+## Game craft
+
+Read 2027-01-02 for `skills/game-craft/`. Each file there lists its own sources. Ideas were rewritten; nothing was copied.
+
+| Source | Topic | Status | Trust |
+|---|---|---|---|
+| Cooper, [12 principles in games](https://www.gamedeveloper.com/production/the-12-principles-of-animation-in-video-games) | Animation | `reviewed` | High: book chapter by a game animator |
+| Taylor, [Level design, 1](https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-1-) and [2](https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-2-) | Level design | `reviewed` | High: his own GDC talk, written up |
+| Swink, [Principles of virtual sensation](https://www.gamedeveloper.com/design/principles-of-virtual-sensation) | Game feel | `reviewed`, in part | High |
+| Zhang, [Dark Souls 3 attack](https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3) | Combat timing | `reviewed` | Medium: one analyst's measurements |
+| Ocio Barriales, [Reactions in game AI](https://www.gamedeveloper.com/design/you-had-me-at-aaaahhh-on-the-importance-of-reactions-in-game-ai) | Enemies | `reviewed` | High: industry AI programmer |
+| Nesky, [50 camera mistakes](https://gdcvault.com/play/1020460/50-Camera) | Camera | Notes on the first 16 only | High for the talk; notes are second-hand |
+| [VFX Apprentice on Riot's guide](https://www.vfxapprentice.com/blog/10-league-of-legends-vfx-design-tips) | VFX | `reviewed` | Medium: a summary. The original PDF no longer opens |
+| [80 Level, VFX staples](https://80.lv/articles/vfx-staples-shape-color-and-motion/) | VFX | `reviewed` | Medium |
+| [Warframe art guide](https://www.warframe.com/en/steamworkshop/basic-art-guide) | 3D models | `reviewed` | High for its own style |
+| Veloso, [Basic illumination](https://www.gamedeveloper.com/art/basic-illumination-for-games-part-1-applying-art-concepts-on-interactive-media) | Lighting | `reviewed`, in part | Medium |
+| [NN/g heuristics in games](https://www.nngroup.com/articles/usability-heuristics-applied-video-games/) | UI | `reviewed` | High |
+| [Splice, dynamic game mix](https://splice.com/blog/dynamic-game-audio-mix/) | Sound | `reviewed`, in part | Medium |
+| Roblox/creator-docs, `main` on 2027-01-02 | Models, performance, data, purchases, audio, UI, design | `reviewed`, named pages only | Primary |
+
+MDA, the self-determination study, Valve's Team Fortress 2 and Left 4 Dead papers, the Skyrim and Intel kit guides, Unity's economy guide, Android's geometry guide and Xbox guideline 102 were seen only as search summaries.
+
 ## Videos
 
 Creators keep their rights, so use these for study only. Dates come from `research_notes/`. Frames seen and lessons drawn from each video are in `docs/research/03-vfx.md` section 3.
