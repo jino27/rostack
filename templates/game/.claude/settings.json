@@ -1,20 +1,31 @@
 {
   "permissions": {
     "deny": [
+      "Edit(*.rbx)",
       "Edit(*.rbxl)",
       "Edit(*.rbxlx)",
       "Edit(*.rbxm)",
-      "Edit(*.rbxmx)"
+      "Edit(*.rbxmx)",
+      "mcp__*__multi_edit"
     ],
     "ask": [
-      "Bash(*rojo* upload*)",
-      "Bash(*rojo* syncback*)",
-      "Bash(*rojo* plugin install*)",
+      "Bash(*rojo*upload*)",
+      "Bash(*rojo*syncback*)",
+      "Bash(*rojo*plugin*install*)",
       "Bash(*git* push*)",
-      "PowerShell(*rojo* upload*)",
-      "PowerShell(*rojo* syncback*)",
-      "PowerShell(*rojo* plugin install*)",
-      "PowerShell(*git* push*)"
+      "PowerShell(*rojo*upload*)",
+      "PowerShell(*rojo*syncback*)",
+      "PowerShell(*rojo*plugin*install*)",
+      "PowerShell(*git* push*)",
+      "mcp__*__upload_image",
+      "mcp__*__insert_asset",
+      "mcp__*__generate_*",
+      "mcp__*__open_cloud_invoke",
+      "mcp__*__open_place",
+      "mcp__*__close_place",
+      "mcp__*__save_place",
+      "mcp__*__subagent",
+      "mcp__*__submit_feedback"
     ]
   }
 }

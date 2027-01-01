@@ -4,7 +4,7 @@ Updated 2027-01-01.
 
 ## Now
 
-Milestone 1, step 1 (set up) is complete and committed in both folders. Step 2 has not started; the user says when to begin.
+Milestone 1, steps 1 and 2 are complete and committed. Step 3 has not started; it needs the user first (see Next).
 
 ## Done
 
@@ -19,6 +19,13 @@ Milestone 1, step 1 (set up) is complete and committed in both folders. Step 2 h
   - `check.mjs` passes on the clean pilot and failed on all 13 planted faults: format, lint, four kinds of type error, broken behavior, bad project path, no tests, no definitions, tool not installed, tool not pinned, wrong version.
   - `claude plugin validate` passes with one warning (no author). With `--strict` it fails on that warning.
   - In `slam-pilot`, `claude --plugin-dir` lists `rostack@inline` 0.1.0; without the option it is absent. Terminal version 2.1.322 only. The plugin has no skills yet, so skill listing and the desktop app are `UNVERIFIED`.
+
+- Milestone 1, step 2 (2027-01-01):
+  - `hooks/hooks.json`, `scripts/guard.mjs`, `scripts/guard.test.mjs`, `scripts/guard-live.mjs`, and the final rules in `templates/game/.claude/settings.json`, copied to `slam-pilot`.
+  - `node --test scripts/guard.test.mjs`: 47 of 47 pass.
+  - `node scripts/guard-live.mjs`: 50 of 50 as expected in real Claude Code sessions, with `rtk` active and prompts skipped. With `--baseline` (no rules, no guard) all 50 calls run, so the protection is what stops them.
+  - When the guard script is missing, its calls are blocked.
+  - Added beyond the architecture's table: ask rules for Studio's `subagent` and `submit_feedback`, a deny rule for `.rbx` files, and the guard asks before `git clean`.
 
 ## Decisions from the user
 
@@ -36,7 +43,9 @@ Milestone 1, step 1 (set up) is complete and committed in both folders. Step 2 h
 - Both folders are Git repositories with no remote. Git ignores both asset files; keep it that way.
 - Cargo's `rojo` and `selene` come before Rokit's on PATH. `check.mjs` avoids them, but `rojo serve` must be started as `~/.rokit/bin/rojo serve`.
 - User settings default to `bypassPermissions`. Deny and ask rules still work in that mode; allow rules and plan mode do not protect anything.
-- The user's `rtk` hook rewrites shell commands, which can stop permission rules from matching.
+- Rerun `node scripts/guard-live.mjs` after changing a rule or updating Claude Code. It is free and takes under a minute.
+- The guard reads text. It misses a script file that does the work, or a tool name held in a variable. It prevents accidents only.
+- The terminal `claude` is not logged in on this computer; only the desktop app is. `guard-live.mjs` does not need a login, but later tests with a real model will.
 - `claude plugin eval` publishes results as a private page unless `--no-publish` is used, and refuses shell tasks on native Windows.
 - The pilot can use the 28 built-in textures in `rbxasset://textures/particles/`. Rendering is untested.
 - It is undocumented whether an animation marker fires on other players' screens. Done-check 2 depends on it.
@@ -50,8 +59,11 @@ Milestone 1, step 1 (set up) is complete and committed in both folders. Step 2 h
 
 ## Next
 
-Milestone 1, step 2 (guard) in `docs/architecture.md` section 10. The shell and file rules already in `templates/game/.claude/settings.json` are untested drafts. Rules for Studio's MCP tools are not written, because the exact tool names are unknown.
+Milestone 1, step 3 (Studio unknowns): the six tests in `docs/research/03-roblox.md` section 3.
 
+- Before step 3 the user must create a private test place, turn on Studio's MCP server at the Safe level, and approve connecting. Close every other place first.
+- Once connected, compare the real tool names with the rules before running anything else.
+- The `handoff` hook is not built. No step in the roadmap names it; it fits step 4, with `forge-mode`.
 - Keep `slam-pilot` and `templates/game/` in step when a shared file changes.
 - Still ask each time before: installing or updating tools, overwriting the Rojo Studio plugin, connecting to Studio, uploads, publishing and paid evaluation runs.
 - Before any public release: a README, a license and an author are missing.

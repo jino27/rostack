@@ -190,7 +190,7 @@ This user's settings skip permission prompts, so text alone is not enough. Claud
 | Deny rules | Yes, documented |
 | Ask rules | Yes, documented |
 | A hook that blocks | Yes, documented |
-| A hook that asks | Likely. Not stated for this mode, so `UNVERIFIED` |
+| A hook that asks | Yes, tested 2027-01-01 on Claude Code 2.1.322 in the terminal |
 | Allow rules, plan mode | No. Plan mode's blocks cannot be relied on |
 
 **Proposal: three layers.**
@@ -204,7 +204,7 @@ This user's settings skip permission prompts, so text alone is not enough. Claud
 | Edit place or model files as text | Deny rule |
 | Edit scripts through Studio MCP (`multi_edit`) | Deny rule. Rojo owns scripts |
 | `rojo upload`, `rojo syncback`, `rojo plugin install`, `git push` | Ask rule |
-| MCP uploads, asset insertion, generation, Open Cloud, opening, closing or saving a place | Ask rule |
+| MCP uploads, asset insertion, generation, Open Cloud, opening, closing or saving a place, Studio's own `subagent`, `submit_feedback` | Ask rule |
 | `execute_luau` that changes the saved place (Edit mode) | Guard asks |
 | `execute_luau` that mentions publishing, saved data or asset creation, in any mode | Guard asks |
 | `execute_luau` during play, otherwise | Allowed. Changes disappear when play stops |
@@ -377,8 +377,8 @@ slam-pilot/                      the game
 ### Still unverified
 
 - Everything in Studio, including the six tests in `03-roblox.md` section 3.
-- Exact MCP tool names when connected through Quick connect. The rules depend on them.
-- Whether a hook's "ask" shows a prompt when prompts are skipped. If not, the guard blocks instead and tells you how to proceed.
+- MCP tool names when connected through Quick connect. The rules use the names in Roblox's docs with any server name, and were tested against a fake server.
+- How the guard's prompt looks in an open session. The tests ran without one, where Claude Code refuses anything it would ask about.
 - Plain `/forge-mode` working for a plugin skill, in both the terminal and the desktop app.
 - luau-lsp, Selene 0.33.0, StyLua and Rojo 7.8.1 have not been run here.
 - rostack on Mac or Linux.
