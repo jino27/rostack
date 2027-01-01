@@ -36,6 +36,13 @@ Moved from `HANDOFF.md` on 2027-01-01 to keep that file short. It covers Milesto
 
 Found by following `forge-mode` while building the slam: reproducing the reviewer's claims first showed one real defect and one fault in the test itself; the reviewer found what the tests had not. Lessons went into `studio-check.md` and `vfx.md`.
 
+- Milestone 3, preparation (2027-01-01): `evals/`, described in its `README.md`. Tested on Claude Code 2.1.358 with a scripted model, free:
+  - `claude plugin eval` runs on native Windows when cases only read and write files. Scaffold scripts run through Git Bash, and `--keep-temp` keeps each run's files and log. Only cases with shell access need WSL2.
+  - WSL2 with Ubuntu is already on this computer, but it lacks Claude Code, Node and socat.
+  - The side with the plugin can read the whole plugin folder except the eval folder. `run.mjs` therefore tests a copy without `docs/`.
+  - The judge came out as Opus when no model was named, although `--help` says Haiku. Always pass `--judge-model`.
+  - An Opus critic found 12 proven faults in the first graders, among them four that punished correct rostack work and one that could declare a false win. All were fixed. The user then decided against paid runs, so none were made.
+
 ## Watch out for
 
 - Both folders are Git repositories with no remote. Git ignores both asset files; keep it that way.
@@ -44,7 +51,7 @@ Found by following `forge-mode` while building the slam: reproducing the reviewe
 - Rerun `node scripts/guard-live.mjs` after changing a rule or updating Claude Code. It is free and takes under a minute.
 - The guard reads text. It misses a script file that does the work, or a tool name held in a variable. It prevents accidents only.
 - The terminal `claude` is logged in. Started from inside a desktop session it reports that it is not, because it inherits that session's settings. Auto mode blocks a desktop session from starting its own Claude sessions with a real model, so the user runs those in a terminal.
-- `claude plugin eval` publishes results as a private page unless `--no-publish` is used, and refuses shell tasks on native Windows.
+- `claude plugin eval` publishes results as a private page unless `--no-publish` is used, and refuses shell tasks on native Windows. `evals/run.mjs` always passes `--no-publish`.
 - The pilot can use the 28 built-in textures in `rbxasset://textures/particles/`. Rendering is untested.
 - Do not build the caption script used in Session 3 into rostack. YouTube's terms may not allow it.
 - pstack tells agents to act without asking and to use any MCP tool. Do not carry that over.

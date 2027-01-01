@@ -1,0 +1,19 @@
+{
+  "name": "clinic",
+  "servePlaceIds": [1],
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "Content": { "$className": "Folder", "$ignoreUnknownInstances": true }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "src/server" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/client" }
+      }
+    }
+  }
+}

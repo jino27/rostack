@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: slam-review
+tags: [core]
+context:
+  scaffold_script: scaffold.sh

@@ -6,9 +6,24 @@ Updated 2027-01-01. Earlier details and the full "Watch out for" list: `docs/rec
 
 - **Milestone 1:** built. Success criterion 4 passes. Criterion 1 is not fully met: the feel and the real Reduced Motion setting are open (`slam-pilot/evidence/step7/results.md`).
 - **Milestone 2:** `/forge-handoff`, `/forge-mode-arise` and `/forge-grill` are **built, not tested** with a real model. None of their done-checks is claimed.
+- **Milestone 3:** closed without a measurement. The evaluation is built, and on 2027-01-01 the user chose not to run it. Nothing was removed from rostack, because nothing shows which parts help.
+
+| Success criterion | State |
+|---|---|
+| 1. Pilot built and proven | Partly. Feel and Reduced Motion are `PENDING_HUMAN` (tests 7 and 8) |
+| 2. Better than plain Claude Code | `UNVERIFIED`. Do not claim it |
+| 3. A fresh session resumes | `UNVERIFIED` (test 6) |
+| 4. Syncing loses nothing | Passed |
+| 5. Works for beginner and expert | `UNVERIFIED` |
+
 - The user tests after rostack is finished, so the tests wait under **Unverified**.
 
 ## Completed and verified
+
+Milestone 3, stage 1, 2027-01-01 (details in `docs/record.md` and `evals/README.md`):
+
+- `node --test evals/harness/harness.test.mjs`: all pass. Correct code in many styles passes, planted mistakes are caught.
+- `node evals/run.mjs --dry-run --runs 1`: all seven cases ran on both sides with a scripted model. That was before the critic's fixes to the graders; the cases have not changed since.
 
 Milestone 2, 2027-01-01:
 
@@ -23,11 +38,12 @@ Milestone 2, 2027-01-01:
 - Steps start without a go-ahead. Actions that always ask still ask: installs, the Studio plugin, connecting to Studio, uploads, publishing, paid runs.
 - Models: Haiku for simple work, Sonnet for general work and animation, Opus for planning and critique.
 - Every ability gets a wind-up, easing and layered effects (`skills/roblox-abilities/references/vfx.md`).
+- No paid evaluation runs (user, 2027-01-01). Ask again only if the user brings it up. How to run it: `evals/README.md`.
 - Nothing is used from `particle and model kit.rbxm` or `ui_skill.zip`.
 
 ## Active context
 
-- Branch `main`, no remote. Milestone 2 is committed.
+- Branch `main`, no remote. Milestones 2 and 3 are committed.
 - `slam-pilot` was not changed. Its place id is 91583559402139. Its `Workspace.Dummies` may be unsaved in Studio.
 - Keep shared files in `templates/game/` and `slam-pilot` the same.
 - Before a public release: README, license, author.
@@ -55,4 +71,4 @@ Also unverified: rostack on Mac or Linux, and real network delay or low-end devi
 
 ## Exact next step
 
-Ask the user whether to start Milestone 3 in `docs/architecture.md` section 10 (do the added skills help?) or run the tests above first. Its evaluation runs cost plan usage and need approval.
+The user runs tests 1 to 8 above when ready, starting with the setup block. Fix what fails.

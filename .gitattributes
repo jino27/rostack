@@ -1,0 +1,3 @@
+# Git Bash cannot run scripts with Windows line endings, and the starting projects must not change.
+*.sh text eol=lf
+evals/** text eol=lf
