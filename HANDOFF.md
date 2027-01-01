@@ -4,7 +4,9 @@ Updated 2027-01-01.
 
 ## Now
 
-Milestone 1, steps 1 and 2 are complete and committed. Step 3 has not started; it needs the user first (see Next).
+Milestone 1, steps 1 to 3 meet their done-checks. Step 4 is built, and its done-check (a trial task through the whole flow) was **not run**: on 2027-01-01 the user chose to move on and test later. So it is `UNVERIFIED` whether a real model starts `forge-mode` by itself, asks for approval, and uses the reviewer as written. Steps 1 to 4 are committed. Step 5 has not started.
+
+
 
 ## Done
 
@@ -27,6 +29,17 @@ Milestone 1, steps 1 and 2 are complete and committed. Step 3 has not started; i
   - When the guard script is missing, its calls are blocked.
   - Added beyond the architecture's table: ask rules for Studio's `subagent` and `submit_feedback`, a deny rule for `.rbx` files, and the guard asks before `git clean`.
 
+- Milestone 1, step 3, so far (2027-01-01):
+  - Quick connect registers Studio for the `slam-pilot` folder only. Work on Studio from a session opened there.
+  - Real tool names start with `mcp__Roblox_Studio__`, as the rules assumed. `multi_edit` is removed by the deny rule.
+  - Studio has changing tools that its docs do not list. Ask rules added: `request_permission_change`, `create_skill`, `edit_skill`, `segment_mesh`, `auto_setup_avatar`. Live test: 58 of 58, and 58 of 58 with `--baseline`.
+  - With the user's approval, `slam-pilot/.claude/settings.local.json` (ignored by Git) runs the guard, because the desktop app does not load the plugin. In the desktop app the guard held a command for four minutes until it was approved.
+  - The user confirmed the pilot place: `91583559402139` ("Untitled Experience"). MCP permissions read "custom": 38 of 175 on, with publishing, uploads, generation and network off.
+
+  - `rojo plugin install` 7.8.1 writes `RojoManagedPlugin.rbxm` and does not overwrite an older `Rojo.rbxm`. Two copies would both load, so the old one was moved to `slam-pilot/evidence/Rojo-original.rbxm` (ignored by Git). Putting it back in `%LOCALAPPDATA%/Roblox/Plugins` and removing `RojoManagedPlugin.rbxm` undoes this.
+
+- Milestone 1, step 4, so far (2027-01-01): skills, reviewer, `scripts/handoff.mjs`, `THIRD_PARTY_NOTICES.md` and rostack's own `CLAUDE.md`. Checked on 2.1.322 with a scripted model: both skills and the agent are listed, plain `/forge-mode <text>` works, the path to `check.mjs` is filled in, `HANDOFF.md` appears at session start. About 306 tokens are added to every session.
+
 ## Decisions from the user
 
 - Architecture approved 2027-01-01, with all ten decisions in its section 1.
@@ -45,11 +58,9 @@ Milestone 1, steps 1 and 2 are complete and committed. Step 3 has not started; i
 - User settings default to `bypassPermissions`. Deny and ask rules still work in that mode; allow rules and plan mode do not protect anything.
 - Rerun `node scripts/guard-live.mjs` after changing a rule or updating Claude Code. It is free and takes under a minute.
 - The guard reads text. It misses a script file that does the work, or a tool name held in a variable. It prevents accidents only.
-- The terminal `claude` is not logged in on this computer; only the desktop app is. `guard-live.mjs` does not need a login, but later tests with a real model will.
+- The terminal `claude` is logged in. Started from inside a desktop session it reports that it is not, because it inherits that session's settings. Auto mode blocks a desktop session from starting its own Claude sessions with a real model, so the user runs those in a terminal.
 - `claude plugin eval` publishes results as a private page unless `--no-publish` is used, and refuses shell tasks on native Windows.
 - The pilot can use the 28 built-in textures in `rbxasset://textures/particles/`. Rendering is untested.
-- It is undocumented whether an animation marker fires on other players' screens. Done-check 2 depends on it.
-- Studio's MCP server has no two-client tool. The user may have to start that test.
 - Do not build the caption script used in Session 3 into rostack. YouTube's terms may not allow it.
 - pstack tells agents to act without asking and to use any MCP tool. Do not carry that over.
 - Adapted pstack text needs its MIT notice in `THIRD_PARTY_NOTICES.md`.
@@ -59,11 +70,10 @@ Milestone 1, steps 1 and 2 are complete and committed. Step 3 has not started; i
 
 ## Next
 
-Milestone 1, step 3 (Studio unknowns): the six tests in `docs/research/03-roblox.md` section 3.
+Milestone 1, step 5 (slam rules and server) in `docs/architecture.md` section 10. Follow `skills/forge-mode/SKILL.md` while building it, and note where it helps or gets in the way, because that is the first real use of it.
 
-- Before step 3 the user must create a private test place, turn on Studio's MCP server at the Safe level, and approve connecting. Close every other place first.
-- Once connected, compare the real tool names with the rules before running anything else.
-- The `handoff` hook is not built. No step in the roadmap names it; it fits step 4, with `forge-mode`.
+- Still owed from step 4: the trial, run by the user in a throwaway copy of `slam-pilot` with `claude --plugin-dir`. Use a small networked request in beginner wording, and a tiny edit that must not start `forge-mode`.
+
 - Keep `slam-pilot` and `templates/game/` in step when a shared file changes.
 - Still ask each time before: installing or updating tools, overwriting the Rojo Studio plugin, connecting to Studio, uploads, publishing and paid evaluation runs.
 - Before any public release: a README, a license and an author are missing.

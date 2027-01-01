@@ -70,6 +70,25 @@ Reconsider it for fast competitive combat.
 | 5 | Camera shake returns exactly to rest | Switch to the other method in `03-vfx.md` section 5 |
 | 6 | Rojo leaves a Studio-made object in `Content` alone | Stop; do not sync artist content |
 
+### Results, 2027-01-01
+
+Run in the private test place with Studio 0.751. Slams were scripted, not real key presses. Raw numbers are in `slam-pilot/evidence/step3/results.md`, which Git ignores.
+
+| # | Result | What it means for the slam |
+|---|---|---|
+| 1 | **Pass.** Five built-in textures render; a missing file shows nothing | No uploads needed. `explosion01_smoke_main` and `fire_sparks_main` look dark and ignore most tint |
+| 2 | **Pass, with a condition.** Both players see the animation only if each client registers it. If only the attacker does, the other player sees no slam | Register it in shared client code. Identical animations get the same id |
+| 3 | **Pass, with the same condition.** The marker fires on the second client. Once steady, both screens show it at 0.31 to 0.35 s for a 0.35 s mark | Done-check 2 stands. No server-event fallback needed |
+| 4 | **Pass.** `execute_luau` in Edit mode can call `ExecuteMultiplayerTestAsync`, and the server returns its report | The user approves each run through the guard. Test scripts must be added to the place first and deleted afterwards |
+| 5 | **Pass with one method.** Removing the last offset before the camera update returns exactly to rest, also after 20 s and while walking. Adding only drifted 0.5 studs in 4 s | Use "remove, then add", and remove the last offset when the shake ends |
+| 6 | **Pass** on Rojo 7.8.1, plugin and server. A marked model in `Content` stayed the same object with the same properties through live edits, a Rojo restart and a reconnect. A control folder in `Shared` was deleted on reconnect | Keep artist work in `Content`. Anything made by hand in a code folder is lost at the next connect, not at once |
+
+- **The server sees no marker.** The track has length 0 there. This supports timing damage with the shared constant.
+- **The first two slams were late**, by 0.2 to 0.35 s with preloading and by up to about 1.6 s without. The cause is `UNVERIFIED`; it may be the test clients still starting. Preload the animation, and measure again in step 6.
+- **Connect to the marker once per track.** A reused track keeps old connections, so connecting on every slam would play effects several times.
+- **Installing the plugin needs a Studio restart.** Until then Studio keeps running the old version. `list_plugin_guis` shows the version in use.
+- R15 joints are now AnimationConstraints, and from 2027-02-18 every R15 game gets them, per Studio's own guidance. The test animation used poses by part name and worked.
+
 ## 4. Studio through MCP
 
 Source: [Studio MCP docs](https://create.roblox.com/docs/studio/mcp). `StudioMCP.exe` is installed with Studio 0.751 here; it was not run.
@@ -107,7 +126,7 @@ Mode stays Partially Managed.
 - **Place guard:** list only the pilot place in `servePlaceIds`. From 7.8.1 the plugin disconnects if the open place changes to one that is not allowed.
 - **MeshParts:** still in conflict. Roblox says Rojo cannot sync them. Rojo says 7.6.0 can, by deleting and recreating the object, which breaks references. Keep meshes in `Content`.
 - **Folder deletion crash:** 7.8.0 fixes a frequent crash when a folder is removed before its contents. vfxmith reports hitting a similar crash on 7.7.
-- **Version match:** the installed Studio plugin's version is still `UNVERIFIED`. After the pin is approved, run `rojo plugin install` from the pinned copy. That overwrites the current plugin.
+- **Version match:** the plugin here is now 7.8.1 (2027-01-01). It was 7.7.1. `rojo plugin install` writes `RojoManagedPlugin.rbxm` and leaves an older `Rojo.rbxm` in place, so remove that one or both will load.
 
 Draft for the pilot, not created or tested:
 

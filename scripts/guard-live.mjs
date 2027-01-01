@@ -34,6 +34,14 @@ const ASK_TOOLS = [
   "save_place",
   "subagent",
   "submit_feedback",
+  "request_permission_change",
+  "create_skill",
+  "edit_skill",
+  "segment_mesh",
+  "auto_setup_avatar",
+  "generate_scene",
+  "generate_texture",
+  "generate_animation_from_video",
 ];
 
 const bash = (command) => ["Bash", { command }];

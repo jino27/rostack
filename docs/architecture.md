@@ -190,7 +190,7 @@ This user's settings skip permission prompts, so text alone is not enough. Claud
 | Deny rules | Yes, documented |
 | Ask rules | Yes, documented |
 | A hook that blocks | Yes, documented |
-| A hook that asks | Yes, tested 2027-01-01 on Claude Code 2.1.322 in the terminal |
+| A hook that asks | Yes, tested 2027-01-01 on Claude Code 2.1.322 in the terminal and in the desktop app |
 | Allow rules, plan mode | No. Plan mode's blocks cannot be relied on |
 
 **Proposal: three layers.**
@@ -226,7 +226,7 @@ This user's settings skip permission prompts, so text alone is not enough. Claud
 | Files, through Rojo | All scripts in `src/` |
 | Studio | The map, dummies, and anything under `ReplicatedStorage/Content` |
 
-The project file uses the layout in `03-roblox.md` section 5: code folders sync fully, and `Content` ignores unknown objects. That layout built successfully with Rojo 7.7.1 in a scratch folder (**tested**). Live sync and deletion are `UNVERIFIED`.
+The project file uses the layout in `03-roblox.md` section 5: code folders sync fully, and `Content` ignores unknown objects. That layout built successfully with Rojo 7.7.1 in a scratch folder (**tested**). Live sync and deletion were **tested** in Studio on 7.8.1: `Content` is left alone, and strays in code folders are deleted on connect.
 
 ### Tools
 
@@ -376,10 +376,9 @@ slam-pilot/                      the game
 
 ### Still unverified
 
-- Everything in Studio, including the six tests in `03-roblox.md` section 3.
-- MCP tool names when connected through Quick connect. The rules use the names in Roblox's docs with any server name, and were tested against a fake server.
-- How the guard's prompt looks in an open session. The tests ran without one, where Claude Code refuses anything it would ask about.
-- Plain `/forge-mode` working for a plugin skill, in both the terminal and the desktop app.
+- The slam itself in Studio. The six tests in `03-roblox.md` section 3 pass; their limits are listed there.
+- Studio tools added by later updates. The real names match the rules, but Studio already had changing tools that its docs do not list, so compare again after Studio updates.
+- rostack in the desktop app, which does not load a plugin given with `--plugin-dir`. Plain `/forge-mode` works in the terminal.
 - luau-lsp, Selene 0.33.0, StyLua and Rojo 7.8.1 have not been run here.
 - rostack on Mac or Linux.
 - Saved data, matchmaking, mobile performance and live release. The pilot does not test them.

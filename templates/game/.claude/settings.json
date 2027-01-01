@@ -25,7 +25,12 @@
       "mcp__*__close_place",
       "mcp__*__save_place",
       "mcp__*__subagent",
-      "mcp__*__submit_feedback"
+      "mcp__*__submit_feedback",
+      "mcp__*__request_permission_change",
+      "mcp__*__create_skill",
+      "mcp__*__edit_skill",
+      "mcp__*__segment_mesh",
+      "mcp__*__auto_setup_avatar"
     ]
   }
 }
