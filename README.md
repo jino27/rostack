@@ -1,0 +1,95 @@
+# rostack
+
+A [Claude Code](https://claude.com/claude-code) plugin for building Roblox games in small, checked steps. It asks before risky actions, protects work made in Roblox Studio, and separates what was tested from what was not. It is meant for both beginners and experienced developers.
+
+> **Status: early (0.1.0).** The plugin is built and its scripts are tested. The four commands have not been tried end to end yet, and nothing shows that rostack does better than plain Claude Code. See [What is tested](#what-is-tested).
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/forge-mode-arise` | Sets up a new or existing game folder. It adds only missing files and never replaces yours. |
+| `/forge-mode` | Builds a feature or fixes a bug in small steps, with a check after each one. This is the main command. |
+| `/forge-grill` | Settles an unclear request, one question at a time, after reading what the files already answer. |
+| `/forge-handoff` | Saves the current state to `HANDOFF.md` so a new session can continue. |
+
+Claude can also start every command except `/forge-mode-arise` by itself when a request fits. If another plugin uses the same name, type the full one, such as `/rostack:forge-mode`.
+
+It also includes:
+
+- **`roblox-abilities`**: a guide Claude uses for attacks, dashes and similar moves. It covers server checks, hit detection, animation, effects and camera shake.
+- **`forge-reviewer`**: a read-only reviewer that looks for bugs and ways to cheat.
+- **A guard**: asks before risky shell commands and Studio scripts, such as uploading a place. It prevents accidents but is not a security boundary.
+
+## Requirements
+
+- Claude Code 2.1.295 or later
+- [Node.js](https://nodejs.org), for the guard and the check script
+- Git
+- [Rokit](https://github.com/rojo-rbx/rokit), which installs the pinned versions of Rojo, Selene, StyLua, luau-lsp and Luau
+- Roblox Studio
+
+Built and tested on Windows. Mac and Linux are untested.
+
+## Getting started
+
+1. Download rostack:
+
+   ```
+   git clone https://github.com/jino27/rostack.git
+   ```
+
+2. Open a terminal in your game's folder, which can be empty, and start Claude Code with the plugin:
+
+   ```
+   claude --plugin-dir <path to rostack>
+   ```
+
+   Use the same option each time you work on the game.
+
+3. Type `/forge-mode-arise`. It shows a plan and waits for your yes. It asks separately before setting up Git or installing anything.
+
+4. Say what you want to build:
+
+   ```
+   /forge-mode Add a dash with a 3 second cooldown
+   ```
+
+To check a game yourself, run this from its folder. It covers formatting, linting, types, tests and the Rojo build:
+
+```
+node <path to rostack>/scripts/check.mjs .
+```
+
+## Keep Studio work safe
+
+With the starter project, Rojo controls three folders: `Shared`, `Server` and `Client`. **When Rojo connects, it deletes anything in them that is not in your files.** Build maps and models somewhere else, such as `Content`.
+
+## What is tested
+
+| Area | State |
+|---|---|
+| Setup, guard and check scripts | Automated tests pass |
+| Studio content survives a Rojo sync | Passed in Studio |
+| A ground slam built with rostack's rules | Server checks, effect timing and two-player damage passed in Studio. Its feel and the real Reduced Motion setting are still open |
+| The four commands with a real model | Not tested |
+| Better than plain Claude Code | Not measured. The evaluation is ready in [`evals/`](evals/README.md) but has not been run |
+
+## Working on rostack
+
+- [`docs/architecture.md`](docs/architecture.md): the design and the reasons for it
+- [`HANDOFF.md`](HANDOFF.md): current state and remaining tests
+- [`CLAUDE.md`](CLAUDE.md): which checks to run after a change
+
+Quick checks:
+
+```
+node --test scripts/guard.test.mjs scripts/arise.test.mjs
+claude plugin validate .
+```
+
+## Credits and license
+
+Parts of rostack are adapted from [pstack](https://github.com/cursor/plugins) by Lauren Tan, under the MIT License. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+rostack itself has no license yet, so others have no permission to reuse it.

@@ -43,10 +43,10 @@ Milestone 2, 2027-01-01:
 
 ## Active context
 
-- Branch `main`, no remote. Milestones 2 and 3 are committed.
+- Branch `main`, pushed to the private repository https://github.com/jino27/rostack. Milestones 2 and 3 are committed.
 - `slam-pilot` was not changed. Its place id is 91583559402139. Its `Workspace.Dummies` may be unsaved in Studio.
 - Keep shared files in `templates/game/` and `slam-pilot` the same.
-- Before a public release: README, license, author.
+- Before a public release: license, author, and a look at the personal paths and email in the files and history.
 
 ## Unverified
 
