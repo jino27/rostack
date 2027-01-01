@@ -4,7 +4,9 @@ Updated 2027-01-01.
 
 ## Now
 
-Milestone 1, steps 1 to 3 meet their done-checks. Step 4 is built, and its done-check (a trial task through the whole flow) was **not run**: on 2027-01-01 the user chose to move on and test later. So it is `UNVERIFIED` whether a real model starts `forge-mode` by itself, asks for approval, and uses the reviewer as written. Steps 1 to 4 are committed. Step 5 has not started.
+Milestone 1, steps 1 to 3 meet their done-checks. Step 4 is built, and its done-check (a trial task through the whole flow) was **not run**: on 2027-01-01 the user chose to move on and test later. So it is `UNVERIFIED` whether a real model starts `forge-mode` by itself, asks for approval, and uses the reviewer as written. Steps 1 to 4 are committed. Steps 5 and 6 meet their done-checks. Step 7 is reported in `slam-pilot/evidence/step7/results.md`: pilot done-checks 1 to 3 pass and success criterion 4 passes. Done-check 4 still needs the real Reduced Motion setting. Done-check 5 is open: the user said "much better" and put a second feel pass off until later. So success criterion 1 is **not fully met**.
+
+On 2027-01-01 the user asked for every step to start without waiting for a go-ahead. Actions that always ask still ask.
 
 
 
@@ -70,7 +72,12 @@ Milestone 1, steps 1 to 3 meet their done-checks. Step 4 is built, and its done-
 
 ## Next
 
-Milestone 1, step 5 (slam rules and server) in `docs/architecture.md` section 10. Follow `skills/forge-mode/SKILL.md` while building it, and note where it helps or gets in the way, because that is the first real use of it.
+Milestone 2 in `docs/architecture.md` section 10: `/forge-handoff`, `/forge-mode-arise` and `/forge-grill`. It adds new commands, so show one alignment summary and get a yes first.
+
+- Left over from Milestone 1: the slam's second feel pass (only when the user asks), the real Reduced Motion setting, a gamepad, touch, and the step 4 trial.
+- User's rule for every ability: wind-up, easing and layered effects, animation by Sonnet, critic on Opus. It is in `skills/roblox-abilities/references/vfx.md` under "Always".
+
+Found by following `forge-mode` while building the slam: reproducing the reviewer's claims first showed one real defect and one fault in the test itself; the reviewer found what the tests had not. Lessons went into `studio-check.md` and `vfx.md`.
 
 - Still owed from step 4: the trial, run by the user in a throwaway copy of `slam-pilot` with `claude --plugin-dir`. Use a small networked request in beginner wording, and a tiny edit that must not start `forge-mode`.
 

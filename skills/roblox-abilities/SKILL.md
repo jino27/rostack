@@ -20,7 +20,7 @@ One clock drives an ability: a shared **wind-up** time. The server waits that lo
 | Part | Read |
 |---|---|
 | Remote, cooldown, targets, damage, refusal, icon | [references/networking.md](references/networking.md) |
-| Animation, marker, particles, cleanup | [references/vfx.md](references/vfx.md) |
+| Animation, marker, particles, cleanup, and the rules every move must meet | [references/vfx.md](references/vfx.md) |
 | Camera shake, reduced motion | [references/camera-shake.md](references/camera-shake.md) |
 
 ## Input

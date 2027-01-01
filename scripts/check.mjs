@@ -134,7 +134,7 @@ if (tools) {
     const sourcemap = join(temp, "sourcemap.json");
     check("format", tools.stylua.exe, ["--check", "src", "tests"]);
     check("lint", tools.selene.exe, ["src", "tests"]);
-    if (check("sourcemap", tools.rojo.exe, ["sourcemap", "--output", sourcemap])) {
+    if (check("sourcemap", tools.rojo.exe, ["sourcemap", "--include-non-scripts", "--output", sourcemap])) {
       typeCheck(tools["luau-lsp"], sourcemap);
     } else {
       report("types", "Not run, because the sourcemap failed");

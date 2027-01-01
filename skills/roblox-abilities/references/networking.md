@@ -20,6 +20,13 @@
 - `Humanoid:TakeDamage()` does nothing to a target with a `ForceField`, which includes new spawns.
 - Damage comes from server settings.
 
+## Moving a target
+
+- A loose target near a player is usually simulated by that player's computer, which can ignore or delay what the server sets (tested). Call `SetNetworkOwner(nil)` on its root part first, after checking `CanSetNetworkOwnership()`.
+- Skip anchored targets.
+- When an effect ends by timer, such as getting up, let only the newest hit's timer act.
+- When you hold a player's speed or jump, give back the newest value another script set, not the one you saved.
+
 ## Testable without Studio
 
 Put these in plain Luau in `src/shared`, with the current time and positions passed in as arguments: "is it ready", "when is it ready again", "is this request too fast", "is this distance in range".

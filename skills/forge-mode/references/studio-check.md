@@ -20,12 +20,16 @@ Use Studio's own MCP tools. They appear only in a session opened in the game's f
 
 Use real input (`user_keyboard_input`) where the done-check is about input. Calling the server function directly skips the part being tested. Report scripted actions as scripted.
 
+To test something that happens *during* a wait, log the order of events, and lengthen the shared setting on the server during play. Respawning took about 0.6 s and a kick about 1.2 s (measured 2027-01-01), so a short wait can end before they do.
+
 Include the refusals: too soon, out of range, dead, sent too fast. Add a control that should fail, so a pass means something.
 
 ## 4. Collect evidence
 
 - Read values from the side that owns them: health on the server, effects on each client.
 - Save numbers, output and captures in `evidence/`.
+- A minimized Studio captures menus but no 3D view. If the picture is blank, check that before blaming the code.
+- Judge motion on film: `video_capture`, then tile the frames into one picture. Stills hid stiff targets and white cracks.
 - A screenshot proves looks at one moment. Timing needs logged times.
 - Changes made in Client or Server disappear when play stops. Changes made in Edit stay.
 

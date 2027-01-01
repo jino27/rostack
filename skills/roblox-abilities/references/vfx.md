@@ -13,6 +13,45 @@
 - The marker did not fire on the server when only clients had registered the animation (tested). The server uses the shared wind-up time.
 - R15 characters use `AnimationConstraint` joints. Animate with poses by part name, and leave `Motor6D` and `C0`/`C1` out of it.
 
+## Always
+
+These come from the user's feedback on two versions of the slam. Meet all of them before asking anyone to judge the feel.
+
+1. **A wind-up that builds anticipation.** The player sees the power gather before it is released: a slower draw back, a held beat at the peak, then a fast strike. If a viewer cannot point at the wind-up on the film strip, it is missing.
+2. **Every movement eased.** Slow out of a pose, fast into the hit, overshoot and settle after it. This covers body parts, effect parts, the camera and the interface. Use linear only for fading out.
+3. **Effects in layers,** each with its own start, length and job: a cue during the wind-up, the contact, the main shape, secondary debris and dust, and marks that stay.
+4. **Nothing stiff, mirrored or generic.** See the next two sections for how each was fixed once.
+
+**Who does it:** give animation work to a subagent on `sonnet`, and have a separate subagent on `opus` criticize the film strip against this list, without seeing the code. Repeat until the critic finds no broken rule. When a model is unavailable, use the session's own and say so.
+
+## Motion that looks alive
+
+The slam's first version had four poses, with every joint keyed at the same times and both sides mirrored. The user called it "stiff movements, inhuman transitions". What replaced it:
+
+- **Give each body part its own curve.** Hips lead. Chest, arms and head follow 0.02 to 0.1 s later. The head looks up before the body rises.
+- **Solve the feet and hands.** Give a foot or fist a target position, and work out the two joints above it. Guessed angles float or sink. Check that the lowest point of each planted foot is at the ground.
+- **Speed up into the hit, slow down out of everything else.** Equal speed looks robotic.
+- **Break the symmetry:** one arm strikes and the other balances, one knee lands, the torso twists.
+- **Freeze for about 0.07 s at contact,** then settle a little past the pose and back.
+- **Hold the player still** while the feet are planted, and give control back if the move is refused.
+- Bake the curves to about 40 keyframes per second.
+
+Review it as a film strip: pose one copy of the character per moment, side by side, in bright colors with left and right different.
+
+## Effects that are not generic
+
+Glow ring, dust puff and loose cubes are what every slam has. The user called it "generic". Let the effect come from what was hit:
+
+- The ground itself breaks: slabs in the floor's own color and material, rising in a wave that ends at the damage radius.
+- Marks that stay after the action, such as cracks.
+- **Something must react:** targets flash, get thrown and fall. The server does the throwing.
+- The camera dips and springs back in the direction of the hit, with only a little rumble.
+- Sound. `rbxasset://sounds/` holds a few that ship with Studio and the player, such as `impact_explosion_03.mp3` and `action_jump_land.mp3`. Changing the speed changes their character.
+- Irregular sizes, angles and gaps. Anything evenly spaced looks stamped.
+
+Dark flat parts turn white at low angles because most materials mirror the sky. A near-black `Neon` part stays black.
+A humanoid put into `FallingDown` by a script stayed down until it was put into `GettingUp` (tested).
+
 ## Timing that reads well
 
 Starting values, to be tuned by feel. None is a proven rule.
@@ -37,6 +76,10 @@ Starting values, to be tuned by feel. None is a proven rule.
 - `rbxasset://textures/particles/` has built-in textures that need no upload. Tested: `smoke_main.dds` and `explosion01_shockwave_main.dds` (ring) and `sparkles_main.dds` take a tint. `explosion01_smoke_main.dds` and `fire_sparks_main.dds` look dark.
 - A texture with a wrong name shows nothing and may give no clear error. Look at each one.
 - Measure the ring against the damage radius in Studio. Particle size and visible size can differ.
+
+## Tweens
+
+A second tween on the same property cancels the first as soon as it is played, even when it has a delay. Start it later with `task.delay` (found in the slam: its rocks never rose, and only a screenshot showed it).
 
 ## Cleanup
 
