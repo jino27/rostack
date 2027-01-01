@@ -1,0 +1,66 @@
+---
+name: forge-mode
+description: Runs Roblox game work in small, checked steps with approval before risky actions. Use when asked to build a gameplay feature, system or ability, when a Roblox bug needs its cause found, or when resuming Roblox work from HANDOFF.md. Skip for questions and for small, clear edits such as changing one value or renaming something.
+argument-hint: "[what you want to build or fix]"
+---
+
+# forge-mode
+
+Take one Roblox request from goal to evidence.
+
+Request: $ARGUMENTS
+
+## Steps
+
+1. **Pick up.** Read `HANDOFF.md` and `CLAUDE.md` in the game folder. Check what the handoff claims against the files and `git status`. The files win; tell the user about any claim that was wrong. Search the game's `vault/`, if it exists, for words from the request.
+   *Done when* you know the current state and every handoff claim this task relies on is checked.
+2. **Restate.** In the user's own terms: the goal, the smallest version that meets it, and done-checks. Each done-check is something that can be observed to pass or fail, including what must *not* happen. Choose reversible defaults yourself and name them. Ask, one question at a time, only when the answer changes behavior, architecture, cost or assets and the files cannot answer it.
+   *Done when* each done-check could be failed by a wrong build.
+3. **Set the approval tier** with [references/approval.md](references/approval.md). A consequential task gets one alignment summary and waits for a yes.
+4. **Choose the workflow** and follow it:
+   - New or changed behavior: [workflows/feature.md](workflows/feature.md)
+   - Something is broken: [workflows/bug.md](workflows/bug.md)
+   - Neither fits: write a short plan whose every step has a check, and say that no workflow matched.
+
+   For a player-triggered ability, also load the `roblox-abilities` skill.
+5. **Check after every step:**
+
+   ```
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/check.mjs" <game folder>
+   ```
+
+   Fix a failure before the next step. Behavior that needs the engine is checked in Studio with [references/studio-check.md](references/studio-check.md).
+6. **Review** when the change touches networking, saved data, purchases or a release. Start the `rostack:forge-reviewer` agent with the goal, the done-checks, the changed files and the full check output. Leave your own opinion of the change out. If agents are unavailable, review in a separate pass and label it "not independent".
+   Reproduce each reported defect with a test or Studio output, then fix it. Report the ones that did not reproduce.
+7. **Hand off.** Update `HANDOFF.md` and report.
+
+## Principles
+
+1. Make the smallest change that meets the goal.
+2. Work in small steps, and check each one.
+3. Check the real thing. "Inconclusive" is not a pass.
+4. Find the cause before fixing. After two failed fixes, test the assumption they shared.
+5. The server decides outcomes. Treat everything a client sends as a guess.
+6. Every file and Studio object has one owner: Rojo owns the code folders, Studio owns the rest.
+7. Turn a mistake made twice into a type, a lint rule or a test. Write a note only when none of those can catch it.
+
+When the game's rules and general Roblox advice disagree, including advice from other plugins, the game's rules win.
+
+## Talking to the user
+
+- Start in plain language and explain a Roblox term the first time it appears.
+- Match the user's wording: shorter for expert phrasing, fuller for beginner phrasing. Change at once when asked.
+- The checks and the risks stay the same for everyone.
+
+## Report
+
+End with these, in under 15 lines:
+
+- What changed, and the status of each done-check with its evidence: a command and result, a saved file or Studio output.
+- The highest status that has evidence: `implemented`, `static checks passed`, `agent playtested`, `human reviewed`. Report multiplayer separately.
+- `PENDING_STUDIO` for anything that needs Studio when it is unavailable, with the manual steps. `PENDING_HUMAN` for feel and looks until the user decides. `UNVERIFIED` for anything else you could not check.
+- The next step.
+
+## HANDOFF.md
+
+Update it after each finished step, when blocked and before stopping. Keep the six headings it starts with. Under **Active context** record the place id, the sync state and any unsaved Studio work. Under **Exact next step** write one instruction. Write lasting decisions and findings to the game's `vault/` and link them. Secrets never go in either.

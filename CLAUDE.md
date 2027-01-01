@@ -1,0 +1,18 @@
+# rostack
+
+A Claude Code plugin for building Roblox games. This file is for working on rostack itself. Games have their own `CLAUDE.md`, from `templates/game/`.
+
+- Design and decisions: `docs/architecture.md`. Current task: `HANDOFF.md`.
+- Never commit `particle and model kit.rbxm` or `ui_skill.zip`, and take nothing from them.
+- Each skill, agent and hook must earn its place on a real game task. Keep skill text short.
+- Keep shared files in `templates/game/` and `slam-pilot` the same.
+- Text adapted from another project needs its notice in `THIRD_PARTY_NOTICES.md`.
+
+## Checks
+
+| After changing | Run |
+|---|---|
+| The guard | `node --test scripts/guard.test.mjs` |
+| The guard, hooks or permission rules | `node scripts/guard-live.mjs` |
+| Any plugin file | `claude plugin validate .` |
+| `templates/game/` or `check.mjs` | `node scripts/check.mjs ../slam-pilot` |
