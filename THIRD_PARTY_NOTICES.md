@@ -6,7 +6,8 @@ Parts of these files are adapted from [pstack](https://github.com/cursor/plugins
 
 | File here | Adapted from, under `pstack/skills/` |
 |---|---|
-| `skills/forge-mode/SKILL.md` | `poteto-mode/SKILL.md`, `poteto-mode/worker.md`, `poteto-mode/playbooks/session-pickup.md`, `poteto-mode/playbooks/pause-safely.md`, `correct/SKILL.md` |
+| `skills/forge-mode/SKILL.md` | `poteto-mode/SKILL.md`, `poteto-mode/worker.md`, `poteto-mode/playbooks/session-pickup.md`, `correct/SKILL.md` |
+| `skills/forge-handoff/SKILL.md` | `poteto-mode/playbooks/pause-safely.md` |
 | `skills/forge-mode/workflows/feature.md` | `poteto-mode/playbooks/feature.md` |
 | `skills/forge-mode/workflows/bug.md` | `poteto-mode/playbooks/bug-fix.md` |
 | `skills/forge-mode/references/studio-check.md` | `create-verification-skill/SKILL.md` |

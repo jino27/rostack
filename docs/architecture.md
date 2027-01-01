@@ -68,7 +68,7 @@ Decision 4 changes `docs/specs/commands.md`, which says only the user starts it.
 | Hook `guard` | Asks or blocks before risky calls | `hooks/hooks.json`, before tool use |
 | Hook `handoff` | Shows `HANDOFF.md` at session start | `hooks/hooks.json`, at session start |
 | Script `check.mjs` | Runs every static check with the pinned tools | Run by `forge-mode`; not loaded as text |
-| Folder `templates/game/` | The files each game needs | Copied by hand for the pilot |
+| Folder `templates/game/` | The files each game needs | Copied by hand for the pilot; by `arise.mjs` since Milestone 2 |
 
 Studio's MCP server is connected through Studio's own Quick connect. rostack ships no MCP connection.
 
@@ -107,11 +107,11 @@ The VFX craft rules go in `roblox-abilities/references/vfx.md`.
 
 ### Later, only if needed
 
-- **Milestone 2:** `/forge-grill`, `/forge-handoff`, `/forge-mode-arise`.
+- **Milestone 2 (built 2027-01-01, not tested with a real model):** `/forge-grill`, `/forge-handoff`, `/forge-mode-arise`. `scripts/arise.mjs` does the setup, because a script can guarantee that no file is overwritten. `/forge-mode-arise` creates no `vault/`, as section 6 says. `/forge-grill` keeps its draft in the game's `docs/specs/`.
 - **When a vague request fails without it:** `intent-to-implementation`.
 - **Not planned:** a worker agent, a playbook library, automatic formatting hooks, knowledge-sync hooks.
 
-Until Milestone 2, `forge-mode` asks its own questions and updates `HANDOFF.md` itself.
+`forge-mode` leaves open questions to `forge-grill` and the handoff to `forge-handoff`.
 
 ### Component boundaries
 
@@ -282,7 +282,7 @@ Without Studio, the result is `PENDING_STUDIO` with a manual checklist. Feel is 
 - **Trade-off:** moving general findings is a manual step. The alternative, one shared vault, mixes game secrets and general advice.
 - **Validated by:** in Milestone 1, one real pilot finding is recorded and found again in a fresh session.
 
-`HANDOFF.md` uses the six sections in `docs/specs/commands.md`. `forge-mode` updates it after each milestone step, when blocked and before stopping. It adds the place id, sync state and unsaved Studio work. The hook shows it when a session starts, resumes or has been compacted, and `forge-mode` checks it against the files before trusting it. Claude Code's `/resume` restores a conversation; the handoff also works for another person or computer.
+`HANDOFF.md` uses the six sections in `docs/specs/commands.md`. `forge-handoff` updates it after each milestone, when blocked and before stopping. It adds the place id, sync state and unsaved Studio work. The hook shows it when a session starts, resumes or has been compacted, and `forge-mode` checks it against the files before trusting it. Claude Code's `/resume` restores a conversation; the handoff also works for another person or computer.
 
 ## 7. Evaluation
 

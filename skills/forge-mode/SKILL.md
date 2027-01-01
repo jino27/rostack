@@ -12,11 +12,11 @@ Request: $ARGUMENTS
 
 ## Steps
 
-1. **Pick up.** Read `HANDOFF.md` and `CLAUDE.md` in the game folder. Check what the handoff claims against the files and `git status`. The files win; tell the user about any claim that was wrong. Search the game's `vault/`, if it exists, for words from the request.
+1. **Pick up.** Read `HANDOFF.md` and `CLAUDE.md` in the game folder. Check what the handoff claims against the files and `git status`. The files win; tell the user about any claim that was wrong. Search the game's `vault/`, if it exists, for words from the request. If `HANDOFF.md` and `CLAUDE.md` are both missing, tell the user that `/forge-mode-arise` sets a folder up; only they can start it. Continue without it if they prefer.
    *Done when* you know the current state and every handoff claim this task relies on is checked.
-2. **Restate.** In the user's own terms: the goal, the smallest version that meets it, and done-checks. Each done-check is something that can be observed to pass or fail, including what must *not* happen. Choose reversible defaults yourself and name them. Ask, one question at a time, only when the answer changes behavior, architecture, cost or assets and the files cannot answer it.
+2. **Restate.** In the user's own terms: the goal, the smallest version that meets it, and done-checks. Each done-check is something that can be observed to pass or fail, including what must *not* happen. Choose reversible defaults yourself and name them. When something that changes behavior, architecture, cost or assets is still open and the files do not answer it, load the `rostack:forge-grill` skill. It asks the questions and returns with an approved summary.
    *Done when* each done-check could be failed by a wrong build.
-3. **Set the approval tier** with [references/approval.md](references/approval.md). A consequential task gets one alignment summary and waits for a yes.
+3. **Set the approval tier** with [references/approval.md](references/approval.md). A consequential task gets one alignment summary and waits for a yes. A yes given in `forge-grill` is that yes; do not ask again for the same scope.
 4. **Choose the workflow** and follow it:
    - New or changed behavior: [workflows/feature.md](workflows/feature.md)
    - Something is broken: [workflows/bug.md](workflows/bug.md)
@@ -32,7 +32,7 @@ Request: $ARGUMENTS
    Fix a failure before the next step. Behavior that needs the engine is checked in Studio with [references/studio-check.md](references/studio-check.md).
 6. **Review** when the change touches networking, saved data, purchases or a release. Start the `rostack:forge-reviewer` agent with the goal, the done-checks, the changed files and the full check output. Leave your own opinion of the change out. If agents are unavailable, review in a separate pass and label it "not independent".
    Reproduce each reported defect with a test or Studio output, then fix it. Report the ones that did not reproduce.
-7. **Hand off.** Update `HANDOFF.md` and report.
+7. **Hand off.** Load the `rostack:forge-handoff` skill to update `HANDOFF.md`, then report. Do the same after each finished milestone, when blocked and before stopping. Skip it when nothing the next session needs has changed.
 
 ## Principles
 
@@ -61,6 +61,6 @@ End with these, in under 15 lines:
 - `PENDING_STUDIO` for anything that needs Studio when it is unavailable, with the manual steps. `PENDING_HUMAN` for feel and looks until the user decides. `UNVERIFIED` for anything else you could not check.
 - The next step.
 
-## HANDOFF.md
+## Lasting notes
 
-Update it after each finished step, when blocked and before stopping. Keep the six headings it starts with. Under **Active context** record the place id, the sync state and any unsaved Studio work. Under **Exact next step** write one instruction. Write lasting decisions and findings to the game's `vault/` and link them. Secrets never go in either.
+Write findings that outlive this task to the game's `vault/`. Secrets never go there.
