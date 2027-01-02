@@ -20,6 +20,10 @@ properties:
     displayName: "Updated"
   note.verified_on:
     displayName: "Checked on"
+  note.state:
+    displayName: "State"
+  note.last_tested:
+    displayName: "Last tested"
   formula.change:
     displayName: "Change"
   formula.days_since_check:
@@ -45,6 +49,22 @@ views:
     summaries:
       first_rating: Average
       rating: Average
+  - type: table
+    name: "Features"
+    filters:
+      and:
+        - 'type == "feature"'
+        - 'status != "deprecated"'
+    groupBy:
+      property: state
+      direction: DESC
+    sort:
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - state
+      - last_tested
   - type: table
     name: "All notes"
     filters: 'status != "deprecated"'

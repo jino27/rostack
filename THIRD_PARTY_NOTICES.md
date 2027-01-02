@@ -42,6 +42,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+Added 2027-01-02, adapted from the same project: the task list with visible skipped steps and the rule about naming principles (`poteto-mode`), `workflows/until-good.md` (`hillclimb`, `autonomous-run`, `show-me-your-work`), and independent versions with a judge in `workflows/prototype.md` (`arena`), `references/blast-radius.md` (`blast-radius`), the professional view in `references/understand.md` (`sharpen`, `reframe`) and `forge-help` (`ketchup`, `bro`, `poteto-help`).
+
 ## roblox-vfxmith
 
 The questions and the taste file in `skills/forge-learn/SKILL.md` are adapted from `skills/vfx-feedback/SKILL.md` in [roblox-vfxmith](https://github.com/Frxctured/roblox-vfxmith), commit `593834d`. MIT License, Copyright (c) 2026 Frxctured. The license text is the same as the one above.
@@ -65,3 +67,7 @@ The notes in `vault/` are written in rostack's own words, and no code was copied
 ## image-to-3d
 
 `skills/image-to-3d/` and its script are written for rostack; no code or text was copied. The ideas come from [img2threejs](https://github.com/img2threejs/img2threejs) (Apache-2.0), [AssetFurnace](https://github.com/Bingeljell/image-to-3dlab) (Apache-2.0), [TRELLIS Studio](https://github.com/yoslo59/TRELLIS-Studio) (MIT) and `blender-image-to-3d` (MIT, Copyright (c) 2026 Majid Manzarpour), which measures outlines in a similar way.
+
+## graphify
+
+`scripts/map.mjs` and `skills/forge-map/` were inspired by [graphify](https://github.com/Graphify-Labs/graphify) (Apache-2.0): a graph that is asked before files are read, guesses marked as guesses, and the names of some commands. No code or text was taken.

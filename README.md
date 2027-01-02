@@ -2,17 +2,19 @@
 
 A [Claude Code](https://claude.com/claude-code) plugin for building Roblox games in small, checked steps. It asks before risky actions, protects work made in Roblox Studio, and separates what was tested from what was not. It is meant for both beginners and experienced developers.
 
-> **Status: early (0.1.0).** The plugin is built and its scripts are tested. The four commands have not been tried end to end yet, and nothing shows that rostack does better than plain Claude Code. See [What is tested](#what-is-tested).
+> **Status: early (0.1.0).** The scripts are tested, and the main commands were tried in real sessions on Haiku, without Roblox Studio. Nothing shows yet that rostack does better than plain Claude Code. See [What is tested](#what-is-tested).
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `/forge-mode-arise` | Sets up a new or existing game folder. It adds only missing files and never replaces yours. It also sets up Obsidian for the notes, and asks which model and effort each subagent should use. |
-| `/forge-mode` | Does one piece of game work in small steps, with a check after each one. This is the main command. It has 17 workflows: feature, bug, performance, refactor, research, prototype, design, animation, VFX, 3D model, map, UI, sound, saved data, purchases, playtest and release. |
-| `/forge-grill` | Settles an unclear request, one question at a time, after reading what the files already answer. |
+| `/forge-mode` | Does one piece of game work in small steps, with a check after each one. Rough or dictated wording is fine: it first explains in depth what it understood, and asks a few questions when the result could differ. This is the main command. It has 18 workflows: feature, bug, performance, refactor, research, prototype, design, animation, VFX, 3D model, map, UI, sound, saved data, purchases, playtest, release, and "keep going until it is good". |
+| `/forge-grill` | Settles a larger unclear design with a few questions at a time, and writes it down as a spec. |
 | `image-to-3d` | Turns a picture into a 3D model. Picks the best way (Blender, Roblox's own generator or an outside one) and compares the result with your picture. Starts by itself when you give a picture and want a model. |
-| `/forge-learn` | Learns your taste. Give your opinion on a result, or share a video or link you like, and it finds the cause and saves a rule that the next task reads first. `/forge-learn refresh` corrects notes when Roblox changes its docs. |
+| `/forge-learn` | Learns your taste. Give your opinion on a result, or share a video or link you like, and it finds the cause and saves a rule that the next task reads first. When you had to correct something several times before you liked it, it saves what the first version missed. `/forge-learn refresh` corrects notes when Roblox changes its docs. |
+| `/forge-map` | Draws a map of your game from its code: every feature, what it shares with others, how to reach it, what proves it works, and whether it changed since it was last tested. Look at it in Obsidian (`vault/map.canvas`), or ask it questions such as "what uses the slam radius?". Inspired by [graphify](https://github.com/Graphify-Labs/graphify). |
+| `/forge-help` | Explains in plain words: what something meant, what happened while you were away, what you have to decide, or which command to use. It changes nothing. |
 | `/forge-contribute` | Reports a rostack problem, sends a test result, shares a lesson or opens a pull request on GitHub. It collects proof, looks for private data, and shows you everything before posting. |
 | `/forge-handoff` | Saves the current state to `HANDOFF.md` so a new session can continue. |
 
@@ -34,7 +36,7 @@ It also includes:
 - [Rokit](https://github.com/rojo-rbx/rokit), which installs the pinned versions of Rojo, Selene, StyLua, luau-lsp and Luau
 - Roblox Studio
 
-Built and tested on Windows. Mac and Linux are untested.
+Built and tried on Windows. The automatic tests also pass on Mac and Linux, but nobody has built a game there with rostack yet.
 
 ## Getting started
 
@@ -74,12 +76,12 @@ With the starter project, Rojo controls three folders: `Shared`, `Server` and `C
 
 | Area | State |
 |---|---|
-| Setup, guard, check and vault search scripts | Automated tests pass |
+| Setup, guard, check, vault search and map scripts | Automated tests pass |
 | Studio content survives a Rojo sync | Passed in Studio |
 | A ground slam built with rostack's rules | Server checks, effect timing and two-player damage passed in Studio. Its feel and the real Reduced Motion setting are still open |
-| The commands with a real model | Not tested |
+| The commands with a real model | Partly tested on Haiku, without Studio: see [`docs/testing.md`](docs/testing.md) |
 | The vault's `[reported]` lines | Other projects' claims, not checked |
-| The `game-craft` principles and the workflows other than feature and bug | Researched and written, not tried on a real task |
+| The `game-craft` principles and the other workflows | Feature, bug, VFX and sound were opened in live tests. The rest is researched and written, not tried |
 | Better than plain Claude Code | Not measured. The evaluation is ready in [`evals/`](evals/README.md) but has not been run |
 
 The open tests, and how to run one, are in [`docs/testing.md`](docs/testing.md).
@@ -97,7 +99,7 @@ Try an open test, report a problem, share a lesson or send a fix: see [`CONTRIBU
 Quick checks:
 
 ```
-node --test scripts/guard.test.mjs scripts/arise.test.mjs scripts/links.test.mjs scripts/vault.test.mjs
+node --test "scripts/*.test.mjs"
 claude plugin validate .
 ```
 

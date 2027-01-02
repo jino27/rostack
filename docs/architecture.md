@@ -4,6 +4,8 @@ Written 2027-01-01. Status: **approved by the user on 2027-01-01, including all 
 
 Labels: **Documented** comes from official docs. **Tested** was run in a scratch folder outside this repository. **Proposed** is a design choice. `UNVERIFIED` still needs a test. Evidence is in `docs/research/`.
 
+Removed on 2027-01-02, because this document and the built plugin replaced them: the master prompts, `docs/specs/`, `docs/record.md`, `docs/research/01-inventory.md`, `reports/` and `research_notes/`. They are in Git at commit `19d10b5`.
+
 ## 1. Summary and decisions to approve
 
 rostack is a Claude Code plugin. Each game keeps its own small set of files. The first version has one command, one Roblox skill, one reviewer, two hooks and one check script. It is sized to build the ground slam and nothing more.
@@ -32,7 +34,6 @@ Approving this document approves all ten. Name any you want changed.
 | 9 | General Roblox knowledge stays with rostack; game decisions stay with the game | 6 |
 | 10 | "Better than plain Claude Code" is measured by the rule in section 7 | 7 |
 
-Decision 4 changes `docs/specs/commands.md`, which says only the user starts it.
 
 **Approval does not cover** the steps that always ask: installing or updating tools, overwriting the Rojo Studio plugin, connecting to Studio, uploads, publishing and paid evaluation runs.
 
@@ -48,7 +49,7 @@ Decision 4 changes `docs/specs/commands.md`, which says only the user starts it.
 
 **Command names (documented):** a plugin skill is `/rostack:forge-mode`, and plain `/forge-mode` also works unless another command uses that name. No installed skill here uses a `forge-` name.
 
-**Pilot folder:** a separate folder proves that rostack works outside its own repository, and keeps this repository's instructions out of the game. The alternative is `pilots/ground-slam/` here, which needs no new folder but mixes the two. `MasterPrompt.md` limits work to this repository, so the new folder needs your approval.
+**Pilot folder:** a separate folder proves that rostack works outside its own repository, and keeps this repository's instructions out of the game. The alternative is `pilots/ground-slam/` here, which needs no new folder but mixes the two.
 
 **Minimum version:** Claude Code 2.1.295, which added hooks that block when they fail. This computer has 2.1.322. Updating to 2.1.354 or later is recommended by the docs for current models. The desktop app may use a different version from the terminal; check both in Milestone 1.
 
@@ -115,6 +116,11 @@ The VFX craft rules go in `roblox-abilities/references/vfx.md`.
 - **Added 2027-01-02:** `docs-changed.mjs`, after a video the user sent. It reports when the Roblox pages behind the vault's `[docs]` lines change. At the user's request, `/forge-learn` has a refresh mode that then rewrites the changed facts without asking about each one. It may touch only `[docs]` lines; taste, results and tested facts stay as they are.
 - **Added 2027-01-02, at the user's request:** `/forge-mode-arise` also sets up Obsidian (only where no `.obsidian` exists), the models table, and a check for Git, Rokit, Obsidian and Blender.
 - **Added 2027-01-02, at the user's request:** `/forge-contribute`, GitHub forms, `CONTRIBUTING.md`, `docs/testing.md` and automatic checks on GitHub. People can report, test, share and change, each with proof. `contribute.mjs` looks for private data and sends nothing. Posting always asks, with the full text shown. The checks on GitHub run with read-only rights and no secrets.
+- **Added 2027-01-02, at the user's request:** `references/understand.md` in `forge-mode`, step 2. Before building, it shows an in-depth reading of the request, grounded in the code, `game-craft` and the vault, and asks several questions together. The user prefers several questions at once to silent defaults, so `forge-grill` also no longer asks one at a time.
+- **Added 2027-01-02, at the user's request:** `forge-learn` also learns from the whole way to a liked result. It notes each correction while the user steers, and once they are satisfied it compares the first version with the last, so that the next first version starts there. Rules that fit every game go in `~/.rostack/taste.md`, outside the plugin.
+- **Added 2027-01-02, after a second study of pstack:** a task list with visible skipped steps, naming only principles from files opened in the session, and the `until-good` workflow. See `docs/research/07-pstack-flow.md`.
+- **Added 2027-01-02, after the live evaluation:** the hook `route.mjs`. On Haiku, `forge-mode` started in 1 of 6 requests that needed it, and `forge-learn` missed praise and corrections, although both worked once started. A rules file in the game helped with praise only, so a short reminder now comes with each message, in Roblox games only. The reviewer also calculates every formula, after it called a reversed damage falloff correct.
+- **Shortened 2027-01-02, after a blind comparison:** `forge-mode`, `understand.md`, `forge-learn`, `forge-grill` and the reminder. What is needed only sometimes moved to `references/tools.md` and `references/lasting-notes.md`. See `docs/research/06-live-evaluation.md`.
 - **Not planned:** a worker agent, automatic formatting hooks, knowledge-sync hooks.
 
 `forge-mode` leaves open questions to `forge-grill` and the handoff to `forge-handoff`.
@@ -283,12 +289,13 @@ Without Studio, the result is `PENDING_STUDIO` with a manual checklist. Feel is 
 | Claude Code memory | Personal preferences |
 
 - **Reading:** `forge-mode` searches both vaults with `scripts/vault.mjs` before larger work, and opens only matching notes. The reasons are in `vault/decisions/ADR-0001-small-searchable-vault.md`.
+- **Map of the game, added 2027-01-02:** `scripts/map.mjs` reads the code and writes `vault/map.md`, `vault/map.canvas` and one note per feature. Inspired by graphify: ask a graph before reading files, mark guesses, and commands such as `query`, `explain`, `path`, `affected`, `update` and `watch`. graphify itself was not used, because it does not know remotes, settings, tags, keys or Studio objects, and needs Python. The script rewrites only the part of a note between its two marks; people own the rest. A note stores a fingerprint of the code it was tested with, so "tested" turns into "changed" without anyone remembering it.
 - **Writing:** in a game session, findings go in the game's vault. General ones are moved to rostack's vault later, from a rostack session. An installed plugin folder can be replaced on update, so nothing is written there.
 - **Created at setup since 2027-01-02:** `/forge-mode-arise` adds an index, a glossary and a lessons file. Before, the vault was to appear with its first finding, and the user rightly missed it.
 - **Trade-off:** moving general findings is a manual step. The alternative, one shared vault, mixes game secrets and general advice.
 - **Validated by:** in Milestone 1, one real pilot finding is recorded and found again in a fresh session.
 
-`HANDOFF.md` uses the six sections in `docs/specs/commands.md`. `forge-handoff` updates it after each milestone, when blocked and before stopping. It adds the place id, sync state and unsaved Studio work. The hook shows it when a session starts, resumes or has been compacted, and `forge-mode` checks it against the files before trusting it. Claude Code's `/resume` restores a conversation; the handoff also works for another person or computer.
+`HANDOFF.md` uses the sections in `templates/game/HANDOFF.md`. `forge-handoff` updates it after each milestone, when blocked and before stopping. It adds the place id, sync state and unsaved Studio work. The hook shows it when a session starts, resumes or has been compacted, and `forge-mode` checks it against the files before trusting it. Claude Code's `/resume` restores a conversation; the handoff also works for another person or computer.
 
 ## 7. Evaluation
 
@@ -324,7 +331,7 @@ Claude Code's `claude plugin eval` command runs both sides and compares them. In
 - Results are published as a private page by default. Always pass `--no-publish`.
 - Every run uses your plan. Three tasks make 18 runs plus judging. Set a cost limit and ask you first.
 
-**Two more small cases:** rostack must not start on a small, clear edit, and must not claim a playtest it did not run. Criterion 5 and the other starting cases in `docs/specs/knowledge-and-evals.md` are added when the part they test exists.
+**Two more small cases:** rostack must not start on a small, clear edit, and must not claim a playtest it did not run.
 
 ## 8. Repository structure
 
@@ -363,7 +370,6 @@ slam-pilot/                      the game
 
 - `evals/` is added in Milestone 3, when there are cases to run.
 - Skill folders are flat, because category folders are not found by default.
-- `MasterPrompt.md`, `MasterPrompt.original.md`, `reports/` and `research_notes/` stay where they are.
 
 ## 9. Risks, unknowns and rejected ideas
 

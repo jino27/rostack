@@ -207,7 +207,7 @@ async function runGroup(name, cases, baseline) {
   const model = await startModel(calls);
   try {
     if (!baseline) cpSync(join(ROOT, "templates", "game"), folder, { recursive: true });
-    mkdirSync(join(folder, "vault"));
+    mkdirSync(join(folder, "vault"), { recursive: true });
     for (const n of [1, 2, 3]) writeFileSync(join(folder, "vault", `standin-${n}.md`), "stand-in\n");
     await command("git", ["init", "-q"], folder);
     let plugin = ROOT;

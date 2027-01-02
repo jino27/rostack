@@ -1,6 +1,6 @@
 ---
 name: forge-grill
-description: Settles the important open questions about Roblox work before it is built, one question at a time. Use when a request's behavior, architecture, system boundaries or trade-offs are unclear and the files do not answer them, or when asked to be grilled about a plan. Skip for routine edits and clear requests.
+description: Settles the important open questions about Roblox work before it is built, with a few questions at a time and a written spec. Use when a request's behavior, architecture, system boundaries or trade-offs are unclear and the files do not answer them, or when asked to be grilled about a plan. Skip for routine edits and clear requests.
 argument-hint: "[the idea, plan or spec to settle]"
 ---
 
@@ -20,14 +20,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/vault.mjs" "<the subject>" --game <game fold
 
 Check engine facts in Roblox's current docs.
 
-**When the request names a feeling or a look** ("make it realistic", "more satisfying", "like this video"), first turn it into things that can be built:
-
-- The systems it touches: for example motion, effects, sound, camera, light, controls, rules.
-- For each, what would be seen or measured when it is right: a time, a size, a count, a state. Mark an untested number as a starting value.
-- **Needed** for the result, **helpful** and fitting, or **optional** with its cost. Never move an optional idea into the plan by yourself.
-- What a costly choice means for phones, and a cheaper way.
-
-Keep the user's direction. Leave out systems that do not matter here.
+For a feeling or a look ("make it realistic", "like this video"), split the systems it touches into **needed**, **helpful** and **optional** with its cost, each with what would be seen or measured when it is right. Never move an optional idea into the plan by yourself.
 
 Then list, for yourself, every open point and sort it:
 
@@ -43,14 +36,11 @@ A spec the user gives you is a draft. Keep what it settles, and look for contrad
 
 ## 2. Ask
 
-Before the first question, show in a few lines what you understood, what you found, the defaults you chose, and for a feeling or look, the needed, helpful and optional parts.
+Before the first questions, show the reading from [understand](../forge-mode/references/understand.md), part 2, with the defaults you chose.
 
-- One question per message, then wait. Ask first what other answers depend on.
-- Give two or three real options, what each one costs the player or the developer, and the one you recommend.
-- Describe what happens in the game, in the user's own level of wording. Explain a Roblox term the first time.
+- Ask as in part 3 there. Only a question whose options depend on another answer waits for the next round.
 - "You decide" settles it: take your recommendation and record it as a default.
-- When an answer conflicts with an earlier answer or with the code, show the conflict and ask which wins.
-- After each answer, drop the questions it settled.
+- When an answer conflicts with an earlier one or with the code, show the conflict and ask which wins.
 
 Stop when only safe defaults are left. If nothing needed asking, say so and go to step 4.
 

@@ -7,7 +7,7 @@ tags: [vault, knowledge, search, obsidian]
 aliases: ["ADR-0001: A small vault, found by search"]
 created: 2027-01-02
 updated: 2027-01-02
-sources: ["MasterPrompt.original.md section 17", "lihfolk-cy/v2-vault"]
+sources: ["the first master prompt, section 17 (Git, 19d10b5)", "lihfolk-cy/v2-vault"]
 related: ["[[index]]"]
 ---
 

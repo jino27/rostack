@@ -15,8 +15,8 @@ Reference only. Keep out of Git and do not publish.
 
 | File | Author | Topic | License | Status | Trust | Knowledge |
 |---|---|---|---|---|---|---|
-| `particle and model kit.rbxm` | Quantack, Antimatter, B1GPIG (kit); textures by others | Particle textures, models | Unclear; the makers say they do not own about 99% of the textures | `reviewed`, offline parse | Four simple scripts; not opened in Studio | `docs/research/01-inventory.md` section 5 |
-| `ui_skill.zip` | Unnamed owner; parts by several authors | Roblox UI skills, icons | Mixed: some MIT and CC0, much with none | `reviewed`, entry files only | Uses `loadstring`; review before running | `docs/research/01-inventory.md` section 5 |
+| `particle and model kit.rbxm` | Quantack, Antimatter, B1GPIG (kit); textures by others | Particle textures, models | Unclear; the makers say they do not own about 99% of the textures | `reviewed`, offline parse | Four simple scripts; not opened in Studio | Removed inventory, in Git at `19d10b5` |
+| `ui_skill.zip` | Unnamed owner; parts by several authors | Roblox UI skills, icons | Mixed: some MIT and CC0, much with none | `reviewed`, entry files only | Uses `loadstring`; review before running | Removed inventory, in Git at `19d10b5` |
 
 ## Repositories
 
@@ -69,7 +69,7 @@ MDA, the self-determination study, Valve's Team Fortress 2 and Left 4 Dead paper
 
 ## Videos
 
-Creators keep their rights, so use these for study only. Dates come from `research_notes/`. Studied again on 2027-01-02 with more frames and every spoken caption read in full: `docs/research/05-videos.md`. The first pass is in `docs/research/03-vfx.md` section 3.
+Creators keep their rights, so use these for study only. Dates come from the first research notes, in Git at `19d10b5`. Studied again on 2027-01-02 with more frames and every spoken caption read in full: `docs/research/05-videos.md`. The first pass is in `docs/research/03-vfx.md` section 3.
 
 | # | Video | Channel | Topic | Date; length | Status | Evidence | Value |
 |---|---|---|---|---|---|---|---|
@@ -98,8 +98,10 @@ Creators keep their rights, so use these for study only. Dates come from `resear
 | 22 | [Before Your First Game With AI](https://www.youtube.com/watch?v=DdIe9pIyoy0) | Stefan 3D AI | Making games with AI | 2026-12-02; 30:36 | `transcript_only` | Full captions | Medium; promotes a generator |
 | 23 | [Claude + Obsidian for Roblox](https://www.youtube.com/watch?v=mHcXNpLnU5I) | slinkygood | Notes for Claude | 2026-11-19; 9:01 | `transcript_only` | Full captions | Medium: confirms the vault's design |
 | 24 | [AI Agent Brains Just Got INSANE](https://www.youtube.com/watch?v=dZ-Uj4bZBsY) | Tech With Tim | Notes that update themselves | 2026-11-27; 18:30 | `transcript_only` | Full captions | Medium; sponsored by the scraping service it uses |
+| 25 | [pstack Full Guide](https://www.youtube.com/watch?v=UXcMa3fOHXk) | Julio Daniel Reyes | How pstack works | 2026-10-15; 19:21 | `transcript_only` | Full captions | **High**: shows the flow, not only the parts |
+| 26 | [Pstack: How a Cursor Engineer Ships Code With AI](https://www.youtube.com/watch?v=4wBVuj2an8E) | Eric Tech | pstack by stage | 2026-10-15; 14:56 | `transcript_only` | Full captions | Medium; part of it is an advert |
 
-Video 3 appeared twice in the original list. It is registered once. The user sent 17 to 24 later, together with video 8 again.
+Video 3 appeared twice in the original list. It is registered once. The user sent 17 to 26 later, together with video 8 again.
 
 ## Image to 3D
 

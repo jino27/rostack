@@ -1,55 +1,46 @@
 # Handoff
 
-Updated 2027-01-02. Earlier details: `docs/record.md`.
+Updated 2027-01-02.
 
 ## Goal and status
 
-- **Milestone 1:** built. Success criterion 4 passes. Criterion 1 is not fully met: the feel and the real Reduced Motion setting are open (`slam-pilot/evidence/step7/results.md`).
-- **Milestone 2:** `/forge-handoff`, `/forge-mode-arise` and `/forge-grill` are **built, not tested** with a real model. `/forge-mode-arise` now also sets up Obsidian and the model and effort for each subagent role.
-- **Craft and workflows (2027-01-02):** the `game-craft` skill (12 disciplines) and 15 new workflows are **written from research, not tried** on a real task.
-- **Vault (2027-01-02):** 27 notes and a search. New games get a vault too. Scripts tested; use by Claude **not tried** (test 10).
-- **Videos (2027-01-02):** 23 studied: `docs/research/05-videos.md`. New timing **not tried in Studio**.
-- **`/forge-learn` (2027-01-02):** saves taste, results and mistakes. Followed by hand once, on the slam. **Not tried** in a fresh session (test 11). Its refresh mode rewrites notes when Roblox's docs change: followed by hand on a copy, **not tried** in a fresh session.
-- **`image-to-3d` (2027-01-02):** picture to model. Shape tried by hand on one anvil; **not tried** in Studio, with a generator, or in a fresh session (test 12).
-- **`/forge-contribute` (2027-01-02):** issues, test results, lessons and pull requests with proof, and a check for private data. The check is tested; sending is **not tried** (T18).
-- **Milestone 3:** closed; the evaluation was never run.
+rostack is a Claude Code plugin for Roblox games: 11 skills, one reviewer, three hooks, 18 workflows and a searchable vault. All of it is built. What is missing is proof in Roblox Studio and on stronger models than Haiku.
 
 | Success criterion | State |
 |---|---|
-| 1. Pilot built and proven | Partly. Feel and Reduced Motion are `PENDING_HUMAN` (tests 7 and 8) |
+| 1. Pilot built and proven | Partly. Feel and Reduced Motion are `PENDING_HUMAN` (T7 and T8) |
 | 2. Better than plain Claude Code | `UNVERIFIED`. Do not claim it |
-| 3. A fresh session resumes | `UNVERIFIED` (test 6) |
+| 3. A fresh session resumes | Passed on Haiku, without Studio |
 | 4. Syncing loses nothing | Passed |
 | 5. Works for beginner and expert | `UNVERIFIED` |
 
-
 ## Completed and verified
 
-Last run 2027-01-02, all passing:
-
-- All tests in `scripts/` and `evals/harness/`, `check.mjs ../slam-pilot`, and `claude plugin validate .` with warnings.
+- Live sessions on Haiku, with a blind comparison of long and short skill texts: `docs/research/06-live-evaluation.md`.
+- `/forge-map` opened in Obsidian with a sample game: cards, colors, links and the "Features" table work.
+- Last run 2027-01-02, all passing: `scripts/*.test.mjs`, `evals/harness/`, `guard-live.mjs`, `vault.mjs --check`, `check.mjs ../slam-pilot`, and `claude plugin validate .` with warnings.
 
 ## Key decisions
 
-- Architecture and Milestone 2 design: approved 2027-01-01.
-- Steps start without a go-ahead. Installs, Studio connection, uploads, publishing and paid runs always ask.
+- An unclear request gets an in-depth reading and several questions at once. A clear one is built with named defaults.
+- Installs, Studio connection, uploads, publishing and paid runs always ask. Normal steps do not.
 - Models: Haiku for simple work, Sonnet for general work and animation, Opus for planning and critique. Per game in `.claude/rules/rostack-models.md`.
-- Every ability gets a wind-up, easing and layered effects (`skills/roblox-abilities/references/vfx.md`).
-- rostack covers every kind of game work (user, 2027-01-02), with pstack as the model for breadth.
-- No paid evaluation runs (user, 2027-01-01). How to run one: `evals/README.md`.
+- Every ability gets a wind-up, easing and layered effects.
+- No paid evaluation runs (user, 2027-01-01). Live tests use Haiku.
 - Nothing is used from `particle and model kit.rbxm` or `ui_skill.zip`.
+- Skill text stays short. Before adding more, compare with and without it.
 
 ## Active context
 
-- Branch `main`, public at https://github.com/jino27/rostack.
-- `slam-pilot` has a full vault; the slam's code is unchanged. Its place id is 91583559402139. Its `Workspace.Dummies` may be unsaved in Studio.
+- Branch `main`, public at https://github.com/jino27/rostack. License MIT.
+- The desktop app loads an older copy of rostack until it is updated there.
+- `slam-pilot` has uncommitted setup files from rostack. Its place id is 91583559402139, and its `Workspace.Dummies` may be unsaved in Studio.
 - Keep shared files in `templates/game/` and `slam-pilot` the same.
-- License: MIT, chosen 2027-01-02 at the user's request. Still missing: an icon for the plugin directory.
 
 ## Unverified
 
-All open tests, T1 to T18, with their setup, are in [docs/testing.md](docs/testing.md). Others can send results with `/forge-contribute`. Tests named in this file, such as "test 11", are T11 there.
+The open tests are in [docs/testing.md](docs/testing.md). Most important: T7, T8, T12 and T14 in Studio.
 
 ## Exact next step
 
-The user runs T1 to T12 when ready, starting with the setup block. Fix what fails.
+Build one real feature in `slam-pilot` with Studio open, then run `/forge-map` there.

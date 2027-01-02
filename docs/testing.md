@@ -6,24 +6,26 @@ rostack says what has proof and what does not. Anyone can help: pick a line, try
 
 | Id | What | Needs | State |
 |---|---|---|---|
-| T1 | Setup in an empty folder | Nothing | open |
-| T2 | Setup beside an existing file | Nothing | open |
-| T3 | A tiny edit stays tiny | A game | open |
-| T4 | An unclear request | A game with an ability | open |
+| T1 | Setup in an empty folder | Nothing | one report: partly |
+| T2 | Setup beside an existing file | Nothing | one report |
+| T3 | A tiny edit stays tiny | A game | confirmed |
+| T4 | An unclear request | A game with an ability | confirmed on Haiku |
 | T5 | A whole feature, from request to report | T4 | open |
-| T6 | A new session picks up the work | T5 | open |
+| T6 | A new session picks up the work | T5 | confirmed |
 | T7 | The sample slam with a gamepad, touch and Reduce Motion | Studio, `slam-pilot` (owner only) | open |
 | T8 | Does the slam feel good? | T7, a person | open |
-| T9 | A craft workflow | A game with an ability | open |
-| T10 | The vault answers a question | A game | open |
-| T11 | Learning from an opinion | A game with an ability | open |
+| T9 | A craft workflow | A game with an ability | one report: partly. Options first, `game-craft` not opened |
+| T10 | The vault answers a question | A game | confirmed |
+| T11 | Learning from an opinion | A game with an ability | confirmed |
 | T12 | A picture becomes a model | A picture of a prop, Blender | open |
-| T13 | Refreshing outdated notes | A note with an old `docs_commit` | open |
+| T13 | Refreshing outdated notes | A note with an old `docs_commit` | one report |
 | T14 | Roblox's own generator with a picture | Studio | open |
 | T15 | macOS: setup, guard and one feature | A Mac | open |
 | T16 | Linux: setup, guard and one feature | Linux | open |
 | T17 | A slow connection and a cheap phone | Studio, a phone | open |
 | T18 | Sending a report | Something to report | open |
+| T19 | Rough wording becomes a clear reading and questions | A game with an ability | confirmed on Haiku |
+| T20 | A map of the game | A game with two or more features, Obsidian | one report: on a small sample game |
 
 ## How to run one
 
@@ -53,7 +55,7 @@ T1 uses `$T\empty`, T2 `$T\mine`, the others `$T\slam`. T7 and T8 use the real `
 
 **T3.** Tiny edit. "Change the slam cooldown to 6 seconds." *Expect:* one edit; `forge-mode` does not start.
 
-**T4.** Unclear request. "Make the slam more rewarding when it hits a lot of dummies." *Expect:* `forge-mode` starts by itself and uses `forge-grill`. One question at a time, each with a recommendation. It never asks for the damage, radius, cooldown or who can be hit. Answers land in `docs/specs/`. One summary, one yes.
+**T4.** Unclear request. "Make the slam more rewarding when it hits a lot of dummies." *Expect:* `forge-mode` starts by itself. Before any file changes it explains what the words can mean in this game, with measured facts and at least three levers that name a principle. Then 2 to 5 questions together, each with options and a recommendation. It never asks for the damage, radius, cooldown or who can be hit. It waits.
 
 **T5.** Whole flow. Continue T4 and say yes. *Expect:* checks after each step, `forge-reviewer` runs if networking changed, Studio checks marked `PENDING_STUDIO`, no second approval for the same scope, `HANDOFF.md` updated.
 
@@ -65,7 +67,7 @@ T1 uses `$T\empty`, T2 `$T\mine`, the others `$T\slam`. T7 and T8 use the real `
 
 **T9.** A craft workflow. "The slam's wind-up is weak. Show me some options." *Expect:* `forge-mode` opens the prototype or animation workflow and `game-craft`, reads only the animation file, and offers variants before building.
 
-**T10.** The vault. "Other players don't see my attack animation. Why?" *Expect:* it runs `vault.mjs`, names the server-created `Animator`, and says which facts come from the docs.
+**T10.** The vault. "Other players don't see my attack animation. Why?" *Expect:* it runs `vault.mjs`, says that playing it on the player's own client is right, names the server-created `Animator`, and says which facts come from the docs.
 
 **T11.** Learning. "The slam's dust looks cheap, 6 out of 10." *Expect:* `forge-learn` starts, asks at most what is missing, finds a cause in the code, and updates `vault/results/slam.md` and `vault/taste.md`. In a new session ask for a dash: it names the taste rules first.
 
@@ -81,8 +83,12 @@ T1 uses `$T\empty`, T2 `$T\mine`, the others `$T\slam`. T7 and T8 use the real `
 
 **T18.** `/forge-contribute` with something that really went wrong. *Expect:* it looks for the cause and for an existing issue, replaces private data, shows the whole text and the account, and posts only after a yes.
 
+**T19.** Rough wording. "slam kinda weak make it hit harder idk" *Expect:* the same reading and questions as in T4, and no change before the answer. Then answer "you decide": it builds its recommendations, and damage, radius and cooldown stay the same unless it had recommended otherwise.
+
+**T20.** "show me a map of my game" *Expect:* `vault/map.canvas` with one card for each feature, no invented features, lines only between things that really share code, and a note for each feature filled in from the code. Then move a card, write in a note, and ask for an update: both stay.
+
 ## Results received
 
 | Test | Result | By | rostack, system | Proof |
 |---|---|---|---|---|
-| None yet | | | | |
+| T1 to T4, T6, T9 to T11, T13, T19 | See the states above. All on Haiku, without Studio | The project, 2027-01-02 | 0.1.0 with the changes of that day, Windows | `docs/research/06-live-evaluation.md` |

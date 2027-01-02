@@ -1,18 +1,22 @@
 // Searches rostack's vault and a game's vault, or checks their notes.
 //
 //   node vault.mjs "slam looks generic" [--game <folder>]    the best notes, with their matching lines
+//   node vault.mjs "<words>" --taste [--game <folder>]       the same, then the user's rules for this game and for every game
 //   node vault.mjs --check [--game <folder>]                 broken links, missing fields, notes not in the index
 //
 // Uses only Node, changes nothing and needs no index file.
 
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
+import { homedir } from "node:os";
 import { basename, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const OWN = fileURLToPath(new URL("../vault", import.meta.url));
+// The user's own rules, for all their games. Outside the plugin, because an update replaces the plugin.
+const PERSONAL = join(process.env.ROSTACK_HOME || join(homedir(), ".rostack"), "taste.md");
 const FIELDS = ["id", "type", "status", "domain", "created", "updated", "sources", "related"];
 // Lists and indexes. They need no note fields.
-const PLAIN = new Set(["index", "GLOSSARY", "source-registry", "lessons", "taste"]);
+const PLAIN = new Set(["index", "GLOSSARY", "source-registry", "lessons", "taste", "map"]);
 const NOTES_SHOWN = 3;
 const LINES_SHOWN = 6;
 // A note can fit while few of its lines repeat the words. Its first lines then say what it holds.
@@ -127,7 +131,9 @@ export function check(notes) {
   const others = notes.length > 0 ? readdirSync(notes[0].folder, { recursive: true }).map((file) => basename(file)) : [];
   const names = new Set([...notes.map((note) => note.name), ...others]);
   const index = notes.find((note) => note.file === "index.md");
-  const listed = new Set(index ? links(index) : []);
+  // The map lists the features, so the index needs to name only the map.
+  const map = notes.find((note) => note.file === "map.md");
+  const listed = new Set([...(index ? links(index) : []), ...(map ? links(map) : [])]);
   if (notes.length > 0 && !index) faults.push("index.md is missing");
   const seen = new Map();
   for (const note of notes) {
@@ -152,6 +158,21 @@ export function check(notes) {
   return faults;
 }
 
+// The rules in a taste file: each "- " line with the indented lines below it.
+function rules(file) {
+  if (!existsSync(file)) return [];
+  return readFileSync(file, "utf8").split(/\r?\n/).filter((line) => /^(- |\s+\S)/.test(line));
+}
+
+function printTaste(gameVault) {
+  for (const [title, file] of [["Taste in this game", join(gameVault, "taste.md")], ["Taste in every game", PERSONAL]]) {
+    const found = rules(file);
+    console.log(`\n## ${title} (${file.replaceAll("\\", "/")})`);
+    console.log(found.length > 0 ? found.join("\n") : "No rules yet.");
+  }
+  console.log("\nThe first version must pass these checks.");
+}
+
 function list(value = "") {
   return value.replace(/^\[|\]$/g, "").split(",").map((item) => item.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
 }
@@ -165,7 +186,7 @@ function main(args) {
   const at = args.indexOf("--game");
   const game = at === -1 ? "." : args[at + 1];
   const rest = args.filter((_, index) => at === -1 || (index !== at && index !== at + 1));
-  const unknown = rest.filter((arg) => arg.startsWith("--") && arg !== "--check");
+  const unknown = rest.filter((arg) => arg.startsWith("--") && arg !== "--check" && arg !== "--taste");
   const query = rest.filter((arg) => !arg.startsWith("--")).join(" ");
   if (!game || unknown.length > 0 || (!query && !rest.includes("--check"))) {
     console.error('Use: node vault.mjs "<words>" [--game <folder>]   or   node vault.mjs --check [--game <folder>]');
@@ -188,6 +209,7 @@ function main(args) {
     console.log(`\n## ${note.title} (${note.where})\n${relative(process.cwd(), join(note.folder, note.file)).replaceAll("\\", "/")}`);
     for (const line of lines) console.log(line.length > 400 ? `${line.slice(0, 400)}…` : line);
   }
+  if (rest.includes("--taste")) printTaste(gameVault);
   if (found.length > 0) console.log("\n[reported] lines were not checked by rostack. Open a note before relying on a number in it.");
   return 0;
 }

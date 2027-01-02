@@ -89,6 +89,17 @@ test("tags that Obsidian cannot read are reported", (t) => {
   assert.match(output, /"2027" is not a valid/);
 });
 
+test("--taste adds the rules of this game and of every game", (t) => {
+  const folder = game(t, { "taste.md": "# Taste\n\n## Effects\n\n- **Dust spreads.** lean. Check: a.\n  More about it.\n" });
+  const home = mkdtempSync(join(tmpdir(), "rostack-home-"));
+  t.after(() => rmSync(home, { recursive: true, force: true }));
+  const taste = () => spawnSync(process.execPath, [SCRIPT, "slam", "--taste", "--game", folder], { encoding: "utf8", env: { ...process.env, ROSTACK_HOME: home } }).stdout;
+  assert.match(taste(), /Taste in this game[^]*Dust spreads[^]*More about it[^]*Taste in every game[^]*No rules yet/);
+  writeFileSync(join(home, "taste.md"), "- **Always a light.** rule. Check: b.\n");
+  assert.match(taste(), /Taste in every game[^]*Always a light/);
+  assert.doesNotMatch(vault("slam", "--game", folder).output, /Taste in/);
+});
+
 test("no match is said plainly", (t) => {
   assert.match(vault("qwertyuiop", "--game", game(t)).output, /No note matches/);
 });

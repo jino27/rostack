@@ -283,7 +283,7 @@ Every path is relative to `pstack/` at the pinned commit. In the license column,
 - **Flat skill folders.** pstack uses one folder per skill. Claude Code's docs do not say that category folders such as `.claude/skills/core/<skill>/` are found, so avoid them.
 - **A reply contract.** Each playbook ends by listing exactly what the report must contain.
 - **Workers need the rules in their brief.** They do not inherit user-only skills.
-- **Inconclusive is not a pass.** This fits the status labels in `MasterPrompt.md`.
+- **Inconclusive is not a pass.**
 
 pstack contains tests for its scripts, but no evaluation results for its skills. Its benefit is therefore a claim, not a measured fact.
 

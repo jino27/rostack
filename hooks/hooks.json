@@ -1,5 +1,5 @@
 {
-  "description": "Asks before risky shell commands and Studio scripts, and blocks them if the guard itself fails. Shows HANDOFF.md when a session starts.",
+  "description": "Asks before risky shell commands and Studio scripts, and blocks them if the guard itself fails. Shows HANDOFF.md when a session starts. In Roblox games, reminds Claude which skill fits each message.",
   "hooks": {
     "PreToolUse": [
       {
@@ -25,6 +25,20 @@
             "command": "node",
             "args": [
               "${CLAUDE_PLUGIN_ROOT}/scripts/handoff.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/route.mjs"
             ],
             "timeout": 10
           }

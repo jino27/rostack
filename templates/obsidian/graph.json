@@ -4,6 +4,7 @@
   "hideUnresolved": false,
   "showOrphans": true,
   "colorGroups": [
+    { "query": "path:features", "color": { "a": 1, "rgb": 5025616 } },
     { "query": "path:results", "color": { "a": 1, "rgb": 14701138 } },
     { "query": "path:decisions", "color": { "a": 1, "rgb": 5431473 } },
     { "query": "file:taste OR file:lessons", "color": { "a": 1, "rgb": 5419488 } }

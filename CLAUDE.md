@@ -24,5 +24,7 @@ A Claude Code plugin for building Roblox games. This file is for working on rost
 | `skills/image-to-3d/scripts/` | `node --test scripts/match.test.mjs` (needs Blender) |
 | `docs-changed.mjs`, or a `docs` field | `node --test scripts/docs-changed.test.mjs` |
 | `contribute.mjs` | `node --test scripts/contribute.test.mjs` |
+| `route.mjs` | `node --test scripts/route.test.mjs` |
+| `map.mjs` | `node --test scripts/map.test.mjs` |
 | Any plugin file | `claude plugin validate .` |
 | `templates/game/` or `check.mjs` | `node scripts/check.mjs ../slam-pilot` |
