@@ -60,7 +60,7 @@ Name a principle or note only when you opened its file in this session, and say 
    ```
    node "${CLAUDE_PLUGIN_ROOT}/scripts/check.mjs" <game folder>
    ```
-6. **Review** when the change touches networking, saved data, purchases or a release. A new or changed remote is networking, so nearly every ability needs it. Do it now, not "before release": start the `rostack:forge-reviewer` agent with the goal, the done-checks, the changed files and the check output, without your own opinion. Without agents, review in a separate pass and call it "not independent". Reproduce each defect, then fix it.
+6. **Review** when the change touches networking, saved data, purchases or a release. A new or changed remote is networking, so nearly every ability needs it. Do it now, not "before release", and without asking first: start the `rostack:forge-reviewer` agent with the goal, the done-checks, the changed files and the check output, without your own opinion. Without agents, review in a separate pass and call it "not independent". Reproduce each defect, then fix it.
 7. **Learn.** Load `rostack:forge-learn` when the user gave an opinion, asked for changes to a result, became satisfied, or corrected you, or when a check found your mistake. Save hard-won facts as in [references/lasting-notes.md](references/lasting-notes.md).
 8. **Hand off** with `rostack:forge-handoff` when something the next session needs has changed, also when blocked. Then report.
 

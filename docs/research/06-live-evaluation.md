@@ -48,6 +48,8 @@ After "you decide", the reviewer was often skipped in every version. It is now a
 
 **The map** (`/forge-map`): in the first round Haiku gave the folder around the game, and the script invented a feature named after the folder. It also left the notes empty. After the fix, 2 of 2 wrote the map, filled in the note from the code, left unknown things as `?`, and kept "tested" unset.
 
+**The retrospective** (`/forge-learn retro`): tried on two sessions from this comparison, once in the same session and once from a fresh one. Both read the log, tied their findings to real moments, proposed at most five repairs and changed no code before an answer. One found that the reviewer had been skipped "because you had not asked"; the step now says that no question is needed. Its repairs were not carried out.
+
 ## Still open
 
 - Rules that fit every game reach the personal file only about half the time.

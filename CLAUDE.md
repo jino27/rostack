@@ -26,5 +26,6 @@ A Claude Code plugin for building Roblox games. This file is for working on rost
 | `contribute.mjs` | `node --test scripts/contribute.test.mjs` |
 | `route.mjs` | `node --test scripts/route.test.mjs` |
 | `map.mjs` | `node --test scripts/map.test.mjs` |
+| `session.mjs` | `node --test scripts/session.test.mjs` |
 | Any plugin file | `claude plugin validate .` |
 | `templates/game/` or `check.mjs` | `node scripts/check.mjs ../slam-pilot` |

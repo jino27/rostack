@@ -10,6 +10,7 @@ const REMINDER = `rostack: this is a Roblox game. First tool call: the Skill too
 - wants something built, changed or improved, also in vague words; something is broken; why does the game or Roblox do this; "continue" -> rostack:forge-mode. If the result could differ clearly: explain what you understood, ask several questions, and change no file before the answer
 - more, less or better of something you just made -> make the change, then rostack:forge-learn in this same turn
 - an opinion on a result, good or bad, a change of mind, or happy at last -> rostack:forge-learn
+- asks for a retro, what went wrong, or what should go better next time -> rostack:forge-learn
 - says that you or earlier work did something wrong -> fix it, then rostack:forge-learn in this same turn, also the first time
 - wants an overview or map of the game, or asks what is connected or still untested -> rostack:forge-map
 - asks what you meant, what happened, or which command to use -> rostack:forge-help

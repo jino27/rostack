@@ -71,3 +71,9 @@ The notes in `vault/` are written in rostack's own words, and no code was copied
 ## graphify
 
 `scripts/map.mjs` and `skills/forge-map/` were inspired by [graphify](https://github.com/Graphify-Labs/graphify) (Apache-2.0): a graph that is asked before files are read, guesses marked as guesses, and the names of some commands. No code or text was taken.
+
+## Matt Pocock's skills
+
+`skills/forge-learn/references/retro.md` is adapted from `skills/engineering/retro/SKILL.md` and its guide in [mattpocock/skills](https://github.com/mattpocock/skills), commit `558baad362af1352fb24c7998d758ba15ed8d581`, rewritten for Roblox games. `scripts/session.mjs` was written for rostack.
+
+MIT License, Copyright (c) 2026 Matt Pocock. The license text is the same as the one under pstack above.

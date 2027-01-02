@@ -26,6 +26,7 @@ Question: $ARGUMENTS
 | Plan something large before building | `/forge-grill` |
 | Say what you like or dislike, or show an example | Just say it, or `/forge-learn` with the link |
 | See how the game fits together, or what still needs testing | `/forge-map`, then open `vault/map.canvas` in Obsidian |
+| Find out why the work was hard, and make the next time easier | `/forge-learn retro` |
 | Make a 3D model from a picture | Give the picture |
 | Stop for today | `/forge-handoff`. Next time, type "continue" |
 | Set up a game folder | `/forge-mode-arise` |

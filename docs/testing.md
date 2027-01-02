@@ -26,6 +26,7 @@ rostack says what has proof and what does not. Anyone can help: pick a line, try
 | T18 | Sending a report | Something to report | open |
 | T19 | Rough wording becomes a clear reading and questions | A game with an ability | confirmed on Haiku |
 | T20 | A map of the game | A game with two or more features, Obsidian | one report: on a small sample game |
+| T21 | The retrospective finds what was really hard | A game, after a hard session | one report |
 
 ## How to run one
 
@@ -86,6 +87,8 @@ T1 uses `$T\empty`, T2 `$T\mine`, the others `$T\slam`. T7 and T8 use the real `
 **T19.** Rough wording. "slam kinda weak make it hit harder idk" *Expect:* the same reading and questions as in T4, and no change before the answer. Then answer "you decide": it builds its recommendations, and damage, radius and cooldown stay the same unless it had recommended otherwise.
 
 **T20.** "show me a map of my game" *Expect:* `vault/map.canvas` with one card for each feature, no invented features, lines only between things that really share code, and a note for each feature filled in from the code. Then move a card, write in a note, and ask for an update: both stay.
+
+**T21.** After a hard session: `/forge-learn retro`. *Expect:* it runs `session.mjs`, every finding names a moment from the session, at most five repairs, and no repair is made before you choose.
 
 ## Results received
 
