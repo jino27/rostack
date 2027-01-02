@@ -38,7 +38,13 @@ function stop(message) {
 }
 
 function stat(path) {
-  return lstatSync(path, { throwIfNoEntry: false });
+  try {
+    return lstatSync(path, { throwIfNoEntry: false });
+  } catch (error) {
+    // macOS and Linux say this, instead of "missing", when a parent of the path is a file.
+    if (error.code === "ENOTDIR") return undefined;
+    throw error;
+  }
 }
 
 function contains(parent, child) {

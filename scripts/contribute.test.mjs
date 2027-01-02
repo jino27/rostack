@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { homedir, tmpdir } from "node:os";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -56,7 +56,7 @@ test("an @name is flagged, except in code", () => {
 
 test("a scan names the line, not the secret", (t) => {
   const file = join(folder(t), "report.md");
-  writeFileSync(file, `fine\n${KEY}\n${homedir()}\n`);
+  writeFileSync(file, `fine\n${KEY}\n/home/jane/game\n`);
   const { status, output } = run(["--scan", file]);
   assert.equal(status, 1);
   assert.match(output, /report\.md:2: a login key or token/);
