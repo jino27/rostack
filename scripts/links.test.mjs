@@ -1,4 +1,4 @@
-// Every file that a skill links to must exist, and every reference file must be reachable from its SKILL.md.
+// Every file that a skill or document links to must exist, and every reference file must be reachable from its SKILL.md.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -34,4 +34,22 @@ test("every file is reachable from its own SKILL.md", () => {
     return files.filter((file) => file.startsWith(join(SKILLS, skill) + (process.platform === "win32" ? "\\" : "/")) && !seen.has(file));
   });
   assert.deepEqual(unreachable.map((file) => relative(SKILLS, file)), []);
+});
+
+const ROOT = join(SKILLS, "..");
+
+test("links in the documents lead somewhere, also to headings", () => {
+  const documents = [ROOT, join(ROOT, "docs"), join(ROOT, "evals")].flatMap((folder) => readdirSync(folder).filter((name) => name.endsWith(".md")).map((name) => join(folder, name)));
+  const headings = (file) => [...readFileSync(file, "utf8").matchAll(/^#+ (.+)$/gm)].map(([, text]) => text.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, "").replaceAll(" ", "-"));
+  const broken = documents.flatMap((file) => {
+    const inside = [...readFileSync(file, "utf8").matchAll(/\]\(#([^)\s]+)\)/g)].map(([, heading]) => heading).filter((heading) => !headings(file).includes(heading));
+    return [...localLinks(file).filter((target) => !existsSync(target)).map((target) => relative(ROOT, target)), ...inside].map((target) => `${relative(ROOT, file)} -> ${target}`);
+  });
+  assert.deepEqual(broken, []);
+});
+
+test("the version is the same in the plugin, the changelog and the README", () => {
+  const { version } = JSON.parse(readFileSync(join(ROOT, ".claude-plugin", "plugin.json"), "utf8"));
+  assert.equal(/^## (\S+)/m.exec(readFileSync(join(ROOT, "CHANGELOG.md"), "utf8"))[1], version);
+  assert.ok(readFileSync(join(ROOT, "README.md"), "utf8").includes(`(${version})`));
 });

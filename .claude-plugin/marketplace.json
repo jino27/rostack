@@ -1,0 +1,6 @@
+{
+  "name": "rostack",
+  "description": "rostack, a Claude Code plugin for building Roblox games.",
+  "owner": { "name": "jino27" },
+  "plugins": [{ "name": "rostack", "source": "./" }]
+}

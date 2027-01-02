@@ -33,8 +33,8 @@ rostack is a Claude Code plugin for Roblox games: 11 skills, one reviewer, three
 ## Active context
 
 - Branch `main`, public at https://github.com/jino27/rostack. License MIT.
-- The desktop app loads an older copy of rostack until it is updated there.
-- `slam-pilot` has uncommitted setup files from rostack. Its place id is 91583559402139, and its `Workspace.Dummies` may be unsaved in Studio.
+- The owner's computer loads rostack from this folder, through `.claude-plugin/marketplace.json`.
+- `slam-pilot` has uncommitted setup files from rostack. Its `Workspace.Dummies` may be unsaved in Studio.
 - Keep shared files in `templates/game/` and `slam-pilot` the same.
 
 ## Unverified
