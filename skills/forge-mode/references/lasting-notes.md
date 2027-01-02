@@ -8,4 +8,4 @@ The game's `vault/` keeps what outlives this task: a cause that was hard to find
 - A note that is no longer true gets `status: deprecated` and a link to its replacement, and moves to `vault/_archive/`. Deleting asks first. When the vault is open in Obsidian, move and rename with its `obsidian` command, if there is one, so that links follow. Its errors start with `Error:` and still exit 0. Obsidian is never required.
 - Then run `node "${CLAUDE_PLUGIN_ROOT}/scripts/vault.mjs" --check --game <game folder>`, and report which notes were added or changed.
 
-Never write to rostack's own vault from a game: an update can replace it.
+Never write to studstax's own vault from a game: an update can replace it.

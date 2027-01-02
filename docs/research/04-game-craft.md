@@ -1,10 +1,10 @@
 # Game craft and workflows
 
-Written 2027-01-02, at the user's request: compare rostack with pstack, then cover every kind of game work, with researched principles for each.
+Written 2027-01-02, at the user's request: compare studstax with pstack, then cover every kind of game work, with researched principles for each.
 
 ## Comparison with pstack
 
-The installed pstack is 0.15.51, the version audited in `02-pstack.md`. It has no game knowledge. What rostack lacked was breadth: 2 workflows against 22 playbooks.
+The installed pstack is 0.15.51, the version audited in `02-pstack.md`. It has no game knowledge. What studstax lacked was breadth: 2 workflows against 22 playbooks.
 
 | From pstack | Why now | Where |
 |---|---|---|

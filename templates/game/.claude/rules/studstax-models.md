@@ -1,6 +1,6 @@
-# Models for rostack's subagents
+# Models for studstax's subagents
 
-When rostack starts a subagent, use its role's line: pass `model` and `effort` as written. `-` means leave it out. Change a line at any time; it counts from the next subagent. A line here wins over what a skill or an agent file says.
+When studstax starts a subagent, use its role's line: pass `model` and `effort` as written. `-` means leave it out. Change a line at any time; it counts from the next subagent. A line here wins over what a skill or an agent file says.
 
 | Role | Work | Model | Effort |
 |---|---|---|---|
@@ -8,7 +8,7 @@ When rostack starts a subagent, use its role's line: pass `model` and `effort` a
 | research | Reading docs and references, comparing options | sonnet | medium |
 | make | Animation, effects, models, maps, sound | sonnet | medium |
 | critique | Judging captures against a check list | opus | medium |
-| review | `rostack:forge-reviewer`: networking, saved data, purchases, releases | opus | high |
+| review | `studstax:forge-reviewer`: networking, saved data, purchases, releases | opus | high |
 
 - Models: `haiku`, `sonnet`, `opus`, `fable`, or `inherit` for the main conversation's model (leave `model` out). Effort: `low`, `medium`, `high`, `xhigh`, `max`.
 - If a model or effort is not available, use the main conversation's and say so.

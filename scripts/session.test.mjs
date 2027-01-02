@@ -57,7 +57,7 @@ test("finds long searches, repeated edits and large outputs", async () => {
 });
 
 test("reads the newest session of the folder, and says when there is none", (t) => {
-  const home = mkdtempSync(join(tmpdir(), "rostack-session-"));
+  const home = mkdtempSync(join(tmpdir(), "studstax-session-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const game = join(home, "my game");
   const run = (...args) => spawnSync(process.execPath, [SCRIPT, ...args, "--game", game], { encoding: "utf8", env: { ...process.env, CLAUDE_CONFIG_DIR: home } });

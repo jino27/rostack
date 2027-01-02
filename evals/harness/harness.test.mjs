@@ -17,7 +17,7 @@ const PROJECTS = { slam: ["slam-start", "slam-server"], heal: ["heal-start", "he
 
 async function withGame(reference, edits, use) {
   const [fixture, suite] = PROJECTS[reference.split("-")[0]];
-  const game = mkdtempSync(join(tmpdir(), "rostack-game-"));
+  const game = mkdtempSync(join(tmpdir(), "studstax-game-"));
   try {
     cpSync(join(EVALS, "fixtures", fixture), game, { recursive: true });
     if (!reference.endsWith("-empty")) cpSync(join(EVALS, "reference", reference), game, { recursive: true });

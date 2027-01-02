@@ -1,6 +1,6 @@
 # Animation workflow
 
-Load the `rostack:game-craft` skill and read `animation.md`. For an ability, `roblox-abilities` too.
+Load the `studstax:game-craft` skill and read `animation.md`. For an ability, `roblox-abilities` too.
 
 1. **Brief.** What the move says, for whom (player or enemy), the rig, the length allowed by the game, and the marker times. The gameplay time is fixed first; the animation fits into it.
 2. **References.** Two or three, each with what to learn from it. Filming the user doing the move is a good one.

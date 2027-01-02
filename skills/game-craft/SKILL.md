@@ -22,7 +22,7 @@ Each file holds the principles of one discipline, how they apply in Roblox, and 
 | Core loop, goals, difficulty, first session | [references/game-design.md](references/game-design.md) |
 | Currency, prices, rewards, drop rates | [references/economy.md](references/economy.md) |
 
-A player-triggered ability also needs the `roblox-abilities` skill. A model made from a picture also needs `rostack:image-to-3d`.
+A player-triggered ability also needs the `roblox-abilities` skill. A model made from a picture also needs `studstax:image-to-3d`.
 
 ## Rules for every discipline
 
@@ -43,6 +43,6 @@ These are conventions of the craft, not laws. Break one on purpose and say why. 
 2. Go through the "Check" list of the matching file, and the checks in the game's `vault/taste.md`. Report each broken check with where it shows. Leave out taste.
 3. Fix the biggest fault, capture again.
 4. When agents are available, let one in the role `critique`, which did not make the work, do step 2. Give it the captures and the check list, not your opinion.
-5. The user decides on feel. Save their words with `rostack:forge-learn`.
+5. The user decides on feel. Save their words with `studstax:forge-learn`.
 
 What you cannot see or hear yourself is `PENDING_HUMAN`. Sound always is.

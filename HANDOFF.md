@@ -4,7 +4,7 @@ Updated 2027-01-02.
 
 ## Goal and status
 
-rostack is a Claude Code plugin for Roblox games: 11 skills, one reviewer, three hooks, 18 workflows and a searchable vault. All of it is built. What is missing is proof in Roblox Studio and on stronger models than Haiku.
+studstax is a Claude Code plugin for Roblox games: 11 skills, one reviewer, three hooks, 18 workflows and a searchable vault. All of it is built. What is missing is proof in Roblox Studio and on stronger models than Haiku.
 
 | Success criterion | State |
 |---|---|
@@ -24,7 +24,7 @@ rostack is a Claude Code plugin for Roblox games: 11 skills, one reviewer, three
 
 - An unclear request gets an in-depth reading and several questions at once. A clear one is built with named defaults.
 - Installs, Studio connection, uploads, publishing and paid runs always ask. Normal steps do not.
-- Models: Haiku for simple work, Sonnet for general work and animation, Opus for planning and critique. Per game in `.claude/rules/rostack-models.md`.
+- Models: Haiku for simple work, Sonnet for general work and animation, Opus for planning and critique. Per game in `.claude/rules/studstax-models.md`.
 - Every ability gets a wind-up, easing and layered effects.
 - No paid evaluation runs (user, 2027-01-01). Live tests use Haiku.
 - Nothing is used from `particle and model kit.rbxm` or `ui_skill.zip`.
@@ -32,9 +32,10 @@ rostack is a Claude Code plugin for Roblox games: 11 skills, one reviewer, three
 
 ## Active context
 
-- Branch `main`, public at https://github.com/jino27/rostack. License MIT.
-- The owner's computer loads rostack from this folder, through `.claude-plugin/marketplace.json`.
-- `slam-pilot` has uncommitted setup files from rostack. Its `Workspace.Dummies` may be unsaved in Studio.
+- Branch `main`, public at https://github.com/jino27/studstax. License MIT.
+- Renamed from rostack on 2027-01-02. The owner's local folder is still called `rostack`, and paths on that computer point to it.
+- The owner's computer loads studstax from this folder, through `.claude-plugin/marketplace.json`.
+- `slam-pilot` has uncommitted setup files from studstax. Its `Workspace.Dummies` may be unsaved in Studio.
 - Keep shared files in `templates/game/` and `slam-pilot` the same.
 
 ## Unverified

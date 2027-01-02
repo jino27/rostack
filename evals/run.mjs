@@ -1,6 +1,6 @@
-// Runs the evaluation: every case with rostack and without it, on the same starting files.
+// Runs the evaluation: every case with studstax and without it, on the same starting files.
 //
-//   node evals/run.mjs --dry-run                 free: a local script plays the model. Tests the setup, not rostack
+//   node evals/run.mjs --dry-run                 free: a local script plays the model. Tests the setup, not studstax
 //   node evals/run.mjs --paid --tag core ...     uses your Claude plan. Ask before running
 //
 // Options: --tag <core|small|criterion5> (repeatable), --case <name>, --runs <n>, --model <name>,
@@ -41,10 +41,10 @@ if (options.paid && !options["max-cost-usd"]) {
   process.exit(2);
 }
 
-// The copy holds only what a user of the plugin gets, plus the cases. The side with rostack can
+// The copy holds only what a user of the plugin gets, plus the cases. The side with studstax can
 // read the whole plugin folder, so docs/ and the reference solutions must not be in it.
 function stage() {
-  const folder = mkdtempSync(join(tmpdir(), "rostack-stage-"));
+  const folder = mkdtempSync(join(tmpdir(), "studstax-stage-"));
   const copy = (path) => cpSync(join(ROOT, path), join(folder, path), { recursive: true, filter: (source) => !source.endsWith(".test.mjs") });
   for (const path of [".claude-plugin", "skills", "agents", "hooks", "scripts", "templates", "vault", "evals/fixtures"]) copy(path);
   cpSync(join(EVALS, "cases"), join(folder, "evals", "cases"), { recursive: true });
@@ -64,7 +64,7 @@ function script(text, withPlugin) {
     const prompt = readFileSync(join(EVALS, "cases", entry, "prompt.md"), "utf8").replaceAll("\r\n", "\n").split("\n---\n")[1].trim();
     return text.includes(prompt);
   });
-  const calls = withPlugin && name !== "tiny-edit" ? [["Skill", { skill: "rostack:forge-mode" }]] : [];
+  const calls = withPlugin && name !== "tiny-edit" ? [["Skill", { skill: "studstax:forge-mode" }]] : [];
   if (REFERENCES[name]) {
     const reference = join(EVALS, "reference", `${REFERENCES[name]}-${withPlugin ? "a" : "b"}`);
     for (const file of listFiles(reference)) {
@@ -88,7 +88,7 @@ function startModel() {
     const parts = messages.flatMap((message) => (Array.isArray(message.content) ? message.content : [{ type: "text", text: message.content }]));
     const done = parts.filter((part) => part.type === "tool_result").length;
     const text = parts.filter((part) => part.type === "text").map((part) => part.text).join("\n");
-    const call = tools?.length ? script(text, text.includes("rostack:forge-mode"))[done] : undefined;
+    const call = tools?.length ? script(text, text.includes("studstax:forge-mode"))[done] : undefined;
     const usage = { input_tokens: 1, output_tokens: 1 };
     const block = call ? { type: "tool_use", id: `toolu_${done}`, name: call[0], input: {} } : { type: "text", text: "" };
     const delta = call ? { type: "input_json_delta", partial_json: JSON.stringify(call[1]) } : { type: "text_delta", text: "PASS" };

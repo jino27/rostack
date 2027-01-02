@@ -2,16 +2,16 @@
 
 ## Report a problem
 
-Please do not open a public issue. Use **[Report a vulnerability](https://github.com/jino27/rostack/security/advisories/new)**: only the maintainer can read it. Say what you did, what happened, and which version of rostack and Claude Code you have. Leave out keys, cookies and other people's data.
+Please do not open a public issue. Use **[Report a vulnerability](https://github.com/jino27/studstax/security/advisories/new)**: only the maintainer can read it. Say what you did, what happened, and which version of studstax and Claude Code you have. Leave out keys, cookies and other people's data.
 
-rostack is made by one person in free time. You will get an answer, but not within a promised time. Only the newest version gets repairs.
+studstax is made by one person in free time. You will get an answer, but not within a promised time. Only the newest version gets repairs.
 
 ## What belongs here
 
 - A command or Studio script that does something risky and that the guard should have asked about
-- Text in an issue, a web page, a model or a note that makes rostack act as if you had asked for it
+- Text in an issue, a web page, a model or a note that makes studstax act as if you had asked for it
 - A check for private data in `/forge-contribute` that lets something through
-- Code made with rostack's advice that lets players cheat, when the advice itself is wrong
+- Code made with studstax's advice that lets players cheat, when the advice itself is wrong
 
 ## What to know before you install it
 

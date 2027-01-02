@@ -1,10 +1,10 @@
 {
-  "name": "rostack",
-  "version": "0.2.0",
+  "name": "studstax",
+  "version": "0.3.0",
   "author": { "name": "jino27", "url": "https://github.com/jino27" },
   "license": "MIT",
-  "repository": "https://github.com/jino27/rostack",
-  "homepage": "https://github.com/jino27/rostack#readme",
+  "repository": "https://github.com/jino27/studstax",
+  "homepage": "https://github.com/jino27/studstax#readme",
   "keywords": ["roblox", "roblox-studio", "luau", "rojo", "game-development", "obsidian"],
   "description": "Builds Roblox games in small, checked steps: asks before risky actions, protects Studio content, and reports only what it has evidence for."
 }

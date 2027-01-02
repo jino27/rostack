@@ -1,6 +1,6 @@
 ---
 name: forge-mode-arise
-description: Sets up a new or existing Roblox game folder for rostack without changing files that are already there.
+description: Sets up a new or existing Roblox game folder for studstax without changing files that are already there.
 argument-hint: "[game folder, if not this one]"
 disable-model-invocation: true
 ---

@@ -1,4 +1,4 @@
-// Helps to send something to rostack's public GitHub page. It reads only, and sends nothing.
+// Helps to send something to studstax's public GitHub page. It reads only, and sends nothing.
 //
 //   node contribute.mjs --facts                 versions to put in a report
 //   node contribute.mjs --scan <file>...        private data in a text that will be posted
@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 // Names that are no secret, and too common to search for.
-const COMMON = new Set(["user", "users", "admin", "root", "runner", "home", "node", "test", "desktop", "laptop", "localhost", "roblox", "rostack", "claude"]);
+const COMMON = new Set(["user", "users", "admin", "root", "runner", "home", "node", "test", "desktop", "laptop", "localhost", "roblox", "studstax", "rostack", "claude"]);
 
 const KINDS = [
   ["a login key or token", /\b(gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[\w-]{10,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]+)/],
@@ -70,11 +70,11 @@ function facts() {
   const commit = existsSync(join(ROOT, ".git")) ? git(["rev-parse", "--short", "HEAD"], ROOT) : null;
   const edited = commit && git(["status", "--porcelain"], ROOT) ? ", with local changes" : "";
   const system = { win32: "Windows", darwin: "macOS", linux: "Linux" }[platform()] ?? platform();
-  console.log(`- rostack: ${plugin.version}${commit ? ` at ${commit}${edited}` : " (installed copy)"}`);
+  console.log(`- studstax: ${plugin.version}${commit ? ` at ${commit}${edited}` : " (installed copy)"}`);
   console.log(`- Claude Code: ${version("claude")}`);
   console.log(`- System: ${system} ${release()}`);
   console.log(`- Node: ${process.version}`);
-  // Another Rojo may come first on PATH. rostack uses Rokit's.
+  // Another Rojo may come first on PATH. studstax uses Rokit's.
   const rojo = join(homedir(), ".rokit", "bin", platform() === "win32" ? "rojo.exe" : "rojo");
   console.log(`- Rojo: ${existsSync(rojo) ? version(`"${rojo}"`) : "not found"}`);
   return 0;

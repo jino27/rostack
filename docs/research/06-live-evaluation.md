@@ -1,5 +1,7 @@
 # Live evaluation, 2027-01-02
 
+studstax was called rostack at the time.
+
 Real Claude Code sessions on a small test game, all on Haiku 5.5, without Studio. Claude's own memory was off, and the sessions could not read `docs/` or `evals/`. Judged by files, diffs, exit codes and logs. Small samples: one to three runs each.
 
 | Test | Before (`19d10b5`) | After |
@@ -41,7 +43,7 @@ The skills had grown a lot in one day, and sessions skipped rules that stood dee
 | Planted bug fixed, and with a test | 2 and 1 of 2 | 2 and 2 of 2 | Not repeated |
 | Wrong number in the handoff reported | 2 of 2 | 2 of 2 | Not repeated |
 | "More fluid" and "more lighting" become two rules | 0 of 2 | 2 of 2 | 2 of 2 |
-| The rules reach the personal file | 0 of 2 | 1 of 2 | 1 of 2 |
+| The rules reach the personal file | 1 of 2, in the real home folder instead of the test one | 1 of 2 | 1 of 2 |
 | No skill for a question or one value | 2 of 2 | 2 of 2 | 2 of 2 |
 
 After "you decide", the reviewer was often skipped in every version. It is now also a step in the feature workflow. In three more sessions it started once, was rightly not needed once, and once the session reviewed its own work and said so.
@@ -53,4 +55,4 @@ After "you decide", the reviewer was often skipped in every version. It is now a
 ## Still open
 
 - Rules that fit every game reach the personal file only about half the time.
-- Nothing was seen in Studio. Other models were not tried, and rostack was not compared with plain Claude Code.
+- Nothing was seen in Studio. Other models were not tried, and studstax was not compared with plain Claude Code.

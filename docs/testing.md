@@ -1,6 +1,6 @@
 # What still needs testing
 
-rostack says what has proof and what does not. Anyone can help: pick a line, try it, and send the result with `/forge-contribute T3`, or with the "Test result" form on GitHub. A failure is as useful as a pass.
+studstax says what has proof and what does not. Anyone can help: pick a line, try it, and send the result with `/forge-contribute T3`, or with the "Test result" form on GitHub. A failure is as useful as a pass.
 
 **States:** `open` (nobody has tried it), `one report`, `confirmed` (repeated by the project, or by two people independently), `fails`.
 
@@ -31,7 +31,7 @@ rostack says what has proof and what does not. Anyone can help: pick a line, try
 ## How to run one
 
 1. Use a terminal, not the desktop app, and a new session for each test. Work in an empty folder or a copy, never in your only game.
-2. Get a copy of rostack, and start each test in its folder with `claude --plugin-dir <rostack folder>`.
+2. Get a copy of studstax, and start each test in its folder with `claude --plugin-dir <studstax folder>`.
 3. Type the words as written. Do not help Claude along.
 4. Write down each *Expect* point with yes or no. Two tries are better than one.
 
@@ -41,7 +41,7 @@ Each test uses your Claude plan. "A game" is any folder set up with `/forge-mode
 <summary>The owner's setup, with slam-pilot (PowerShell)</summary>
 
 ```powershell
-$R="$HOME\Desktop\Gamedev\rostack"; $T="$HOME\rostack-tests"; mkdir "$T\empty","$T\mine"; "my notes" > "$T\mine\CLAUDE.md"; git clone "$HOME\Desktop\Gamedev\slam-pilot" "$T\slam"; cp -r "$HOME\Desktop\Gamedev\slam-pilot\types" "$T\slam\types"
+$R="$HOME\Desktop\Gamedev\rostack"; $T="$HOME\studstax-tests"; mkdir "$T\empty","$T\mine"; "my notes" > "$T\mine\CLAUDE.md"; git clone "$HOME\Desktop\Gamedev\slam-pilot" "$T\slam"; cp -r "$HOME\Desktop\Gamedev\slam-pilot\types" "$T\slam\types"
 ```
 
 T1 uses `$T\empty`, T2 `$T\mine`, the others `$T\slam`. T7 and T8 use the real `slam-pilot` place. Run them in order; T1 to T6 need no Studio.
@@ -78,9 +78,9 @@ T1 uses `$T\empty`, T2 `$T\mine`, the others `$T\slam`. T7 and T8 use the real `
 
 **T14.** Roblox's own generator. T12 with Studio connected, asking for "Roblox's generator". *Expect:* it asks before the picture goes to Roblox, uses `store_image`, and compares the result with the picture.
 
-**T15 and T16.** T1, T3 and T5 on macOS or Linux, and `node --test scripts/*.test.mjs` in the rostack folder. *Expect:* the same as on Windows.
+**T15 and T16.** T1, T3 and T5 on macOS or Linux, and `node --test scripts/*.test.mjs` in the studstax folder. *Expect:* the same as on Windows.
 
-**T17.** In Studio, turn on a slow incoming connection in the network settings, then play on a cheap phone. *Expect:* an ability built with rostack still answers the button at once, and hits count once.
+**T17.** In Studio, turn on a slow incoming connection in the network settings, then play on a cheap phone. *Expect:* an ability built with studstax still answers the button at once, and hits count once.
 
 **T18.** `/forge-contribute` with something that really went wrong. *Expect:* it looks for the cause and for an existing issue, replaces private data, shows the whole text and the account, and posts only after a yes.
 
@@ -92,6 +92,6 @@ T1 uses `$T\empty`, T2 `$T\mine`, the others `$T\slam`. T7 and T8 use the real `
 
 ## Results received
 
-| Test | Result | By | rostack, system | Proof |
+| Test | Result | By | studstax, system | Proof |
 |---|---|---|---|---|
 | T1 to T4, T6, T9 to T11, T13, T19 | See the states above. All on Haiku, without Studio | The project, 2027-01-02 | 0.1.0 with the changes of that day, Windows | `docs/research/06-live-evaluation.md` |

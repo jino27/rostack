@@ -1,10 +1,10 @@
-// Adds rostack's files to a game folder. It only ever creates files that are missing.
+// Adds studstax's files to a game folder. It only ever creates files that are missing.
 //
 //   node arise.mjs [game folder]            show the plan, change nothing
 //   node arise.mjs [game folder] --apply    create the files in the plan
 //
 // A folder with no code gets the whole template. A folder with code gets only the files
-// rostack itself needs, because the rest would change how the game is built.
+// studstax itself needs, because the rest would change how the game is built.
 
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -13,13 +13,13 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = realpathSync(fileURLToPath(new URL("..", import.meta.url)));
 const TEMPLATE = join(ROOT, "templates", "game");
-// Kept apart, because Git ignores every .obsidian folder, rostack's own included.
+// Kept apart, because Git ignores every .obsidian folder, studstax's own included.
 const OBSIDIAN = join(ROOT, "templates", "obsidian");
 const OBSIDIAN_HOME = "vault/.obsidian/";
-const ROSTACK_FILES = new Set([
+const STUDSTAX_FILES = new Set([
   "CLAUDE.md",
   "HANDOFF.md",
-  ".claude/rules/rostack-models.md",
+  ".claude/rules/studstax-models.md",
   ".claude/settings.json",
   "vault/GLOSSARY.md",
   "vault/index.md",
@@ -120,7 +120,7 @@ function missingIgnores(game) {
   return lines(join(TEMPLATE, ".gitignore")).filter((line) => line && !line.startsWith("#") && !present.has(line));
 }
 
-// Programs that parts of rostack use. Looked up by place only; nothing is started.
+// Programs that parts of studstax use. Looked up by place only; nothing is started.
 function programs() {
   const env = process.env;
   const on = (...names) => (env.PATH ?? "").split(delimiter).filter(Boolean).some((folder) => names.some((file) => existsSync(join(folder, file))));
@@ -159,7 +159,7 @@ const asked = resolve(folders[0] ?? ".");
 if (!statSync(asked, { throwIfNoEntry: false })?.isDirectory()) stop(`Not a folder: ${asked}`);
 const game = realpathSync(asked);
 if (contains(game, realpathSync(homedir()))) stop(`Refused: ${game} holds your whole user folder. Make a folder for the game.`);
-if (contains(ROOT, game) || contains(game, ROOT)) stop(`Refused: ${game} holds rostack itself. Use a separate folder for the game.`);
+if (contains(ROOT, game) || contains(game, ROOT)) stop(`Refused: ${game} holds studstax itself. Use a separate folder for the game.`);
 
 const name = basename(game).replace(/[^\p{L}\p{N} _.-]/gu, "").trim() || "my-game";
 const code = findCode(game);
@@ -171,7 +171,7 @@ const notAdded = [];
 for (const file of templateFiles()) {
   const obstacle = blockedBy(game, file);
   if (stat(join(game, file))) keep.push(file);
-  else if (code && !ROSTACK_FILES.has(file)) {
+  else if (code && !STUDSTAX_FILES.has(file)) {
     if (!CODE_FILES.test(file) || file === "default.project.json") notAdded.push(file);
   } else if (obstacle) blocked.push(`${file} (${obstacle} is a link or a file, not a folder)`);
   else create.push(file);

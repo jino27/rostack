@@ -1,4 +1,4 @@
-// Searches rostack's vault and a game's vault, or checks their notes.
+// Searches studstax's vault and a game's vault, or checks their notes.
 //
 //   node vault.mjs "slam looks generic" [--game <folder>]    the best notes, with their matching lines
 //   node vault.mjs "<words>" --taste [--game <folder>]       the same, then the user's rules for this game and for every game
@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const OWN = fileURLToPath(new URL("../vault", import.meta.url));
 // The user's own rules, for all their games. Outside the plugin, because an update replaces the plugin.
-const PERSONAL = join(process.env.ROSTACK_HOME || join(homedir(), ".rostack"), "taste.md");
+const PERSONAL = join(process.env.STUDSTAX_HOME || join(homedir(), ".studstax"), "taste.md");
 const FIELDS = ["id", "type", "status", "domain", "created", "updated", "sources", "related"];
 // Lists and indexes. They need no note fields.
 const PLAIN = new Set(["index", "GLOSSARY", "source-registry", "lessons", "taste", "map"]);
@@ -193,12 +193,12 @@ function main(args) {
     return 2;
   }
   const gameVault = resolve(game, "vault");
-  const own = readNotes(OWN, "rostack");
+  const own = readNotes(OWN, "studstax");
   const same = existsSync(gameVault) && realpathSync(gameVault) === realpathSync(OWN);
   const games = same ? [] : readNotes(gameVault, "game");
 
   if (rest.includes("--check")) {
-    const faults = [...check(own).map((fault) => `rostack: ${fault}`), ...check(games).map((fault) => `game: ${fault}`)];
+    const faults = [...check(own).map((fault) => `studstax: ${fault}`), ...check(games).map((fault) => `game: ${fault}`)];
     console.log(faults.length > 0 ? faults.join("\n") : `No faults in ${own.length + games.length} files.`);
     return faults.length > 0 ? 1 : 0;
   }
@@ -210,7 +210,7 @@ function main(args) {
     for (const line of lines) console.log(line.length > 400 ? `${line.slice(0, 400)}…` : line);
   }
   if (rest.includes("--taste")) printTaste(gameVault);
-  if (found.length > 0) console.log("\n[reported] lines were not checked by rostack. Open a note before relying on a number in it.");
+  if (found.length > 0) console.log("\n[reported] lines were not checked by studstax. Open a note before relying on a number in it.");
   return 0;
 }
 

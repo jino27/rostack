@@ -24,8 +24,8 @@ Name a principle or note only when you opened its file in this session, and say 
    node "${CLAUDE_PLUGIN_ROOT}/scripts/vault.mjs" "<what this task is about>" --taste --game <game folder>
    ```
 
-   It also prints the user's taste rules. The first version must already pass their checks. Open a note when a line matters. `[reported]` lines are leads: check them in Roblox's docs or Studio. A `[docs]` line that the work depends on and that was verified over 30 days ago is refreshed with `rostack:forge-learn`. If both files are missing, mention that the user can start `/forge-mode-arise`, and go on.
-2. **Understand, and ask.** A request that names the thing and how it behaves ("dash on Q, 16 studs, 1.5 s cooldown") is **clear**: restate it in one line, take the sensible default for each open detail, name those defaults in the report, and do not ask. Is it vague or about a feeling, or could it lead to clearly different results? Open [references/understand.md](references/understand.md) before any edit and follow it: a measured, in-depth reading, 2 to 5 questions together, then stop. A large design with many open decisions goes to `rostack:forge-grill`.
+   It also prints the user's taste rules. The first version must already pass their checks. Open a note when a line matters. `[reported]` lines are leads: check them in Roblox's docs or Studio. A `[docs]` line that the work depends on and that was verified over 30 days ago is refreshed with `studstax:forge-learn`. If both files are missing, mention that the user can start `/forge-mode-arise`, and go on.
+2. **Understand, and ask.** A request that names the thing and how it behaves ("dash on Q, 16 studs, 1.5 s cooldown") is **clear**: restate it in one line, take the sensible default for each open detail, name those defaults in the report, and do not ask. Is it vague or about a feeling, or could it lead to clearly different results? Open [references/understand.md](references/understand.md) before any edit and follow it: a measured, in-depth reading, 2 to 5 questions together, then stop. A large design with many open decisions goes to `studstax:forge-grill`.
    Fix the smallest version that meets the goal, and done-checks that a wrong build would fail, including what must *not* happen.
    **After the answer, or "you decide", go on with step 3.** It settles what to build; the steps below still apply.
 3. **Set the approval tier** with [references/approval.md](references/approval.md). Answers from step 2 are the yes for what they cover. When others use what you change, such as a remote, saved data, a shared setting or a name, go through [references/blast-radius.md](references/blast-radius.md).
@@ -54,15 +54,15 @@ Name a principle or note only when you opened its file in this session, and say 
 
    Work that spans several is split, one workflow per part: an ability is a feature, then animation, then VFX. When none fits, write a short plan whose every step has a check.
 
-   For a player-triggered ability, also load `rostack:roblox-abilities`. For anything judged by eye, ear or feel, also load `rostack:game-craft`, and write down in 3 to 6 lines which taste rules apply and what earlier tries in `vault/results/` got wrong or right. The first try starts there.
+   For a player-triggered ability, also load `studstax:roblox-abilities`. For anything judged by eye, ear or feel, also load `studstax:game-craft`, and write down in 3 to 6 lines which taste rules apply and what earlier tries in `vault/results/` got wrong or right. The first try starts there.
 5. **Check after every step,** and fix a failure before the next one. What needs the engine is checked with [references/studio-check.md](references/studio-check.md).
 
    ```
    node "${CLAUDE_PLUGIN_ROOT}/scripts/check.mjs" <game folder>
    ```
-6. **Review** when the change touches networking, saved data, purchases or a release. A new or changed remote is networking, so nearly every ability needs it. Do it now, not "before release", and without asking first: start the `rostack:forge-reviewer` agent with the goal, the done-checks, the changed files and the check output, without your own opinion. Without agents, review in a separate pass and call it "not independent". Reproduce each defect, then fix it.
-7. **Learn.** Load `rostack:forge-learn` when the user gave an opinion, asked for changes to a result, became satisfied, or corrected you, or when a check found your mistake. Save hard-won facts as in [references/lasting-notes.md](references/lasting-notes.md).
-8. **Hand off** with `rostack:forge-handoff` when something the next session needs has changed, also when blocked. Then report.
+6. **Review** when the change touches networking, saved data, purchases or a release. A new or changed remote is networking, so nearly every ability needs it. Do it now, not "before release", and without asking first: start the `studstax:forge-reviewer` agent with the goal, the done-checks, the changed files and the check output, without your own opinion. Without agents, review in a separate pass and call it "not independent". Reproduce each defect, then fix it.
+7. **Learn.** Load `studstax:forge-learn` when the user gave an opinion, asked for changes to a result, became satisfied, or corrected you, or when a check found your mistake. Save hard-won facts as in [references/lasting-notes.md](references/lasting-notes.md).
+8. **Hand off** with `studstax:forge-handoff` when something the next session needs has changed, also when blocked. Then report.
 
 ## Principles
 
@@ -92,4 +92,4 @@ Skipped: <step> - <reason>   (or "nothing")
 - The highest status with evidence: `implemented`, `static checks passed`, `agent playtested`, `human reviewed`. Multiplayer separately. `PENDING_STUDIO` with the manual steps, `PENDING_HUMAN` for feel and looks, `UNVERIFIED` for the rest.
 - The next step.
 
-When rostack itself was wrong or did not fit, say so in one line and offer `rostack:forge-contribute` once.
+When studstax itself was wrong or did not fit, say so in one line and offer `studstax:forge-contribute` once.

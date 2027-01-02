@@ -1,6 +1,6 @@
 # Map workflow
 
-For levels, areas, lobbies and their light. Load the `rostack:game-craft` skill. Read `level-design.md` for steps 1 to 4, and `environment.md` from step 5.
+For levels, areas, lobbies and their light. Load the `studstax:game-craft` skill. Read `level-design.md` for steps 1 to 4, and `environment.md` from step 5.
 
 The map belongs to Studio. Changes in Edit mode stay, and may not be undone, so confirm the place and ask for a saved version before starting. Put generated objects in one folder with a clear name, and change nothing outside it.
 

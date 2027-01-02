@@ -1,6 +1,6 @@
 # Sound workflow
 
-Load the `rostack:game-craft` skill and read `sound.md`.
+Load the `studstax:game-craft` skill and read `sound.md`.
 
 1. **List the moments** with their purpose: feedback, warning, place or mood. Give each a priority, a number of variations and a source.
 2. **Find the sounds.** Built-in files, the Creator Store or the user's own. Record the id, the maker and the license. Uploads ask first.

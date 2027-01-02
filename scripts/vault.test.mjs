@@ -18,7 +18,7 @@ function vault(...args) {
 }
 
 function game(t, files = {}) {
-  const folder = mkdtempSync(join(tmpdir(), "rostack-vault-"));
+  const folder = mkdtempSync(join(tmpdir(), "studstax-vault-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
   for (const [file, text] of Object.entries(files)) {
     mkdirSync(dirname(join(folder, "vault", file)), { recursive: true });
@@ -30,13 +30,13 @@ function game(t, files = {}) {
 const note = (id, body, status = "active") =>
   `---\nid: ${id}\ntype: research\nstatus: ${status}\ndomain: test\ncreated: 2027-01-02\nupdated: 2027-01-02\nsources: []\nrelated: []\n---\n\n# ${id}\n\n${body}\n`;
 
-test("rostack's own vault has no faults", (t) => {
+test("studstax's own vault has no faults", (t) => {
   const { status, output } = vault("--check", "--game", game(t));
   assert.equal(status, 0, output);
 });
 
 test("questions in everyday words find the right note first", () => {
-  const notes = readNotes(fileURLToPath(new URL("../vault", import.meta.url)), "rostack");
+  const notes = readNotes(fileURLToPath(new URL("../vault", import.meta.url)), "studstax");
   const expected = {
     "my slam looks generic": /^## (Impacts|Effect layers)/m,
     "game is laggy on phones": /^## What costs performance/m,
@@ -91,9 +91,9 @@ test("tags that Obsidian cannot read are reported", (t) => {
 
 test("--taste adds the rules of this game and of every game", (t) => {
   const folder = game(t, { "taste.md": "# Taste\n\n## Effects\n\n- **Dust spreads.** lean. Check: a.\n  More about it.\n" });
-  const home = mkdtempSync(join(tmpdir(), "rostack-home-"));
+  const home = mkdtempSync(join(tmpdir(), "studstax-home-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
-  const taste = () => spawnSync(process.execPath, [SCRIPT, "slam", "--taste", "--game", folder], { encoding: "utf8", env: { ...process.env, ROSTACK_HOME: home } }).stdout;
+  const taste = () => spawnSync(process.execPath, [SCRIPT, "slam", "--taste", "--game", folder], { encoding: "utf8", env: { ...process.env, STUDSTAX_HOME: home } }).stdout;
   assert.match(taste(), /Taste in this game[^]*Dust spreads[^]*More about it[^]*Taste in every game[^]*No rules yet/);
   writeFileSync(join(home, "taste.md"), "- **Always a light.** rule. Check: b.\n");
   assert.match(taste(), /Taste in every game[^]*Always a light/);

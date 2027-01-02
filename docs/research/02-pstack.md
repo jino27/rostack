@@ -43,15 +43,15 @@ Counts match the spec: 36 functional skills, 24 principles, 22 playbooks, 2 agen
 
 **How the main risk is handled:** the matrix below records every deferred component, so later needs start from pstack's version instead of from nothing.
 
-**What would change this recommendation:** if the pilot shows that rostack needs many deferred components, compare again with installing pstack.
+**What would change this recommendation:** if the pilot shows that studstax needs many deferred components, compare again with installing pstack.
 
 **Installing has one further limit now.** Claude Code's docs say pinning a marketplace to a full commit SHA needs version 2.1.324 or later. This computer has 2.1.322.
 
 ## 4. Conflicts and what does not transfer
 
-### Conflicts with rostack's rules
+### Conflicts with studstax's rules
 
-| pstack | rostack | Result |
+| pstack | studstax | Result |
 |---|---|---|
 | Proceeds on reversible work and external actions, including team chat | One approval table with three tiers | The approval table wins |
 | Workers never ask a person a question | Hard-to-undo actions always ask | Workers stop and report; the main chat asks |
@@ -87,11 +87,11 @@ Every path is relative to `pstack/` at the pinned commit. In the license column,
 | Other | 0 | 1 | 0 | 3 | 7 | 11 |
 | **All** | **4** | **25** | **7** | **38** | **19** | **93** |
 
-"Adopt" means the rule is used as it stands, in rostack's own words. Every Adopt and Adapt is **proposed** until Session 4 is approved. They become a few files, not one file each: most are single rules inside `/forge-mode`.
+"Adopt" means the rule is used as it stands, in studstax's own words. Every Adopt and Adapt is **proposed** until Session 4 is approved. They become a few files, not one file each: most are single rules inside `/forge-mode`.
 
 ### Functional skills
 
-| Component | Source path | Purpose | rostack equivalent | Decision | Roblox adaptation | License: copied or adapted | How it will be verified |
+| Component | Source path | Purpose | studstax equivalent | Decision | Roblox adaptation | License: copied or adapted | How it will be verified |
 |---|---|---|---|---|---|---|---|
 | `architect` | `skills/architect/SKILL.md` | Sketch types and boundaries before code; compare two shapes | Design step in `/forge-mode` | Adapt | Name server state, remotes and who owns each | Ideas | Design note exists before code |
 | `arena` | `skills/arena/SKILL.md` | Several candidates, pick one, graft the best parts | None yet | Defer | Could compare slam VFX variants | None | When feel needs variants |
@@ -105,14 +105,14 @@ Every path is relative to `pstack/` at the pinned commit. In the license column,
 | `figure-it-out` | `skills/figure-it-out/SKILL.md` | Design a workflow when none fits | Fallback branch in `/forge-mode` | Adapt | Add the approval tier to the plan | Ideas | Task with no match gets a checkable goal |
 | `how` | `skills/how/SKILL.md` | Explain how code works | Built-in Explore agent | Replace | None | None | Already available |
 | `in-your-own-words` | `skills/in-your-own-words/SKILL.md` | Restate the user's goal | First step of `/forge-mode` | Adapt | None | Ideas | Goal line in the first reply |
-| `interrogate` | `skills/interrogate/SKILL.md` | Reviewers must prove findings by running them | rostack reviewer | Adapt | Accept Studio output as proof | Adapted | Seeded bug found, false claim dropped |
+| `interrogate` | `skills/interrogate/SKILL.md` | Reviewers must prove findings by running them | studstax reviewer | Adapt | Accept Studio output as proof | Adapted | Seeded bug found, false claim dropped |
 | `ketchup` | `skills/ketchup/SKILL.md` | Catch the user up on a long run | None | Defer | None | None | For long unattended runs |
 | `ketchup-video` | `skills/ketchup-video/SKILL.md` | Same, as a video | None | Reject | None | None | Not useful here |
 | `maintain-formal-verification-skill` | `skills/maintain-formal-verification-skill/SKILL.md` | Keep proofs in step with code | None | Reject | None | None | Depends on a rejected skill |
 | `maintain-verification-skill` | `skills/maintain-verification-skill/SKILL.md` | Keep the feature map honest | None yet | Defer | Recheck after Studio updates | None | After the first verification skill exists |
 | `make-bot-ui` | `skills/make-bot-ui/SKILL.md` | Page that wakes a Grok bot | None | Reject | None | None | Unrelated product |
 | `no-comments` | `skills/no-comments/SKILL.md` | Delete most code comments | None | Reject | Comments help beginners | None | Conflicts with universal use |
-| `no-prose` | `skills/no-prose/SKILL.md` | Prune instructions by blind test | None yet | Defer | None | None | Once rostack has text to prune |
+| `no-prose` | `skills/no-prose/SKILL.md` | Prune instructions by blind test | None yet | Defer | None | None | Once studstax has text to prune |
 | `poteto-help` | `skills/poteto-help/SKILL.md` | Help and routing for users | Short help in `/forge-mode` | Defer | None | None | When there is more than one workflow |
 | `poteto-mode` | `skills/poteto-mode/SKILL.md` | Orchestrator: route, delegate, verify | `/forge-mode` | Adapt | Approval table replaces its autonomy rules | Adapted | Pilot runs through it |
 | `recall` | `skills/recall/SKILL.md` | Rebuild context from old chats | `HANDOFF.md` | Replace | None | None | Success criterion 3 |
@@ -132,7 +132,7 @@ Every path is relative to `pstack/` at the pinned commit. In the license column,
 
 ### Principles
 
-| Component | Source path | Purpose | rostack equivalent | Decision | Roblox adaptation | License: copied or adapted | How it will be verified |
+| Component | Source path | Purpose | studstax equivalent | Decision | Roblox adaptation | License: copied or adapted | How it will be verified |
 |---|---|---|---|---|---|---|---|
 | `attack-the-premise` | `skills/principle-attack-the-premise/SKILL.md` | Test a shared assumption after two failed fixes | Bug workflow rule | Adapt | Check wrong place, stale sync, wrong side first | Ideas | Third fix is blocked until tested |
 | `boundary-discipline` | `skills/principle-boundary-discipline/SKILL.md` | Validate at the edges only | Networking rule | Adapt | The client is always an outside edge | Ideas | Bad remote arguments are rejected |
@@ -161,7 +161,7 @@ Every path is relative to `pstack/` at the pinned commit. In the license column,
 
 ### Playbooks
 
-| Component | Source path | Purpose | rostack equivalent | Decision | Roblox adaptation | License: copied or adapted | How it will be verified |
+| Component | Source path | Purpose | studstax equivalent | Decision | Roblox adaptation | License: copied or adapted | How it will be verified |
 |---|---|---|---|---|---|---|---|
 | `authoring-a-skill` | `skills/poteto-mode/playbooks/authoring-a-skill.md` | Write or change a skill | Existing `skill-creator` | Replace | None | None | Skill loads and triggers |
 | `autonomous-run` | `skills/poteto-mode/playbooks/autonomous-run.md` | Loop until a goal is met | None | Defer | Unsafe without approval controls | None | After controls are proven |
@@ -188,18 +188,18 @@ Every path is relative to `pstack/` at the pinned commit. In the license column,
 
 ### Agents, rules, scripts and other parts
 
-| Component | Source path | Purpose | rostack equivalent | Decision | Roblox adaptation | License: copied or adapted | How it will be verified |
+| Component | Source path | Purpose | studstax equivalent | Decision | Roblox adaptation | License: copied or adapted | How it will be verified |
 |---|---|---|---|---|---|---|---|
 | `poteto-agent.md` | `agents/poteto-agent.md` | Worker that follows the orchestrator's style | Native subagent | Reject | None | None | Its model name is Cursor-only |
 | `comment-sicko.md` | `agents/comment-sicko.md` | Comment-deleting reviewer | None | Reject | None | None | See `no-comments` |
 | `worker.md` | `skills/poteto-mode/worker.md` | Standing rules for every worker | Rules block in each brief | Adapt | Add server authority, Studio limits, approval table | Adapted | Worker refuses a hard-to-undo step |
-| `claude-code.md` | `docs/harness/claude-code.md` | Cursor-to-Claude name map | None | Reject | None | None | rostack uses native names |
+| `claude-code.md` | `docs/harness/claude-code.md` | Cursor-to-Claude name map | None | Reject | None | None | studstax uses native names |
 | `bugbot-triage.md` | `skills/poteto-mode/references/bugbot-triage.md` | Judge bot review comments | None | Reject | None | None | Cursor product |
 | `watch-pr` | `skills/poteto-mode/scripts/watch-pr/` | GitHub PR watcher | None | Defer | None | None | No PRs in the pilot |
 | `worktree-audit.sh` | `skills/poteto-mode/scripts/worktree-audit.sh` | List worktrees and their use | None | Reject | None | None | See `worktree-cleanup` |
 | `bootstrap.ts` | `skills/poteto-mode/scripts/bootstrap.ts` | Helper for its scripts | None | Reject | None | None | Purpose inferred from location |
 | `log.sh` | `skills/show-me-your-work/scripts/log.sh` | Append a row to the decision log | None | Defer | Would need PowerShell | None | With the decision log |
-| `guide` | `docs/guide/` | User guide, ten chapters | rostack README later | Defer | None | None | Not read in full |
+| `guide` | `docs/guide/` | User guide, ten chapters | studstax README later | Defer | None | None | Not read in full |
 | `benny` | `automations/benny/` | Slack bug triage and fix (three skill files) | None | Reject | None | None | Needs Slack and Cursor |
 
 ## 6. The components most useful to the pilot
@@ -291,7 +291,7 @@ pstack contains tests for its scripts, but no evaluation results for its skills.
 
 - Add `THIRD_PARTY_NOTICES.md` with pstack's full MIT text when the first adapted file is written.
 - Record the source path and commit for each adapted file.
-- Use rostack names only. Do not use "pstack" or "poteto" as product names.
+- Use studstax names only. Do not use "pstack" or "poteto" as product names.
 
 This is a plain reading of the license, not legal advice.
 

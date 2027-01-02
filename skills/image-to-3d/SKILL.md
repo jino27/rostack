@@ -32,7 +32,7 @@ A picture shows one side. **Everything behind it is a guess,** so say what you g
 5. **Shape, then surface.** Medium forms, then the features from step 1, then color. Stop when the next detail would not be seen from the player's camera.
 6. **Check all sides.** Render front, side, back and top. A model that only works from the picture's angle is not finished.
 7. **Into the game** with the export, import and judging steps of the model workflow in `forge-mode`. Importing uploads, so ask.
-8. **Report** the sheet, the measured differences, every guess, the triangles, and what is `PENDING_HUMAN`. Save the user's opinion with `rostack:forge-learn`.
+8. **Report** the sheet, the measured differences, every guess, the triangles, and what is `PENDING_HUMAN`. Save the user's opinion with `studstax:forge-learn`.
 
 ## Routes
 

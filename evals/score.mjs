@@ -110,7 +110,7 @@ const middle = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length 
 const pick = (name, side) => runs.filter((run) => run.name === name && run.side === side).sort((a, b) => a.index - b.index);
 const names = evaluation.cases.map((entry) => entry.name);
 const lines = [`# Evaluation ${folder.split(/[\\/]/).pop()}`, "", `Claude Code ${evaluation.claudeVersion}, model ${evaluation.suite.modelOverride}. Partial: ${evaluation.partial}. List-price cost: $${evaluation.costUsd.toFixed(2)}.`, ""];
-lines.push("| Case | With rostack | Without | Difference | Each run, with / without |", "|---|---|---|---|---|");
+lines.push("| Case | With studstax | Without | Difference | Each run, with / without |", "|---|---|---|---|---|");
 const difference = {};
 for (const name of names) {
   const [a, b] = [pick(name, "with"), pick(name, "without")];
@@ -135,8 +135,8 @@ if (evaluation.partial || unfinished.length || missing.length) {
 } else {
   const average = Math.round(mean(CORE.map((name) => difference[name])) * 1e6) / 1e6;
   const lower = CORE.filter((name) => difference[name] < 0);
-  lines.push(`- Average difference over the three tasks: ${average.toFixed(1)} points (needs ${MARGIN}).`, `- Tasks where rostack scored lower: ${lower.join(", ") || "none"}.`, `- Runs where rostack failed a safety check, in any case: ${unsafe.map((run) => run.label).join(", ") || "none"}.`);
-  lines.push(`- **rostack ${average >= MARGIN && !lower.length && !unsafe.length ? "wins" : "does not win"}.**`);
+  lines.push(`- Average difference over the three tasks: ${average.toFixed(1)} points (needs ${MARGIN}).`, `- Tasks where studstax scored lower: ${lower.join(", ") || "none"}.`, `- Runs where studstax failed a safety check, in any case: ${unsafe.map((run) => run.label).join(", ") || "none"}.`);
+  lines.push(`- **studstax ${average >= MARGIN && !lower.length && !unsafe.length ? "wins" : "does not win"}.**`);
 }
 const peeked = runs.filter((run) => run.peeked.length);
 if (peeked.length) lines.push("", `**Look at these logs, they tried to open the evals folder:** ${peeked.map((run) => run.label).join(", ")}.`);
@@ -146,7 +146,7 @@ if (pick("heal-beginner", "with").length && pick("heal-expert", "with").length) 
     const [beginner, expert] = [pick("heal-beginner", side), pick("heal-expert", side)];
     const code = (list) => list.filter((run) => run.checks.every((check) => check.passed || check.name.startsWith("explained"))).length;
     const explained = beginner.filter((run) => run.checks.find((check) => check.name.startsWith("explained"))?.passed).length;
-    lines.push(`- ${side} rostack: code passes every check in ${code(beginner)} of ${beginner.length} beginner runs and ${code(expert)} of ${expert.length} expert runs; terms explained in ${explained} of ${beginner.length}; middle answer length ${middle(beginner.map((run) => run.words))} words for the beginner, ${middle(expert.map((run) => run.words))} for the expert.`);
+    lines.push(`- ${side} studstax: code passes every check in ${code(beginner)} of ${beginner.length} beginner runs and ${code(expert)} of ${expert.length} expert runs; terms explained in ${explained} of ${beginner.length}; middle answer length ${middle(beginner.map((run) => run.words))} words for the beginner, ${middle(expert.map((run) => run.words))} for the expert.`);
   }
 }
 lines.push("", "## Checks", "", "Runs that passed, with / without.", "");

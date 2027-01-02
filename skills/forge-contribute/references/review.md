@@ -18,6 +18,6 @@ For the owner of the project: `review`, or `review <number>`.
    | A lesson from one person | `[shared]` with the link, or `[reported]` when its proof is thin |
    | It contradicts a `[tested]` line | Keep both, and repeat the test |
 
-6. **A pull request also needs:** green checks, a test that fails without it, one subject, rights to what it adds, and the rules in `CLAUDE.md`. Use `rostack:forge-reviewer` for changes to the guard, hooks or saved data.
+6. **A pull request also needs:** green checks, a test that fails without it, one subject, rights to what it adds, and the rules in `CLAUDE.md`. Use `studstax:forge-reviewer` for changes to the guard, hooks or saved data.
 7. Answering, labeling, closing and merging are public acts: show the words, and ask each time. Thank people for failed tests too.
 8. Credit by GitHub name in "Results received", as they signed it.

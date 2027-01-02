@@ -1,4 +1,4 @@
-# Exact tool versions for this game. rostack's check script fails if one is missing or different.
+# Exact tool versions for this game. studstax's check script fails if one is missing or different.
 
 [tools]
 rojo = "rojo-rbx/rojo@7.8.1"

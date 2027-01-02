@@ -1,6 +1,6 @@
 # Models and effort
 
-The game's `.claude/rules/rostack-models.md` says which model and effort each kind of subagent uses. Claude Code loads it by itself in every session.
+The game's `.claude/rules/studstax-models.md` says which model and effort each kind of subagent uses. Claude Code loads it by itself in every session.
 
 Show the table in plain words and ask **one** question, with these choices. Say that stronger models use up the plan faster.
 

@@ -129,7 +129,7 @@ function runTests(luau) {
 
 const tools = findTools();
 if (tools) {
-  const temp = mkdtempSync(join(tmpdir(), "rostack-check-"));
+  const temp = mkdtempSync(join(tmpdir(), "studstax-check-"));
   try {
     const sourcemap = join(temp, "sourcemap.json");
     check("format", tools.stylua.exe, ["--check", "src", "tests"]);

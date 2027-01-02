@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Pick an open test from [docs/testing.md](https://github.com/jino27/rostack/blob/main/docs/testing.md). This page is public: remove private data.
+        Pick an open test from [docs/testing.md](https://github.com/jino27/studstax/blob/main/docs/testing.md). This page is public: remove private data.
   - type: input
     id: test
     attributes:
@@ -43,7 +43,7 @@ body:
     id: facts
     attributes:
       label: Versions
-      description: "The output of: node <rostack folder>/scripts/contribute.mjs --facts. Add the Studio version and device if used."
+      description: "The output of: node <studstax folder>/scripts/contribute.mjs --facts. Add the Studio version and device if used."
     validations: { required: true }
   - type: checkboxes
     id: fair

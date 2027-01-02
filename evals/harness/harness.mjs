@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const ROOT = resolve(HERE, "..", "..");
 // Roblox's type definitions, 0.7 MB and not in Git. The pilot has a copy.
-const DEFINITIONS = process.env.ROSTACK_TYPES || resolve(ROOT, "..", "slam-pilot", "types", "roblox.d.luau");
+const DEFINITIONS = process.env.STUDSTAX_TYPES || resolve(ROOT, "..", "slam-pilot", "types", "roblox.d.luau");
 
 const pins = new Map(
   [...readFileSync(join(ROOT, "templates", "game", "rokit.toml"), "utf8").matchAll(/^([\w-]+)\s*=\s*"([^/]+)\/([^@]+)@([^"]+)"/gm)].map(
@@ -46,7 +46,7 @@ let schema;
 // Class names, parents and members, from the type definitions.
 function readSchema() {
   if (schema) return schema;
-  if (!existsSync(DEFINITIONS)) throw new Error(`Missing ${DEFINITIONS}. Set ROSTACK_TYPES to a roblox.d.luau file.`);
+  if (!existsSync(DEFINITIONS)) throw new Error(`Missing ${DEFINITIONS}. Set STUDSTAX_TYPES to a roblox.d.luau file.`);
   const classes = new Map();
   let current;
   const globals = new Set();
@@ -104,7 +104,7 @@ function readGame(game) {
 }
 
 export async function behaviour(game, suite) {
-  const temp = mkdtempSync(join(tmpdir(), "rostack-harness-"));
+  const temp = mkdtempSync(join(tmpdir(), "studstax-harness-"));
   try {
     const part = (name) => readFileSync(join(HERE, name), "utf8").replace(/^local (Values|World) = /m, "$1 = ");
     const program = [
@@ -134,7 +134,7 @@ export async function behaviour(game, suite) {
 }
 
 export async function staticChecks(game) {
-  const temp = mkdtempSync(join(tmpdir(), "rostack-static-"));
+  const temp = mkdtempSync(join(tmpdir(), "studstax-static-"));
   try {
     const sourcemap = join(temp, "sourcemap.json");
     const map = await run(tool("rojo"), ["sourcemap", "--include-non-scripts", "--output", sourcemap], game);

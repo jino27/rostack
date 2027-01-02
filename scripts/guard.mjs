@@ -63,7 +63,7 @@ function main() {
       hookSpecificOutput: {
         hookEventName: "PreToolUse",
         permissionDecision: "ask",
-        permissionDecisionReason: `rostack guard: ${reason}`,
+        permissionDecisionReason: `studstax guard: ${reason}`,
       },
     }),
   );
@@ -74,8 +74,8 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToP
     main();
   } catch (error) {
     // Exit code 2 blocks the call, including on versions without "onFailure".
-    console.error(`rostack guard failed, so it blocked this call: ${error.message}`);
-    console.error("If this keeps happening, turn off the rostack plugin and report the error.");
+    console.error(`studstax guard failed, so it blocked this call: ${error.message}`);
+    console.error("If this keeps happening, turn off the studstax plugin and report the error.");
     process.exitCode = 2;
   }
 }

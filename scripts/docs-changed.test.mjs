@@ -21,8 +21,8 @@ test("a misspelled page is not taken for an unchanged one", () => {
   assert.match(run('["typo.md"]')[0][1], /wrong name/);
 });
 
-test("every rostack note with a [docs] line names its pages and version", () => {
-  const notes = readNotes(fileURLToPath(new URL("../vault", import.meta.url)), "rostack").filter((entry) => entry.name !== "index" && entry.body.includes("[docs]"));
+test("every studstax note with a [docs] line names its pages and version", () => {
+  const notes = readNotes(fileURLToPath(new URL("../vault", import.meta.url)), "studstax").filter((entry) => entry.name !== "index" && entry.body.includes("[docs]"));
   assert.ok(notes.length > 10);
   assert.deepEqual(notes.filter((entry) => pagesOf(entry).length === 0 || !/^[0-9a-f]{7,40}$/.test(entry.fields.docs_commit ?? "")).map((entry) => entry.file), []);
 });
@@ -37,7 +37,7 @@ test("a stamp changes only its two fields", () => {
 });
 
 test("--done writes notes of this folder only, and all or none", (t) => {
-  const game = mkdtempSync(join(tmpdir(), "rostack-docs-"));
+  const game = mkdtempSync(join(tmpdir(), "studstax-docs-"));
   t.after(() => rmSync(game, { recursive: true, force: true }));
   mkdirSync(join(game, "vault"));
   const file = join(game, "vault", "a.md");

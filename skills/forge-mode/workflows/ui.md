@@ -1,6 +1,6 @@
 # UI workflow
 
-Load the `rostack:game-craft` skill and read `ui.md`.
+Load the `studstax:game-craft` skill and read `ui.md`.
 
 1. **Brief.** What the player decides on this screen, when it appears, the devices, and the state it shows with its owner. List all states: loading, empty, full, error, not enough money, success.
 2. **Sketch** the layout in text or a simple picture for phone and desktop. Settle the order of importance before the style.

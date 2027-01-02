@@ -32,7 +32,7 @@ Labels: **Observed** is visible or stated in the source. **Interpretation** is m
 
 ### Judgment
 
-| Keep as it is | Adapt for rostack | Leave out |
+| Keep as it is | Adapt for studstax | Leave out |
 |---|---|---|
 | The library, as read-only reference | One effect clock, started by the animation marker | Installing the plugin for the pilot |
 | Its security rule: never run scripts from a pack | Freeze and capture at set moments | The 400 MB pack |
@@ -40,9 +40,9 @@ Labels: **Observed** is visible or stated in the source. **Interpretation** is m
 | | A fault checker that reports only objective faults | Replicate mode |
 | | | `_G` test functions in game code |
 
-- **Why not depend on it:** its third alpha release dropped most of its own rules because people preferred effects made without the plugin. It also assumes an agent builds straight in Studio, while rostack keeps code in files.
+- **Why not depend on it:** its third alpha release dropped most of its own rules because people preferred effects made without the plugin. It also assumes an agent builds straight in Studio, while studstax keeps code in files.
 - **License:** project work is MIT. The pack, gallery images and asset ids are not. Adapted text or code needs its notice.
-- **Integration (proposed):** rostack's VFX skill links to vfxmith as an optional source. It keeps no copy.
+- **Integration (proposed):** studstax's VFX skill links to vfxmith as an optional source. It keeps no copy.
 - **Duplication:** it overlaps with vfxskill on craft rules and capture. Choose one capture method in Session 4.
 
 ### Safety note
@@ -60,7 +60,7 @@ The user approved captions by script plus browser frames. No video file was down
 - **Error caught:** the first sheet for video 4 showed an advert. It was discarded, and later sheets check the video's id and length.
 - **Limits:** this is sampling, not continuous viewing. Sound, smooth motion and anything between samples was missed. Small on-screen text was often unreadable. Times are approximate.
 
-The caption script used an unofficial route that YouTube's terms may not allow. Do not build it into rostack.
+The caption script used an unofficial route that YouTube's terms may not allow. Do not build it into studstax.
 
 ### Slam evidence, sampled closely
 
@@ -86,7 +86,7 @@ The caption script used an unofficial route that YouTube's terms may not allow. 
 
 ### All videos
 
-| # | Observed | Use for rostack |
+| # | Observed | Use for studstax |
 |---|---|---|
 | 1. Opus 5.6 shattered Roblox Studio | Cracks spread across the view, then the scene breaks into large shards over a dark red scene | Cinematic, too strong for a slam. Break effects are memorable but need a large budget |
 | 2. Chromatic Opus | Mostly grey and white, with small rainbow edges; rings at two heights; smoke lingers; colored screen edges at peaks | Limited color makes a small accent stand out. Screen-edge effects need a reduced-effects setting |

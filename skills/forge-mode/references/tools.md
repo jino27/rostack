@@ -14,4 +14,4 @@ Use any connected MCP that fits, such as Blender for models, Figma for UI or Stu
 
 Start one only when a step calls for it, or when reading widely would fill this conversation. Code is written here.
 
-The game's `.claude/rules/rostack-models.md` gives a model and effort for each role; pass both. Without that file: `search` Haiku, `research` and `make` Sonnet at medium, `critique` Opus at medium, `review` Opus at high. If one is unavailable, use this conversation's model and say so.
+The game's `.claude/rules/studstax-models.md` gives a model and effort for each role; pass both. Without that file: `search` Haiku, `research` and `make` Sonnet at medium, `critique` Opus at medium, `review` Opus at high. If one is unavailable, use this conversation's model and say so.

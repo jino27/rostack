@@ -93,10 +93,10 @@ async function main(args) {
   }
   const folder = resolve(game, "vault");
   const same = existsSync(folder) && realpathSync(folder) === realpathSync(OWN);
-  const all = [...readNotes(OWN, "rostack"), ...(same ? [] : readNotes(folder, "game"))];
+  const all = [...readNotes(OWN, "studstax"), ...(same ? [] : readNotes(folder, "game"))];
 
   if (mode === "--done") {
-    // An installed rostack is replaced by its next update, so only the vault in the working folder is written.
+    // An installed studstax is replaced by its next update, so only the vault in the working folder is written.
     const mine = all.filter((note) => note.where === "game" || same);
     const chosen = names.map((name) => mine.find((note) => note.name === name) ?? name);
     const missing = chosen.filter((note) => typeof note === "string" || !note.fields.docs_commit);

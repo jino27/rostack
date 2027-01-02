@@ -32,7 +32,7 @@ From video 10, which shows its settings on screen. They are one author's values 
 | Field of view | 5 wider, eased over 0.22 s | Says "faster" |
 | Shake | Ends over 0.3 s | |
 
-All values `[watched]`; the last column is rostack's reading.
+All values `[watched]`; the last column is studstax's reading.
 
 **What to take for any movement ability**
 

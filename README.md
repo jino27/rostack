@@ -1,13 +1,15 @@
-# rostack
+# studstax
 
-[![checks](https://github.com/jino27/rostack/actions/workflows/checks.yml/badge.svg)](https://github.com/jino27/rostack/actions/workflows/checks.yml)
+[![checks](https://github.com/jino27/studstax/actions/workflows/checks.yml/badge.svg)](https://github.com/jino27/studstax/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+*Say it like "stud-stacks": studs are what Roblox is measured in, and you stack a game one checked piece at a time.*
 
 I'm [jino27](https://github.com/jino27), and I make Roblox games with Claude.
 
 Claude builds fast, but it also guesses: what I meant, how Roblox works, and whether the thing it made is any good. Then I correct it, and next week it makes the same mistake again.
 
-**rostack is my answer.** It's a [Claude Code](https://claude.com/claude-code) plugin that makes Claude work on a Roblox game like a careful developer: understand first, build in small steps, check each one, and say honestly what was not tested.
+**Studstax is my answer.** It's a [Claude Code](https://claude.com/claude-code) plugin that makes Claude work on a Roblox game like a careful developer: understand first, build in small steps, check each one, and say honestly what was not tested.
 
 **It asks before it guesses.** Type "slam kinda weak, make it hit harder". You get back what that can mean in *your* game, measured from your code, and a few questions to choose from. No file changes before you answer.
 
@@ -19,25 +21,25 @@ It's built on **[pstack](https://github.com/cursor/plugins/tree/main/pstack)** b
 
 Fork it. Change it. Make it yours. Pull requests are welcome!
 
-> **Status: early (0.2.0).** It was tried in real sessions, but only on Haiku and mostly without Roblox Studio. I can't show yet that it beats plain Claude Code. See [what is tested](#what-is-tested).
+> **Status: early (0.3.0).** It was tried in real sessions, but only on Haiku and mostly without Roblox Studio. I can't show yet that it beats plain Claude Code. See [what is tested](#what-is-tested).
 
 ## Install
 
 In Claude Code:
 
 ```bash
-/plugin marketplace add jino27/rostack
-/plugin install rostack@rostack
+/plugin marketplace add jino27/studstax
+/plugin install studstax@studstax
 ```
 
-Claude Code leaves auto-update off for plugins like this one, so you stay on the version you installed. To turn it on, type `/plugin`, open the **Marketplaces** tab, select `rostack`, and choose **Enable auto-update**. To update once by hand:
+Claude Code leaves auto-update off for plugins like this one, so you stay on the version you installed. To turn it on, type `/plugin`, open the **Marketplaces** tab, select `studstax`, and choose **Enable auto-update**. To update once by hand:
 
 ```bash
-claude plugin marketplace update rostack
-claude plugin update rostack@rostack
+claude plugin marketplace update studstax
+claude plugin update studstax@studstax
 ```
 
-If another plugin has a command of the same name, put `rostack:` in front: `/rostack:forge-mode`.
+If another plugin has a command of the same name, put `studstax:` in front: `/studstax:forge-mode`.
 
 <details>
 <summary>What you need</summary>
@@ -48,7 +50,7 @@ If another plugin has a command of the same name, put `rostack:` in front: `/ros
 - [Rokit](https://github.com/rojo-rbx/rokit), which installs the right versions of Rojo, Selene, StyLua, luau-lsp and Luau
 - Optional: [Obsidian](https://obsidian.md) to look at your notes and the map, [Blender](https://www.blender.org) for 3D models
 
-Built and tried on Windows. The automatic tests also pass on Mac and Linux, but nobody has built a game there with rostack yet.
+Built and tried on Windows. The automatic tests also pass on Mac and Linux, but nobody has built a game there with studstax yet.
 
 </details>
 
@@ -142,7 +144,7 @@ When it starts, it:
 | [`/forge-map`](skills/forge-map/SKILL.md) | You want to see your whole game: each feature, what it shares with others, and what was never tested |
 | [`/forge-help`](skills/forge-help/SKILL.md) | You don't understand an answer, were away, or don't know which command fits |
 | [`/forge-handoff`](skills/forge-handoff/SKILL.md) | You stop for today. Next time, type "continue" |
-| [`/forge-contribute`](skills/forge-contribute/SKILL.md) | rostack did something wrong, or you have a lesson to share. Shows you everything before it posts |
+| [`/forge-contribute`](skills/forge-contribute/SKILL.md) | studstax did something wrong, or you have a lesson to share. Shows you everything before it posts |
 | [`image-to-3d`](skills/image-to-3d/SKILL.md) | You have a picture and want a 3D model |
 | [`game-craft`](skills/game-craft/SKILL.md) | Something is judged by eye, ear or feel. Principles of 12 disciplines, from animation to economy |
 | [`roblox-abilities`](skills/roblox-abilities/SKILL.md) | You make an attack, dash or similar move that must be fair and feel good |
@@ -189,7 +191,7 @@ stop, resume:  /forge-handoff   and next time:   continue
 
 ## The notes
 
-rostack brings a [vault](vault/index.md) of short, linked notes about Roblox: the engine, effects, building and tools. Claude searches it before it explains something, because a guess about Roblox sounds just as sure as a fact. Each line says how it is known: Roblox's docs, a test, a video that was studied, or someone's word.
+studstax brings a [vault](vault/index.md) of short, linked notes about Roblox: the engine, effects, building and tools. Claude searches it before it explains something, because a guess about Roblox sounds just as sure as a fact. Each line says how it is known: Roblox's docs, a test, a video that was studied, or someone's word.
 
 Your game gets a vault of its own, for your taste, your lessons and your map. They are plain text files in your folder.
 
@@ -214,9 +216,9 @@ Because I know things that Claude can't: how my game should feel. One answer bef
 
 ## Make it yours
 
-- **Your taste:** `vault/taste.md` in each game, and `~/.rostack/taste.md` for all your games. Say what you like, or edit them yourself.
-- **Your models:** `.claude/rules/rostack-models.md` in your game says which model and effort each helper uses. `/forge-mode-arise` asks you once.
-- **Your rules:** what you write in your game's `CLAUDE.md` wins over rostack.
+- **Your taste:** `vault/taste.md` in each game, and `~/.studstax/taste.md` for all your games. Say what you like, or edit them yourself.
+- **Your models:** `.claude/rules/studstax-models.md` in your game says which model and effort each helper uses. `/forge-mode-arise` asks you once.
+- **Your rules:** what you write in your game's `CLAUDE.md` wins over studstax.
 
 ## What is tested
 
@@ -224,7 +226,7 @@ Because I know things that Claude can't: how my game should feel. One answer bef
 |---|---|
 | Setup, guard, checks, note search, map and session scripts | Automatic tests pass on Windows, Mac and Linux |
 | Studio content survives a Rojo sync | Passed in Studio |
-| A ground slam built with rostack's rules | Server checks, effect timing and two-player damage passed in Studio. Its feel is still open |
+| A ground slam built with studstax's rules | Server checks, effect timing and two-player damage passed in Studio. Its feel is still open |
 | The commands with a real model | Tried on Haiku, without Studio: [results](docs/research/06-live-evaluation.md) |
 | `game-craft`, and most workflows | Researched and written. Feature, bug, VFX and sound were used in live tests, the rest was not |
 | Notes marked `[reported]` | Other people's claims, not checked |
@@ -234,9 +236,9 @@ You can help without writing code: pick an [open test](docs/testing.md), try it,
 
 ## Built on pstack
 
-rostack would not exist without [pstack](https://github.com/cursor/plugins/tree/main/pstack). If you build software other than Roblox games, use pstack. It is a separate project and does not endorse this one.
+studstax would not exist without [pstack](https://github.com/cursor/plugins/tree/main/pstack). If you build software other than Roblox games, use pstack. It is a separate project and does not endorse this one.
 
-| From pstack | In rostack |
+| From pstack | In studstax |
 |---|---|
 | `poteto-mode` and its playbooks | `/forge-mode` and its workflows |
 | Steps go on a list first, and skipped ones stay visible | The same rule |
@@ -246,10 +248,10 @@ rostack would not exist without [pstack](https://github.com/cursor/plugins/tree/
 | `hillclimb`, `arena`, `blast-radius` | "Keep going until it is good", independent versions, and the check for risky changes |
 | `ketchup`, `bro`, `poteto-help` | `/forge-help` |
 
-New here is the Roblox part: Studio and Rojo safety, the game workflows, the craft guides, the notes and the map. One thing is different on purpose: pstack decides and lets you correct it, rostack asks first. The [full comparison](docs/research/07-pstack-flow.md) has the details.
+New here is the Roblox part: Studio and Rojo safety, the game workflows, the craft guides, the notes and the map. One thing is different on purpose: pstack decides and lets you correct it, studstax asks first. The [full comparison](docs/research/07-pstack-flow.md) has the details.
 
 **Also thanks to** [graphify](https://github.com/Graphify-Labs/graphify) for the idea behind the map, [Matt Pocock](https://github.com/mattpocock/skills) for `retro`, [roblox-vfxmith](https://github.com/Frxctured/roblox-vfxmith) for the questions about taste, and [Roblox's documentation](https://github.com/Roblox/creator-docs). Every source and adapted file is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 
-[MIT](LICENSE). Parts and facts from other projects keep their own terms. rostack is not made or endorsed by Roblox or Anthropic.
+[MIT](LICENSE). Parts and facts from other projects keep their own terms. studstax is not made or endorsed by Roblox or Anthropic.

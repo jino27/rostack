@@ -32,7 +32,7 @@ Reusable findings are in the vault, marked `[watched]` or `[reported]`. This fil
 
 Links such as `[[impact-effects]]` are notes in `vault/`.
 
-## What changed in rostack
+## What changed in studstax
 
 - **Three new notes** and six extended ones.
 - **The timing table in `roblox-abilities`** now has a gathering cue, an empty gap and a longer held pose.

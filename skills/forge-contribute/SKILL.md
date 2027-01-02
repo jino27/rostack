@@ -1,6 +1,6 @@
 ---
 name: forge-contribute
-description: Sends something back to the rostack project on GitHub with proof, such as a bug in rostack, the result of a test that was still open, a lesson other Roblox builders could use, or an improvement as a pull request. Use when the user wants to report a rostack problem, make an issue or pull request for rostack, test what is untested, share notes or results, or review what others sent in. Skip for bugs in the user's own game, and for Roblox or Claude Code faults.
+description: Sends something back to the studstax project on GitHub with proof, such as a bug in studstax, the result of a test that was still open, a lesson other Roblox builders could use, or an improvement as a pull request. Use when the user wants to report a studstax problem, make an issue or pull request for studstax, test what is untested, share notes or results, or review what others sent in. Skip for bugs in the user's own game, and for Roblox or Claude Code faults.
 argument-hint: "[what went wrong, a test such as T3, what to share, or: review <number>]"
 ---
 
@@ -14,7 +14,7 @@ Input: $ARGUMENTS
 
 | The user has | Becomes |
 |---|---|
-| rostack did something wrong | Issue: [bug](#write-it) |
+| studstax did something wrong | Issue: [bug](#write-it) |
 | Time to try something nobody has tried | Issue: [test result](#test-something-open) |
 | A fact, a rule or a recipe that helps every Roblox game | Issue: lesson |
 | An idea | Issue: idea. Ask for the real task where it was missed |
@@ -23,9 +23,9 @@ Input: $ARGUMENTS
 
 The project's address is `repository` in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`.
 
-## 1. Is it rostack's?
+## 1. Is it studstax's?
 
-Find the cause first. A mistake in the game's own code, a Roblox outage and a Claude Code fault belong elsewhere: say where. Claude being wrong once is a report only when a rostack file led to it, or should have prevented it. Name that file.
+Find the cause first. A mistake in the game's own code, a Roblox outage and a Claude Code fault belong elsewhere: say where. Claude being wrong once is a report only when a studstax file led to it, or should have prevented it. Name that file.
 
 Search for the same thing before writing: `gh issue list -R <owner/name> --state all --search "<words>"`. If it exists, offer to add new proof there instead.
 
@@ -74,4 +74,4 @@ Use a new session for the test itself. This one knows the expected answer, so it
 
 Look for notes marked `(general)` in the game's `vault/`. Offer only what would help a stranger's game: rewrite it without the game's name, keep its mark of how it is known, and attach the proof. The user's taste is theirs, so share a taste rule only when they ask to.
 
-This improves the notes that rostack reads. It does not train Claude itself, so never promise that.
+This improves the notes that studstax reads. It does not train Claude itself, so never promise that.

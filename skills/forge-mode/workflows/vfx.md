@@ -1,6 +1,6 @@
 # VFX workflow
 
-Load the `rostack:game-craft` skill and read `vfx.md`. For an ability, `roblox-abilities` too.
+Load the `studstax:game-craft` skill and read `vfx.md`. For an ability, `roblox-abilities` too.
 
 1. **Brief.** What the effect tells the player, its real area and time, its tier in the game, the theme, and the camera distance.
 2. **References,** and what the material would really do.

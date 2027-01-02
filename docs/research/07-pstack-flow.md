@@ -4,9 +4,9 @@ Done 2027-01-02 at the user's request, with two videos (25 and 26 in the source 
 
 ## What the first study missed
 
-`02-pstack.md` sorted every component and took the useful ones. It did not see that pstack works because of a few small rules that make the components **used**. rostack had good playbooks and nothing that made Claude open them. Our own tests showed it too: of four in-depth readings, one opened no playbook and one quoted a playbook it had not opened. After the change, three of three opened two or more, confirmed from the text that came back.
+`02-pstack.md` sorted every component and took the useful ones. It did not see that pstack works because of a few small rules that make the components **used**. studstax had good playbooks and nothing that made Claude open them. Our own tests showed it too: of four in-depth readings, one opened no playbook and one quoted a playbook it had not opened. After the change, three of three opened two or more, confirmed from the text that came back.
 
-| pstack | What it does | rostack before | Now |
+| pstack | What it does | studstax before | Now |
 |---|---|---|---|
 | Steps are copied into a to-do list first | The plan cannot be forgotten halfway | Steps in a text | The same rule in `forge-mode` |
 | A skipped step stays, with its reason | Nobody skips silently | Nothing | The same |
@@ -21,15 +21,15 @@ Done 2027-01-02 at the user's request, with two videos (25 and 26 in the source 
 
 ## Different on purpose
 
-- **"Never block on the human."** pstack decides and lets the user correct it. This user wants to be asked several questions first, so rostack asks when results could clearly differ.
-- **"Use any MCP tool, external actions without asking."** Studio changes cannot always be undone, so rostack asks.
-- **Code must be written by a subagent.** Costs more. rostack keeps the separate reviewer and lets the main session build.
+- **"Never block on the human."** pstack decides and lets the user correct it. This user wants to be asked several questions first, so studstax asks when results could clearly differ.
+- **"Use any MCP tool, external actions without asking."** Studio changes cannot always be undone, so studstax asks.
+- **Code must be written by a subagent.** Costs more. studstax keeps the separate reviewer and lets the main session build.
 - **Reviewers from several companies' models.** Not available inside Claude Code without more setup.
 - **Pull request playbooks** (`babysit`, `shipping`, autopilots). Most Roblox games here have one owner and no review.
 
 ## Added after reading everything
 
-| pstack | In rostack |
+| pstack | In studstax |
 |---|---|
 | `sharpen`, `reframe`: what a top professional would do, the expert words, neighboring fields | `understand.md`, parts 1 and 2 |
 | `blast-radius`: what breaks where a search does not look, and the one fact that makes it safe | `references/blast-radius.md`, written for Roblox |

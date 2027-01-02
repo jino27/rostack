@@ -1,6 +1,10 @@
 # Changelog
 
-What changed for people who use rostack. Newest first.
+What changed for people who use studstax. Newest first.
+
+## 0.3.0 (2027-01-02)
+
+**rostack is now called studstax,** because other Roblox projects already use the old name. The `/forge-` commands stay the same. If you installed rostack, remove it with `/plugin uninstall rostack@rostack`, then install studstax as in the [README](README.md#install). In a game you already set up, rename `.claude/rules/rostack-models.md` to `studstax-models.md`, and `~/.rostack` to `~/.studstax`, if you have them.
 
 ## 0.2.0 (2027-01-02)
 

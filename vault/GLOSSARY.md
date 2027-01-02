@@ -1,6 +1,6 @@
 # Glossary
 
-One meaning per word, in rostack and in the games made with it.
+One meaning per word, in studstax and in the games made with it.
 
 | Word | Means |
 |---|---|

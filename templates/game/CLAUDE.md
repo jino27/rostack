@@ -1,6 +1,6 @@
 # my-game
 
-A Roblox game built with rostack. Keep this file under 100 lines and limited to stable facts. The current task goes in `HANDOFF.md`.
+A Roblox game built with studstax. Keep this file under 100 lines and limited to stable facts. The current task goes in `HANDOFF.md`.
 
 ## Who owns what
 
@@ -22,7 +22,7 @@ A Roblox game built with rostack. Keep this file under 100 lines and limited to 
 Run these in this folder.
 
 - Install the pinned tools (ask first): `rokit install`
-- Run every static check: `node <rostack folder>/scripts/check.mjs`
+- Run every static check: `node <studstax folder>/scripts/check.mjs`
 - Start Rojo through Rokit's copy, `~/.rokit/bin/rojo serve`, because another `rojo` may come first on PATH.
 
 The type check needs Roblox's type definitions at `types/roblox.d.luau`. They come from luau-lsp, at the same version as the `rokit.toml` pin. Git ignores them, so a new copy of this repository needs them again. `check.mjs` prints the address when they are missing.

@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { crc32, deflateSync } from "node:zlib";
 
 const SCRIPT = fileURLToPath(new URL("../skills/image-to-3d/scripts/match.py", import.meta.url));
-const folder = mkdtempSync(join(tmpdir(), "rostack-match-"));
+const folder = mkdtempSync(join(tmpdir(), "studstax-match-"));
 after(() => rmSync(folder, { recursive: true, force: true }));
 
 function findBlender() {

@@ -33,4 +33,4 @@ A good camera is not noticed. Change Roblox's default only for a reason you can 
 
 ## Sources
 
-John Nesky, [50 game camera mistakes](https://gdcvault.com/play/1020460/50-Camera), read through [notes on the first 16](https://matellion.blogspot.com/2016/08/50-common-game-camera-mistakes-and-how.html); rostack's own Studio tests for shake.
+John Nesky, [50 game camera mistakes](https://gdcvault.com/play/1020460/50-Camera), read through [notes on the first 16](https://matellion.blogspot.com/2016/08/50-common-game-camera-mistakes-and-how.html); studstax's own Studio tests for shake.

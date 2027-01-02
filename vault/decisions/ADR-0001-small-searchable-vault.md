@@ -2,7 +2,7 @@
 id: ADR-0001-small-searchable-vault
 type: decision
 status: active
-domain: rostack
+domain: studstax
 tags: [vault, knowledge, search, obsidian]
 aliases: ["ADR-0001: A small vault, found by search"]
 created: 2027-01-02
@@ -13,12 +13,12 @@ related: ["[[index]]"]
 
 # ADR-0001: A small vault, found by search
 
-**Context.** The master prompt asks for a knowledge base in `vault/` that is read before larger work. Until 2027-01-02 it held only the source registry, and no workflow could find anything in rostack's own vault from a game folder. The user noticed that it was missing.
+**Context.** The master prompt asks for a knowledge base in `vault/` that is read before larger work. Until 2027-01-02 it held only the source registry, and no workflow could find anything in studstax's own vault from a game folder. The user noticed that it was missing.
 
 **Decision.**
 
 - Short Markdown notes, one subject each, with Obsidian links. Each line says how it is known.
-- `scripts/vault.mjs` searches rostack's vault and the game's vault together, and prints only the matching lines. It also checks the notes.
+- `scripts/vault.mjs` searches studstax's vault and the game's vault together, and prints only the matching lines. It also checks the notes.
 - `forge-mode` searches before larger work and records what it learned afterwards.
 - Each new game gets its own `vault/` with an index and a glossary.
 

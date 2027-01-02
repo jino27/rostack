@@ -199,7 +199,7 @@ function parseLines(output) {
 }
 
 async function runGroup(name, cases, baseline) {
-  const folder = mkdtempSync(join(tmpdir(), "rostack-guard-"));
+  const folder = mkdtempSync(join(tmpdir(), "studstax-guard-"));
   const calls = cases.map(([[tool, input]]) => [
     tool,
     input.file_path ? { ...input, file_path: join(folder, input.file_path) } : input,

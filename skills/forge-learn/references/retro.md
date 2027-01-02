@@ -25,7 +25,7 @@ It lists from the log what the user said, what failed, long searches, files edit
 
 | Moment | Look for | Usual repair |
 |---|---|---|
-| A long search, or a file read again and again | Something that was hard to find | One pointer in the game's `CLAUDE.md`, or a filled note on the map (`rostack:forge-map`) |
+| A long search, or a file read again and again | Something that was hard to find | One pointer in the game's `CLAUDE.md`, or a filled note on the map (`studstax:forge-map`) |
 | A mistake that a program could have caught | **First: does a check exist that was not run, or is broken?** | Connect it. Otherwise a lint rule, type or test, as under "Mistake" |
 | The reviewer or critic missed something | A matter of judgment | One line in what the reviewer gets, with an example |
 | The same command failed again and again | Wrong tool, path or permission | The right command in `CLAUDE.md`, or a small script |
@@ -43,6 +43,6 @@ At most **five** repairs, the costliest first. For each: the moment, the repair,
 
 Change only what they choose. Show that a new check fails on the old mistake and passes on the code as it is. Settings, permissions and hooks always need a clear yes, and never get looser to make work smoother.
 
-Something in rostack itself that was wrong, missing or ignored is a finding too: mark it `(general)` and offer `rostack:forge-contribute` once. An installed plugin is never edited from a game.
+Something in studstax itself that was wrong, missing or ignored is a finding too: mark it `(general)` and offer `studstax:forge-contribute` once. An installed plugin is never edited from a game.
 
 Then run `vault.mjs --check`, and report what was added, changed and dropped.

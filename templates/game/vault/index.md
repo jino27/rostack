@@ -1,6 +1,6 @@
 # my-game: vault
 
-Lasting knowledge about this game. Current work belongs in `HANDOFF.md`, and general Roblox knowledge is in rostack's own vault.
+Lasting knowledge about this game. Current work belongs in `HANDOFF.md`, and general Roblox knowledge is in studstax's own vault.
 
 - [[GLOSSARY]]: this game's words
 - [[taste]]: what the owner likes, as rules

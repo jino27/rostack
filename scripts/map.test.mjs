@@ -24,7 +24,7 @@ const GAME = {
 };
 
 function folder(t, files = GAME) {
-  const made = mkdtempSync(join(tmpdir(), "rostack-map-"));
+  const made = mkdtempSync(join(tmpdir(), "studstax-map-"));
   t.after(() => rmSync(made, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
   for (const [name, text] of Object.entries(files)) {
     mkdirSync(dirname(join(made, name)), { recursive: true });

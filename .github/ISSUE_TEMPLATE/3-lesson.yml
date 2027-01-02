@@ -1,12 +1,12 @@
 name: Share a lesson
-description: A fact, rule or recipe that helps every Roblox game. It can become a note that rostack reads
+description: A fact, rule or recipe that helps every Roblox game. It can become a note that studstax reads
 labels: [enhancement]
 title: "[Lesson] "
 body:
   - type: markdown
     attributes:
       value: |
-        rostack learns from its notes. This does not train Claude itself. This page is public: leave out your game's name and private data.
+        studstax learns from its notes. This does not train Claude itself. This page is public: leave out your game's name and private data.
   - type: textarea
     id: lesson
     attributes:
@@ -39,5 +39,5 @@ body:
     attributes:
       label: Rights
       options:
-        - label: I wrote this or may share it, and rostack may publish it under the MIT License
+        - label: I wrote this or may share it, and studstax may publish it under the MIT License
           required: true

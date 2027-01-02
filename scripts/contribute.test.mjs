@@ -14,7 +14,7 @@ const run = (args, cwd) => {
   return { status, output: stdout + stderr };
 };
 function folder(t) {
-  const made = mkdtempSync(join(tmpdir(), "rostack-contribute-"));
+  const made = mkdtempSync(join(tmpdir(), "studstax-contribute-"));
   t.after(() => rmSync(made, { recursive: true, force: true }));
   return made;
 }
@@ -92,7 +92,7 @@ test("commits are scanned: added lines, email and other files", (t) => {
 test("facts hold versions and pass their own scan", (t) => {
   const { status, output } = run(["--facts"]);
   assert.equal(status, 0);
-  assert.match(output, /- rostack: \d+\.\d+\.\d+/);
+  assert.match(output, /- studstax: \d+\.\d+\.\d+/);
   const file = join(folder(t), "facts.md");
   writeFileSync(file, output);
   assert.equal(run(["--scan", file]).status, 0);

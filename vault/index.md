@@ -1,6 +1,6 @@
 # Vault
 
-What rostack knows about building Roblox games. Open this folder in Obsidian, or search it:
+What studstax knows about building Roblox games. Open this folder in Obsidian, or search it:
 
 ```
 node scripts/vault.mjs "slam looks generic"

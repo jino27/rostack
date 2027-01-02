@@ -14,7 +14,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const TEMPLATE = join(ROOT, "templates", "game");
 
 function folder(t, files = {}, name = "sky-race") {
-  const temp = mkdtempSync(join(realpathSync(tmpdir()), "rostack-arise-"));
+  const temp = mkdtempSync(join(realpathSync(tmpdir()), "studstax-arise-"));
   t.after(() => rmSync(temp, { recursive: true, force: true }));
   const game = join(temp, name);
   mkdirSync(game);
@@ -91,11 +91,11 @@ test("a folder with notes and a place file but no code gets only what is missing
   assert.match(output, /\.gitignore lacks these lines:[^]*\/evidence\//);
 });
 
-test("a folder with code gets only rostack's own files", (t) => {
+test("a folder with code gets only studstax's own files", (t) => {
   const game = folder(t, { "game.project.json": "{}", "code/init.luau": "return 1" });
   const { output } = arise(game, "--apply");
   assert.deepEqual(names(game), [
-    ".claude/rules/rostack-models.md",
+    ".claude/rules/studstax-models.md",
     ".claude/settings.json",
     "CLAUDE.md",
     "HANDOFF.md",
@@ -118,7 +118,7 @@ test("programs are listed as found or not found", (t) => {
 
 test("every role is named in the table and has a line in each choice", () => {
   const roles = (file) => [...readFileSync(join(ROOT, file), "utf8").matchAll(/^\| (\w+) \|/gm)].map(([, role]) => role).filter((role) => role !== "Role");
-  const table = roles("templates/game/.claude/rules/rostack-models.md");
+  const table = roles("templates/game/.claude/rules/studstax-models.md");
   assert.deepEqual(table, roles("skills/forge-mode-arise/references/models.md"));
   assert.ok(table.includes("review"));
 });
@@ -150,7 +150,7 @@ test("nothing is written through a link, or over a file where a folder belongs",
   assert.equal(readFileSync(join(game, "src"), "utf8"), "a file");
 });
 
-test("rostack, the user folder, a missing folder and a wrong option are refused", (t) => {
+test("studstax, the user folder, a missing folder and a wrong option are refused", (t) => {
   for (const args of [[ROOT], [join(ROOT, "docs")], [dirname(join(ROOT, "."))], [homedir()], [join(folder(t), "missing")], [folder(t), "--force"]]) {
     const { status, output } = arise(...args);
     assert.equal(status, 1, `${args}: ${output}`);

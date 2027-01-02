@@ -50,7 +50,7 @@ The questions and the taste file in `skills/forge-learn/SKILL.md` are adapted fr
 
 ## Facts in the vault
 
-The notes in `vault/` are written in rostack's own words, and no code was copied. Facts, measurements and recipes come from these projects. Each note names its sources.
+The notes in `vault/` are written in studstax's own words, and no code was copied. Facts, measurements and recipes come from these projects. Each note names its sources.
 
 | Project | License |
 |---|---|
@@ -66,7 +66,7 @@ The notes in `vault/` are written in rostack's own words, and no code was copied
 
 ## image-to-3d
 
-`skills/image-to-3d/` and its script are written for rostack; no code or text was copied. The ideas come from [img2threejs](https://github.com/img2threejs/img2threejs) (Apache-2.0), [AssetFurnace](https://github.com/Bingeljell/image-to-3dlab) (Apache-2.0), [TRELLIS Studio](https://github.com/yoslo59/TRELLIS-Studio) (MIT) and `blender-image-to-3d` (MIT, Copyright (c) 2026 Majid Manzarpour), which measures outlines in a similar way.
+`skills/image-to-3d/` and its script are written for studstax; no code or text was copied. The ideas come from [img2threejs](https://github.com/img2threejs/img2threejs) (Apache-2.0), [AssetFurnace](https://github.com/Bingeljell/image-to-3dlab) (Apache-2.0), [TRELLIS Studio](https://github.com/yoslo59/TRELLIS-Studio) (MIT) and `blender-image-to-3d` (MIT, Copyright (c) 2026 Majid Manzarpour), which measures outlines in a similar way.
 
 ## graphify
 
@@ -74,6 +74,6 @@ The notes in `vault/` are written in rostack's own words, and no code was copied
 
 ## Matt Pocock's skills
 
-`skills/forge-learn/references/retro.md` is adapted from `skills/engineering/retro/SKILL.md` and its guide in [mattpocock/skills](https://github.com/mattpocock/skills), commit `558baad362af1352fb24c7998d758ba15ed8d581`, rewritten for Roblox games. `scripts/session.mjs` was written for rostack.
+`skills/forge-learn/references/retro.md` is adapted from `skills/engineering/retro/SKILL.md` and its guide in [mattpocock/skills](https://github.com/mattpocock/skills), commit `558baad362af1352fb24c7998d758ba15ed8d581`, rewritten for Roblox games. `scripts/session.mjs` was written for studstax.
 
 MIT License, Copyright (c) 2026 Matt Pocock. The license text is the same as the one under pstack above.

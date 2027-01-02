@@ -20,7 +20,7 @@ Input: $ARGUMENTS
 | "Refresh", or a `[docs]` line that may be old | [references/refresh.md](references/refresh.md) |
 | "Retro", "what went wrong", "why did this take so long", the end of a hard piece of work, or nothing | [references/retro.md](references/retro.md) |
 
-Everything goes in the game's `vault/`. Taste that holds in every game also goes in `~/.rostack/taste.md`, the user's own file. When working on rostack itself, it goes in rostack's `vault/`.
+Everything goes in the game's `vault/`. Taste that holds in every game also goes in `~/.studstax/taste.md`, the user's own file. When working on studstax itself, it goes in studstax's `vault/`.
 
 ## Opinion
 
@@ -51,7 +51,7 @@ Look in `vault/lessons.md` for the same kind first. Another file or number is st
 
 1. **First time:** one line there with the date, the mistake and the rule.
 2. **Second time: make it impossible,** with the highest of these that works: structure (one owner, the wrong copy deleted), a type, a lint rule or test whose message says what to do instead, and only for judgment a line in the critic's check list.
-   The check lives in the game, never in rostack: `tests/<name>.spec.luau` for rules, which `check.mjs` runs by itself, or a small `tests/<name>.mjs` that searches `src/`, with its command in the game's `CLAUDE.md`.
+   The check lives in the game, never in studstax: `tests/<name>.spec.luau` for rules, which `check.mjs` runs by itself, or a small `tests/<name>.mjs` that searches `src/`, with its command in the game's `CLAUDE.md`.
 3. Show that the check fails on the old mistake. Then mark the lesson with what enforces it.
 
 After saving, run `node "${CLAUDE_PLUGIN_ROOT}/scripts/vault.mjs" --check --game <game folder>`.

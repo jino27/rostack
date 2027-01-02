@@ -1,5 +1,5 @@
 name: Something went wrong
-description: rostack did something wrong, or did not do what it says
+description: studstax did something wrong, or did not do what it says
 labels: [bug]
 body:
   - type: markdown
@@ -34,7 +34,7 @@ body:
     id: facts
     attributes:
       label: Versions
-      description: "The output of: node <rostack folder>/scripts/contribute.mjs --facts"
+      description: "The output of: node <studstax folder>/scripts/contribute.mjs --facts"
     validations: { required: true }
   - type: textarea
     id: unsure

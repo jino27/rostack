@@ -1,6 +1,6 @@
 # Purchases workflow
 
-Real money is involved. It always gets the alignment summary and the reviewer. Creating products, changing prices and publishing ask each time. Read Roblox's current rules first. Load the `rostack:game-craft` skill and read `economy.md`.
+Real money is involved. It always gets the alignment summary and the reviewer. Creating products, changing prices and publishing ask each time. Read Roblox's current rules first. Load the `studstax:game-craft` skill and read `economy.md`.
 
 1. **Choose the kind.** A pass is bought once and kept. A developer product can be bought again. A subscription repeats.
 2. **Saved data must work first.** See [saved-data.md](saved-data.md).

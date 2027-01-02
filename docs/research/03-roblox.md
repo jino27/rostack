@@ -165,7 +165,7 @@ Replace `0` with the pilot place id before serving.
 | Lune | Missing | 0.11.2 (2026-11-30) | Only if tests use it |
 | Wally | 0.3.2 | 0.3.2 | Only if a package is needed |
 
-**Making the pins count.** Cargo's `rojo` and `selene` still come first on PATH. Proposed: rostack's check script finds each tool through Rokit, compares its version with `rokit.toml` and stops on a mismatch. That needs no change to the user's PATH. The user must still run `rojo serve` through the pinned copy.
+**Making the pins count.** Cargo's `rojo` and `selene` still come first on PATH. Proposed: studstax's check script finds each tool through Rokit, compares its version with `rokit.toml` and stops on a mismatch. That needs no change to the user's PATH. The user must still run `rojo serve` through the pinned copy.
 
 **Tests.**
 
@@ -177,7 +177,7 @@ Replace `0` with the pilot place id before serving.
 
 Depth varies, and is recorded in the registry. Nothing was installed or run.
 
-| Repository | Most useful to rostack | Avoid or check |
+| Repository | Most useful to studstax | Avoid or check |
 |---|---|---|
 | [roblox-vfxmith](https://github.com/Frxctured/roblox-vfxmith) | See `03-vfx.md` | See `03-vfx.md` |
 | [vfxskill](https://github.com/adnvli/vfxskill) | Capture at set moments; camera and crater values | Uploads are permanent |
@@ -192,7 +192,7 @@ Depth varies, and is recorded in the registry. Nothing was installed or run.
 | [blender-skills](https://github.com/EL4CTEO/blender-skills) | Later asset work | Not needed for the pilot |
 | [AntB08/Roblox](https://github.com/AntB08/Roblox/tree/claude/roblox-knowledge-base) | Links to original sources | **No root license: copy nothing** |
 
-roblox-brain claims that agents passed 79% of 85 cases with its skills and 52% without, and that agents skipped installed skills in 6 of 30 prompts. These are its own unverified figures. They support testing whether rostack's skills actually load, not only what they say.
+roblox-brain claims that agents passed 79% of 85 cases with its skills and 52% without, and that agents skipped installed skills in 6 of 30 prompts. These are its own unverified figures. They support testing whether studstax's skills actually load, not only what they say.
 
 ## 8. Not verified
 

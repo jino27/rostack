@@ -1,6 +1,6 @@
 ---
 name: forge-help
-description: Explains rostack, this conversation and the work so far in plain words. Use when the user asks what something you said means, which rostack command to use, what happened while they were away, where the work stands, what they have to decide, or how to ask for something. Answers only; it builds and changes nothing.
+description: Explains studstax, this conversation and the work so far in plain words. Use when the user asks what something you said means, which studstax command to use, what happened while they were away, where the work stands, what they have to decide, or how to ask for something. Answers only; it builds and changes nothing.
 argument-hint: "[what is unclear, 'what happened', or what you want to do]"
 ---
 
@@ -30,9 +30,9 @@ Question: $ARGUMENTS
 | Make a 3D model from a picture | Give the picture |
 | Stop for today | `/forge-handoff`. Next time, type "continue" |
 | Set up a game folder | `/forge-mode-arise` |
-| Report a problem with rostack | `/forge-contribute` |
+| Report a problem with studstax | `/forge-contribute` |
 
-If another plugin has a command of the same name, put `rostack:` in front.
+If another plugin has a command of the same name, put `studstax:` in front.
 
 ## Catch up
 

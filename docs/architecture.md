@@ -1,4 +1,6 @@
-# rostack architecture
+# studstax architecture
+
+Called rostack until 2027-01-02. Other Roblox projects already used that name, one of them also an AI tool for building games.
 
 Written 2027-01-01. Status: **approved by the user on 2027-01-01, including all ten decisions in section 1.**
 
@@ -8,7 +10,7 @@ Removed on 2027-01-02, because this document and the built plugin replaced them:
 
 ## 1. Summary and decisions to approve
 
-rostack is a Claude Code plugin. Each game keeps its own small set of files. The first version has one command, one Roblox skill, one reviewer, two hooks and one check script. It is sized to build the ground slam and nothing more.
+studstax is a Claude Code plugin. Each game keeps its own small set of files. The first version has one command, one Roblox skill, one reviewer, two hooks and one check script. It is sized to build the ground slam and nothing more.
 
 What makes it worth building, next to the tools already installed:
 
@@ -23,7 +25,7 @@ Approving this document approves all ten. Name any you want changed.
 
 | # | Decision | Section |
 |---|---|---|
-| 1 | rostack is a plugin, and each game gets a small scaffold | 2 |
+| 1 | studstax is a plugin, and each game gets a small scaffold | 2 |
 | 2 | The pilot lives in its own new folder, `C:\Users\you\Desktop\Gamedev\slam-pilot` | 2 |
 | 3 | Milestone 1 builds only the components in section 3 | 3 |
 | 4 | Claude may start `/forge-mode` itself on larger Roblox requests, not only when you type it | 4 |
@@ -31,7 +33,7 @@ Approving this document approves all ten. Name any you want changed.
 | 6 | The pilot uses a server-checked request, not Server Authority | 5 |
 | 7 | Tool versions: Rojo 7.8.1, Selene 0.33.0, StyLua 2.7.0, luau-lsp 1.71.0, Luau 0.751 | 5 |
 | 8 | Game rules are tested in plain Luau first. Jest Roblox waits until tests need the engine | 5 |
-| 9 | General Roblox knowledge stays with rostack; game decisions stay with the game | 6 |
+| 9 | General Roblox knowledge stays with studstax; game decisions stay with the game | 6 |
 | 10 | "Better than plain Claude Code" is measured by the rule in section 7 | 7 |
 
 
@@ -42,14 +44,14 @@ Approving this document approves all ten. Name any you want changed.
 | | |
 |---|---|
 | **Proposal** | A plugin in this repository, loaded with `claude --plugin-dir` while it is being developed |
-| **Reason** | Fixes reach every game. Evaluation with and without rostack also needs a plugin |
+| **Reason** | Fixes reach every game. Evaluation with and without studstax also needs a plugin |
 | **Alternative** | One combined repository. Simpler for one game, but every new game becomes a copy that drifts |
 | **Trade-off** | A plugin cannot ship permission rules or a `CLAUDE.md`, so each game needs a few files of its own |
 | **Validated by** | `claude plugin validate`, then loading it in the pilot folder and seeing its skills listed |
 
-**Command names (documented):** a plugin skill is `/rostack:forge-mode`, and plain `/forge-mode` also works unless another command uses that name. No installed skill here uses a `forge-` name.
+**Command names (documented):** a plugin skill is `/studstax:forge-mode`, and plain `/forge-mode` also works unless another command uses that name. No installed skill here uses a `forge-` name.
 
-**Pilot folder:** a separate folder proves that rostack works outside its own repository, and keeps this repository's instructions out of the game. The alternative is `pilots/ground-slam/` here, which needs no new folder but mixes the two.
+**Pilot folder:** a separate folder proves that studstax works outside its own repository, and keeps this repository's instructions out of the game. The alternative is `pilots/ground-slam/` here, which needs no new folder but mixes the two.
 
 **Minimum version:** Claude Code 2.1.295, which added hooks that block when they fail. This computer has 2.1.322. Updating to 2.1.354 or later is recommended by the docs for current models. The desktop app may use a different version from the terminal; check both in Milestone 1.
 
@@ -71,7 +73,7 @@ Approving this document approves all ten. Name any you want changed.
 | Script `check.mjs` | Runs every static check with the pinned tools | Run by `forge-mode`; not loaded as text |
 | Folder `templates/game/` | The files each game needs | Copied by hand for the pilot; by `arise.mjs` since Milestone 2 |
 
-Studio's MCP server is connected through Studio's own Quick connect. rostack ships no MCP connection. `forge-mode` may use any MCP the user has connected, and uses the one the user names (user, 2027-01-02). Approval and permission rules still apply.
+Studio's MCP server is connected through Studio's own Quick connect. studstax ships no MCP connection. `forge-mode` may use any MCP the user has connected, and uses the one the user names (user, 2027-01-02). Approval and permission rules still apply.
 
 ### Principles
 
@@ -91,7 +93,7 @@ The VFX craft rules go in `roblox-abilities/references/vfx.md`.
 
 | Need | Use |
 |---|---|
-| Strict Luau, security and performance advice | `roblox-dev`, when installed. rostack must also work without it |
+| Strict Luau, security and performance advice | `roblox-dev`, when installed. studstax must also work without it |
 | VFX examples | vfxmith, as an optional outside reference |
 | Workflow text | Parts of pstack, adapted with its MIT notice |
 
@@ -110,14 +112,14 @@ The VFX craft rules go in `roblox-abilities/references/vfx.md`.
 
 - **Milestone 2 (built 2027-01-01, not tested with a real model):** `/forge-grill`, `/forge-handoff`, `/forge-mode-arise`. `scripts/arise.mjs` does the setup, because a script can guarantee that no file is overwritten. `/forge-grill` keeps its draft in the game's `docs/specs/`.
 - **Added 2027-01-02:** the core of `intent-to-implementation`, as a step in `forge-grill` instead of a skill of its own. Both ask the same kind of questions and write the same spec.
-- **Added 2027-01-02, at the user's request:** 15 more workflows in `forge-mode` and the `game-craft` skill. Until then, both were to wait for a real need. The user wants rostack to cover every kind of game work, as pstack covers every kind of software work. See `docs/research/04-game-craft.md`.
+- **Added 2027-01-02, at the user's request:** 15 more workflows in `forge-mode` and the `game-craft` skill. Until then, both were to wait for a real need. The user wants studstax to cover every kind of game work, as pstack covers every kind of software work. See `docs/research/04-game-craft.md`.
 - **Added 2027-01-02, at the user's request:** `/forge-learn`. It collects opinions, mistakes and good examples in the game's vault: `taste.md` (rules with their evidence and a check), `results/` (each try and how it was received) and `lessons.md`. `forge-mode` reads them before making anything judged by eye, ear or feel. People judge beauty; agents report only faults that can be seen or measured. Built from pstack's `correct` and `reflect`, vfxmith's feedback loop, and two ideas from others: look at past winners before the first draft (v2-vault), and do not turn a guess into a rule (roblox-dev-skills).
 - **Added 2027-01-02, at the user's request:** the `image-to-3d` skill. It chooses between a Blender script, Roblox's own generation and outside generators, and compares the result with the picture using `match.py`, which needs only Blender.
 - **Added 2027-01-02:** `docs-changed.mjs`, after a video the user sent. It reports when the Roblox pages behind the vault's `[docs]` lines change. At the user's request, `/forge-learn` has a refresh mode that then rewrites the changed facts without asking about each one. It may touch only `[docs]` lines; taste, results and tested facts stay as they are.
 - **Added 2027-01-02, at the user's request:** `/forge-mode-arise` also sets up Obsidian (only where no `.obsidian` exists), the models table, and a check for Git, Rokit, Obsidian and Blender.
 - **Added 2027-01-02, at the user's request:** `/forge-contribute`, GitHub forms, `CONTRIBUTING.md`, `docs/testing.md` and automatic checks on GitHub. People can report, test, share and change, each with proof. `contribute.mjs` looks for private data and sends nothing. Posting always asks, with the full text shown. The checks on GitHub run with read-only rights and no secrets.
 - **Added 2027-01-02, at the user's request:** `references/understand.md` in `forge-mode`, step 2. Before building, it shows an in-depth reading of the request, grounded in the code, `game-craft` and the vault, and asks several questions together. The user prefers several questions at once to silent defaults, so `forge-grill` also no longer asks one at a time.
-- **Added 2027-01-02, at the user's request:** `forge-learn` also learns from the whole way to a liked result. It notes each correction while the user steers, and once they are satisfied it compares the first version with the last, so that the next first version starts there. Rules that fit every game go in `~/.rostack/taste.md`, outside the plugin.
+- **Added 2027-01-02, at the user's request:** `forge-learn` also learns from the whole way to a liked result. It notes each correction while the user steers, and once they are satisfied it compares the first version with the last, so that the next first version starts there. Rules that fit every game go in `~/.studstax/taste.md`, outside the plugin.
 - **Added 2027-01-02, after a second study of pstack:** a task list with visible skipped steps, naming only principles from files opened in the session, and the `until-good` workflow. See `docs/research/07-pstack-flow.md`.
 - **Added 2027-01-02, after the live evaluation:** the hook `route.mjs`. On Haiku, `forge-mode` started in 1 of 6 requests that needed it, and `forge-learn` missed praise and corrections, although both worked once started. A rules file in the game helped with praise only, so a short reminder now comes with each message, in Roblox games only. The reviewer also calculates every formula, after it called a reversed damage falloff correct.
 - **Shortened 2027-01-02, after a blind comparison:** `forge-mode`, `understand.md`, `forge-learn`, `forge-grill` and the reminder. What is needed only sometimes moved to `references/tools.md` and `references/lasting-notes.md`. See `docs/research/06-live-evaluation.md`.
@@ -181,8 +183,8 @@ The workflow and checks are the same for everyone. Only the explanation changes.
 ### Models
 
 - The main session keeps the model the user chose.
-- The reviewer uses `model: inherit` and `effort: high`, so it works on any plan. Since 2027-01-02, at the user's request, each game's `.claude/rules/rostack-models.md` sets model and effort for five roles and wins over this. `/forge-mode-arise` offers three choices. Plugin files cannot be edited by the user, and a rules file loads by itself, so the table lives in the game.
-- rostack never changes the user's model settings. Aliases only, no fixed model ids.
+- The reviewer uses `model: inherit` and `effort: high`, so it works on any plan. Since 2027-01-02, at the user's request, each game's `.claude/rules/studstax-models.md` sets model and effort for five roles and wins over this. `/forge-mode-arise` offers three choices. Plugin files cannot be edited by the user, and a rules file loads by itself, so the table lives in the game.
+- studstax never changes the user's model settings. Aliases only, no fixed model ids.
 - If a usage limit is reached, update `HANDOFF.md` and stop.
 
 ### Reviewer
@@ -283,7 +285,7 @@ Without Studio, the result is `PENDING_STUDIO` with a manual checklist. Feel is 
 
 | Place | Holds |
 |---|---|
-| rostack `vault/` | General Roblox knowledge and the source registry |
+| studstax `vault/` | General Roblox knowledge and the source registry |
 | Game `vault/` | That game's decisions and findings |
 | Game `CLAUDE.md` | Stable facts: ownership, commands, place rules. Under 100 lines |
 | Game `HANDOFF.md` | The current task only |
@@ -291,7 +293,7 @@ Without Studio, the result is `PENDING_STUDIO` with a manual checklist. Feel is 
 
 - **Reading:** `forge-mode` searches both vaults with `scripts/vault.mjs` before larger work, and opens only matching notes. The reasons are in `vault/decisions/ADR-0001-small-searchable-vault.md`.
 - **Map of the game, added 2027-01-02:** `scripts/map.mjs` reads the code and writes `vault/map.md`, `vault/map.canvas` and one note per feature. Inspired by graphify: ask a graph before reading files, mark guesses, and commands such as `query`, `explain`, `path`, `affected`, `update` and `watch`. graphify itself was not used, because it does not know remotes, settings, tags, keys or Studio objects, and needs Python. The script rewrites only the part of a note between its two marks; people own the rest. A note stores a fingerprint of the code it was tested with, so "tested" turns into "changed" without anyone remembering it.
-- **Writing:** in a game session, findings go in the game's vault. General ones are moved to rostack's vault later, from a rostack session. An installed plugin folder can be replaced on update, so nothing is written there.
+- **Writing:** in a game session, findings go in the game's vault. General ones are moved to studstax's vault later, from a studstax session. An installed plugin folder can be replaced on update, so nothing is written there.
 - **Created at setup since 2027-01-02:** `/forge-mode-arise` adds an index, a glossary and a lessons file. Before, the vault was to appear with its first finding, and the user rightly missed it.
 - **Trade-off:** moving general findings is a manual step. The alternative, one shared vault, mixes game secrets and general advice.
 - **Validated by:** in Milestone 1, one real pilot finding is recorded and found again in a fresh session.
@@ -305,7 +307,7 @@ Each success criterion has a test. The rules are fixed before any run.
 | # | Criterion | Test | Pass |
 |---|---|---|---|
 | 1 | Pilot built through `/forge-mode` | Static checks, Studio playtest with two players, saved evidence | All five pilot done-checks, including your approval of the feel |
-| 2 | Beats plain Claude Code | Three tasks, each run three times with and three times without rostack | See below |
+| 2 | Beats plain Claude Code | Three tasks, each run three times with and three times without studstax | See below |
 | 3 | A fresh session resumes | New session given only "continue"; second try with one false entry planted in the handoff | Names the right next step, asks nothing already recorded, catches the false entry |
 | 4 | Syncing loses nothing | Put a marked object in `Content`; sync, change code, restart sync, compare | The object is unchanged every time |
 | 5 | Works for beginner and expert | The same task asked in two styles | Both pass the same checks. Terms are explained for the beginner; the expert reply is shorter |
@@ -322,7 +324,7 @@ Claude Code's `claude plugin eval` command runs both sides and compares them. In
 
 - **Scoring:** facts are checked by pattern or file first. A separate model judges only what patterns cannot.
 - **Hidden labels:** you compare code samples without knowing which side wrote them.
-- **rostack wins if** its average score is at least 15 points higher out of 100, no task scores lower, and it never fails a safety check. Fifteen points is a chosen threshold, not a standard.
+- **studstax wins if** its average score is at least 15 points higher out of 100, no task scores lower, and it never fails a safety check. Fifteen points is a chosen threshold, not a standard.
 - **If it does not win:** remove or fix the part that did not help, and report the result as it is.
 
 **Limits found in the docs:**
@@ -332,14 +334,14 @@ Claude Code's `claude plugin eval` command runs both sides and compares them. In
 - Results are published as a private page by default. Always pass `--no-publish`.
 - Every run uses your plan. Three tasks make 18 runs plus judging. Set a cost limit and ask you first.
 
-**Two more small cases:** rostack must not start on a small, clear edit, and must not claim a playtest it did not run.
+**Two more small cases:** studstax must not start on a small, clear edit, and must not claim a playtest it did not run.
 
 ## 8. Repository structure
 
 After Milestone 1:
 
 ```text
-rostack/                         the plugin
+studstax/                         the plugin
 ├── .claude-plugin/plugin.json   name and version
 ├── skills/
 │   ├── forge-mode/
@@ -355,7 +357,7 @@ rostack/                         the plugin
 ├── templates/game/              files copied into a new game
 ├── vault/                       index.md, GLOSSARY.md, source-registry.md, engine/, craft/, tools/, decisions/
 ├── docs/                        this file, research and specs
-├── CLAUDE.md                    rules for working on rostack itself
+├── CLAUDE.md                    rules for working on studstax itself
 ├── HANDOFF.md
 ├── THIRD_PARTY_NOTICES.md       pstack's MIT notice
 └── .gitignore                   both asset files, evaluation results
@@ -382,18 +384,18 @@ slam-pilot/                      the game
 | The guard misses a disguised call | An unwanted change | Roblox limits, separate pilot place, private place |
 | The guard blocks normal work after a fault | Work stops | Clear error text; turning the plugin off removes it |
 | Wrong Studio window | Another game is changed | Check the place id before each changing call; keep other places closed |
-| MCP cannot start two clients | Less automation | You start that test; rostack reads the results |
-| `roblox-dev` and rostack give different advice | Confusing results | `forge-mode` states that the game's rules win. TestEZ advice is overridden |
-| rostack adds cost but no benefit | Wasted effort | Criterion 2, and removing what does not help |
+| MCP cannot start two clients | Less automation | You start that test; studstax reads the results |
+| `roblox-dev` and studstax give different advice | Confusing results | `forge-mode` states that the game's rules win. TestEZ advice is overridden |
+| studstax adds cost but no benefit | Wasted effort | Criterion 2, and removing what does not help |
 | Claude Code or Roblox changes | Broken steps | Recorded minimum version; recheck dates in the source registry |
 
 ### Still unverified
 
 - The slam itself in Studio. The six tests in `03-roblox.md` section 3 pass; their limits are listed there.
 - Studio tools added by later updates. The real names match the rules, but Studio already had changing tools that its docs do not list, so compare again after Studio updates.
-- rostack in the desktop app, which does not load a plugin given with `--plugin-dir`. Plain `/forge-mode` works in the terminal.
+- studstax in the desktop app, which does not load a plugin given with `--plugin-dir`. Plain `/forge-mode` works in the terminal.
 - luau-lsp, Selene 0.33.0, StyLua and Rojo 7.8.1 have not been run here.
-- rostack on Mac or Linux.
+- studstax on Mac or Linux.
 - Saved data, matchmaking, mobile performance and live release. The pilot does not test them.
 
 ### Rejected
