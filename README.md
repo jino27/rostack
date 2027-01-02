@@ -8,11 +8,11 @@ A [Claude Code](https://claude.com/claude-code) plugin for building Roblox games
 
 | Command | What it does |
 |---|---|
-| `/forge-mode-arise` | Sets up a new or existing game folder. It adds only missing files and never replaces yours. |
+| `/forge-mode-arise` | Sets up a new or existing game folder. It adds only missing files and never replaces yours. It also sets up Obsidian for the notes, and asks which model and effort each subagent should use. |
 | `/forge-mode` | Does one piece of game work in small steps, with a check after each one. This is the main command. It has 17 workflows: feature, bug, performance, refactor, research, prototype, design, animation, VFX, 3D model, map, UI, sound, saved data, purchases, playtest and release. |
 | `/forge-grill` | Settles an unclear request, one question at a time, after reading what the files already answer. |
 | `image-to-3d` | Turns a picture into a 3D model. Picks the best way (Blender, Roblox's own generator or an outside one) and compares the result with your picture. Starts by itself when you give a picture and want a model. |
-| `/forge-learn` | Learns your taste. Give your opinion on a result, or share a video or link you like, and it finds the cause and saves a rule that the next task reads first. |
+| `/forge-learn` | Learns your taste. Give your opinion on a result, or share a video or link you like, and it finds the cause and saves a rule that the next task reads first. `/forge-learn refresh` corrects notes when Roblox changes its docs. |
 | `/forge-handoff` | Saves the current state to `HANDOFF.md` so a new session can continue. |
 
 Claude can also start every command except `/forge-mode-arise` by itself when a request fits. If another plugin uses the same name, type the full one, such as `/rostack:forge-mode`.

@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "TabooHarmony/roblox-brain"]
+docs: ["input/index.md", "input/input-action-system.md", "reference/engine/classes/ContextActionService.yaml"]
+docs_commit: 5ed90bf
 related: ["[[hit-feedback]]", "[[remotes-and-trust]]"]
 ---
 

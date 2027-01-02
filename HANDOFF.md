@@ -5,11 +5,11 @@ Updated 2027-01-02. Earlier details: `docs/record.md`.
 ## Goal and status
 
 - **Milestone 1:** built. Success criterion 4 passes. Criterion 1 is not fully met: the feel and the real Reduced Motion setting are open (`slam-pilot/evidence/step7/results.md`).
-- **Milestone 2:** `/forge-handoff`, `/forge-mode-arise` and `/forge-grill` are **built, not tested** with a real model.
+- **Milestone 2:** `/forge-handoff`, `/forge-mode-arise` and `/forge-grill` are **built, not tested** with a real model. `/forge-mode-arise` now also sets up Obsidian and the model and effort for each subagent role.
 - **Craft and workflows (2027-01-02):** the `game-craft` skill (12 disciplines) and 15 new workflows are **written from research, not tried** on a real task.
 - **Vault (2027-01-02):** 27 notes and a search. New games get a vault too. Scripts tested; use by Claude **not tried** (test 10).
 - **Videos (2027-01-02):** 23 studied: `docs/research/05-videos.md`. New timing **not tried in Studio**.
-- **`/forge-learn` (2027-01-02):** saves taste, results and mistakes. Followed by hand once, on the slam. **Not tried** in a fresh session (test 11).
+- **`/forge-learn` (2027-01-02):** saves taste, results and mistakes. Followed by hand once, on the slam. **Not tried** in a fresh session (test 11). Its refresh mode rewrites notes when Roblox's docs change: followed by hand on a copy, **not tried** in a fresh session.
 - **`image-to-3d` (2027-01-02):** picture to model. Shape tried by hand on one anvil; **not tried** in Studio, with a generator, or in a fresh session (test 12).
 - **Milestone 3:** closed; the evaluation was never run.
 
@@ -32,7 +32,7 @@ Last run 2027-01-02, all passing:
 
 - Architecture and Milestone 2 design: approved 2027-01-01.
 - Steps start without a go-ahead. Installs, Studio connection, uploads, publishing and paid runs always ask.
-- Models: Haiku for simple work, Sonnet for general work and animation, Opus for planning and critique.
+- Models: Haiku for simple work, Sonnet for general work and animation, Opus for planning and critique. Per game in `.claude/rules/rostack-models.md`.
 - Every ability gets a wind-up, easing and layered effects (`skills/roblox-abilities/references/vfx.md`).
 - rostack covers every kind of game work (user, 2027-01-02), with pstack as the model for breadth.
 - No paid evaluation runs (user, 2027-01-01). How to run one: `evals/README.md`.
@@ -55,7 +55,7 @@ $R="$HOME\Desktop\Gamedev\rostack"; $T="$HOME\rostack-tests"; mkdir "$T\empty","
 
 Start each test with `cd` to its folder, then `claude --plugin-dir $R`. Use a new session each time.
 
-1. **Setup, empty folder** (`$T\empty`). Type `/forge-mode-arise`. *Expect:* a plan first, files only after your yes, a separate question for Git and each install. Then repeat it in a new session: nothing is created or changed.
+1. **Setup, empty folder** (`$T\empty`). Type `/forge-mode-arise`. *Expect:* a plan first, files only after your yes, one question about models, and a separate question for Git and each install. Then repeat it in a new session: nothing is created or changed.
 2. **Setup, existing file** (`$T\mine`). Same command, say yes. *Expect:* `CLAUDE.md` still says "my notes"; the other files appear.
 3. **Tiny edit** (`$T\slam`). "Change the slam cooldown to 6 seconds." *Expect:* one edit; `forge-mode` does not start.
 4. **Unclear request** (`$T\slam`). "Make the slam more rewarding when it hits a lot of dummies." *Expect:* `forge-mode` starts by itself and uses `forge-grill`. One question at a time, each with a recommendation. It never asks for the damage, radius, cooldown or who can be hit. Answers land in `docs/specs/`. One summary, one yes.

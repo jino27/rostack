@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "TabooHarmony/roblox-brain"]
+docs: ["characters/pathfinding.md", "reference/engine/classes/Humanoid.yaml"]
+docs_commit: 5ed90bf
 related: ["[[streaming]]", "[[performance-costs]]"]
 ---
 

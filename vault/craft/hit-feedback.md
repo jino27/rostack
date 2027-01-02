@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Willikk/Roblox (ideas only)", "Roblox/creator-docs", "slam-pilot"]
+docs: ["production/publishing/accessibility.md"]
+docs_commit: 5ed90bf
 related: ["[[attack-animation]]", "[[parry-combat]]", "[[impact-effects]]", "[[animation-playback]]", "[[input]]"]
 ---
 

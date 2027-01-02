@@ -12,6 +12,6 @@ Load the `rostack:game-craft` skill and read `animation.md`. For an ability, `ro
 7. **In the game.** Blends, interruption, movement, both rigs if needed, markers on time for every player.
 8. **Critique** a film strip with the "Check" list, by an agent that did not make it. Repeat until no check is broken. Then the user judges: `PENDING_HUMAN`.
 
-Use a subagent on `sonnet` for the animation and one on `opus` for the critique, when available.
+When subagents are available, one in the role `make` builds the animation and another in the role `critique` judges it. See "Subagents" in `forge-mode`.
 
 Publishing an animation uploads it, so ask first.

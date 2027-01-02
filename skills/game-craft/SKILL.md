@@ -42,7 +42,7 @@ These are conventions of the craft, not laws. Break one on purpose and say why. 
 1. Capture the real thing: a film strip for motion, screenshots for looks, a recording or the user's ears for sound.
 2. Go through the "Check" list of the matching file, and the checks in the game's `vault/taste.md`. Report each broken check with where it shows. Leave out taste.
 3. Fix the biggest fault, capture again.
-4. When agents are available, let one that did not make the work do step 2. Give it the captures and the check list, not your opinion.
+4. When agents are available, let one in the role `critique`, which did not make the work, do step 2. Give it the captures and the check list, not your opinion.
 5. The user decides on feel. Save their words with `rostack:forge-learn`.
 
 What you cannot see or hear yourself is `PENDING_HUMAN`. Sound always is.

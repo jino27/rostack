@@ -1,0 +1,75 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.hasProperty("id")'
+formulas:
+  days_since_check: 'if(verified_on, (today() - date(verified_on)).days, "")'
+  change: 'if(first_rating && rating, rating - first_rating, "")'
+properties:
+  file.name:
+    displayName: "Note"
+  note.domain:
+    displayName: "Subject"
+  note.first_rating:
+    displayName: "First rating"
+  note.rating:
+    displayName: "Now"
+  note.tries:
+    displayName: "Tries"
+  note.updated:
+    displayName: "Updated"
+  note.verified_on:
+    displayName: "Checked on"
+  formula.change:
+    displayName: "Change"
+  formula.days_since_check:
+    displayName: "Days since check"
+views:
+  - type: table
+    name: "Results"
+    filters:
+      and:
+        - 'type == "result"'
+        - 'status != "deprecated"'
+    sort:
+      - property: created
+        direction: ASC
+    order:
+      - file.name
+      - domain
+      - first_rating
+      - rating
+      - formula.change
+      - tries
+      - updated
+    summaries:
+      first_rating: Average
+      rating: Average
+  - type: table
+    name: "All notes"
+    filters: 'status != "deprecated"'
+    groupBy:
+      property: domain
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - domain
+      - type
+      - tags
+      - updated
+  - type: table
+    name: "Check again"
+    filters:
+      and:
+        - 'status != "deprecated"'
+        - 'file.hasProperty("verified_on")'
+    sort:
+      - property: verified_on
+        direction: ASC
+    order:
+      - file.name
+      - verified_on
+      - formula.days_since_check

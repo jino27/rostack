@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "TabooHarmony/roblox-brain"]
+docs: ["performance-optimization/improve.md"]
+docs_commit: 5ed90bf
 related: ["[[streaming]]", "[[physics-and-ownership]]", "[[particles-and-highlights]]"]
 ---
 

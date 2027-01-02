@@ -112,6 +112,8 @@ The VFX craft rules go in `roblox-abilities/references/vfx.md`.
 - **Added 2027-01-02, at the user's request:** 15 more workflows in `forge-mode` and the `game-craft` skill. Until then, both were to wait for a real need. The user wants rostack to cover every kind of game work, as pstack covers every kind of software work. See `docs/research/04-game-craft.md`.
 - **Added 2027-01-02, at the user's request:** `/forge-learn`. It collects opinions, mistakes and good examples in the game's vault: `taste.md` (rules with their evidence and a check), `results/` (each try and how it was received) and `lessons.md`. `forge-mode` reads them before making anything judged by eye, ear or feel. People judge beauty; agents report only faults that can be seen or measured. Built from pstack's `correct` and `reflect`, vfxmith's feedback loop, and two ideas from others: look at past winners before the first draft (v2-vault), and do not turn a guess into a rule (roblox-dev-skills).
 - **Added 2027-01-02, at the user's request:** the `image-to-3d` skill. It chooses between a Blender script, Roblox's own generation and outside generators, and compares the result with the picture using `match.py`, which needs only Blender.
+- **Added 2027-01-02:** `docs-changed.mjs`, after a video the user sent. It reports when the Roblox pages behind the vault's `[docs]` lines change. At the user's request, `/forge-learn` has a refresh mode that then rewrites the changed facts without asking about each one. It may touch only `[docs]` lines; taste, results and tested facts stay as they are.
+- **Added 2027-01-02, at the user's request:** `/forge-mode-arise` also sets up Obsidian (only where no `.obsidian` exists), the models table, and a check for Git, Rokit, Obsidian and Blender.
 - **Not planned:** a worker agent, automatic formatting hooks, knowledge-sync hooks.
 
 `forge-mode` leaves open questions to `forge-grill` and the handoff to `forge-handoff`.
@@ -171,7 +173,7 @@ The workflow and checks are the same for everyone. Only the explanation changes.
 ### Models
 
 - The main session keeps the model the user chose.
-- The reviewer uses `model: inherit` and `effort: high`, so it works on any plan.
+- The reviewer uses `model: inherit` and `effort: high`, so it works on any plan. Since 2027-01-02, at the user's request, each game's `.claude/rules/rostack-models.md` sets model and effort for five roles and wins over this. `/forge-mode-arise` offers three choices. Plugin files cannot be edited by the user, and a rules file loads by itself, so the table lives in the game.
 - rostack never changes the user's model settings. Aliases only, no fixed model ids.
 - If a usage limit is reached, update `HANDOFF.md` and stop.
 

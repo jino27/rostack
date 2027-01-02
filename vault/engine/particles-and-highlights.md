@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "TabooHarmony/roblox-brain", "RoDesignerAI/roblox-skills", "adnvli/vfxskill", "Frxctured/roblox-vfxmith"]
+docs: ["effects/particle-emitters.md", "effects/highlighting.md", "reference/engine/classes/ParticleEmitter.yaml", "reference/engine/classes/Trail.yaml"]
+docs_commit: 5ed90bf
 related: ["[[effect-layers-and-color]]", "[[impact-effects]]", "[[performance-costs]]"]
 ---
 

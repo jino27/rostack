@@ -19,6 +19,8 @@ As a table: [[notes.base]]. As a map: [[making-an-attack.canvas]]. Words: [[GLOS
 | `[reported]` | Another project's claim or measurement. Not checked here. Test it before relying on it |
 | `[user]` | The user's own rule |
 
+Is a `[docs]` line still true? `node scripts/docs-changed.mjs` names every note whose Roblox page has changed since it was checked. `/forge-learn refresh` corrects them.
+
 ## Engine
 
 - [[remotes-and-trust]]: what clients can fake, and how messages get lost

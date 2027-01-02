@@ -53,3 +53,12 @@ Sent by the user. Same method. Videos 22 and 23 are mostly talk, so only their c
 | 21. Stylized Terrain | Paints light, then planes, then color patches, then some edges, then grass | The picture carries the style, the shape stays simple | Steps in [[stylized-props-and-trees]] |
 | 22. First Game With AI | Build the riskiest mechanic first, without art. Level as a flat plan, then gray boxes, then art. Review each stage. Clear notes: with two options written down, the AI picks one at random | Agrees with our design, map and prototype workflows | Nothing new to add; the claims about income and tools are the speaker's |
 | 23. Claude + Obsidian | Save examples and what worked in linked notes, and have them read before the next try | The same loop as `/forge-learn` | New: keep the example picture itself beside the note |
+
+## Video 24, 2027-01-02
+
+Captions read in full; the picture was not studied. It builds a folder of notes that an agent writes from saved web pages, and adds one step to the usual three (read a source, answer from the notes, check the notes): **refresh**. Each saved page gets a fingerprint, so a later run reads only what changed. The speaker's second run found 14 pages unchanged, 150 changed and 31 new.
+
+- **Taken:** the refresh step. `scripts/docs-changed.mjs` compares the Roblox pages behind each `[docs]` line with today's docs. Git already stores the fingerprints, so no page is downloaded and no service is needed.
+- **Not taken:** the paid scraping service, which also gets around sites that block robots.
+- **Taken later, at the user's request:** rewriting by the agent, as `/forge-learn refresh`. Most changed pages are noise: in our trial with three notes and docs from October, one of seven changed pages mattered. So the agent sees only changed lines, and may correct only `[docs]` lines.
+- **Already there:** linked notes, a search, a check for broken links, and an index.

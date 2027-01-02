@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "EL4CTEO/roblox-skills"]
+docs: ["workspace/streaming/index.md", "workspace/streaming/techniques.md", "reference/engine/classes/Workspace.yaml", "reference/engine/classes/Player.yaml"]
+docs_commit: 5ed90bf
 related: ["[[remotes-and-trust]]", "[[performance-costs]]", "[[pathfinding-and-npcs]]"]
 ---
 

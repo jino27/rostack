@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["EL4CTEO/blender-skills", "Roblox/creator-docs"]
+docs: ["parts/meshes.md"]
+docs_commit: 5ed90bf
 related: ["[[stylized-props-and-trees]]", "[[performance-costs]]"]
 ---
 

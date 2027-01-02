@@ -1,7 +1,7 @@
 ---
 name: forge-learn
-description: Learns what good looks like in this game, so the next result starts better. Use when the user gives an opinion on something made ("I like it", "feels stiff", "too much", "7 out of 10"), corrects a repeated mistake, shares a video, link, picture or game to learn from, or asks to learn, remember, or look back on the work. Skip for facts about code that the files already show.
-argument-hint: "[your opinion, a link to study, or nothing to look back on this session]"
+description: Learns what good looks like in this game, so the next result starts better. Use when the user gives an opinion on something made ("I like it", "feels stiff", "too much", "7 out of 10"), corrects a repeated mistake, shares a video, link, picture or game to learn from, or asks to learn, remember, look back on the work, or refresh or update the notes. Skip for facts about code that the files already show.
+argument-hint: "[your opinion, a link to study, refresh, or nothing to look back on this session]"
 ---
 
 # forge-learn
@@ -15,6 +15,7 @@ Input: $ARGUMENTS
 | The user's opinion on something made | [Opinion](#opinion) |
 | A video, link, picture, repository or game to learn from | [references/study.md](references/study.md) |
 | A mistake of yours | [Mistake](#mistake) |
+| "Refresh", or a `[docs]` line that may be old | [references/refresh.md](references/refresh.md) |
 | Nothing | [Look back](#look-back) |
 
 Everything goes in the game's `vault/`. When working on rostack itself, it goes in rostack's `vault/`.
@@ -71,6 +72,8 @@ For the end of a task or a session, or when asked.
 3. Sort each into taste, mistake, or a lasting note as in `forge-mode`. A guess stays a guess: write "not proven" and what would prove it.
 4. With three or more results that have ratings, compare the **first** ratings over time. Are first tries getting better? If not, say so: the notes are not being read, or they are wrong. Look for a complaint that came back; it needs a check, not another reminder.
 5. Mark with `(general)` what would help every Roblox game, so it can be moved to rostack later. An installed plugin is never edited from a game.
+
+6. If the oldest `verified_on` among notes with a `docs` field is over 30 days ago, also do a [refresh](references/refresh.md).
 
 Then run `node "${CLAUDE_PLUGIN_ROOT}/scripts/vault.mjs" --check --game <game folder>` and report what was added, changed and dropped.
 

@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "TabooHarmony/roblox-brain"]
+docs: ["cloud-services/data-stores/index.md", "cloud-services/data-stores/best-practices.md", "cloud-services/data-stores/error-codes-and-limits.md", "cloud-services/data-stores/player-data-purchasing.md", "cloud-services/data-stores/versioning-listing-and-caching.md", "cloud-services/memory-stores/index.md", "reference/engine/classes/GlobalDataStore.yaml", "reference/engine/classes/DataModel.yaml"]
+docs_commit: 5ed90bf
 related: ["[[purchases]]", "[[testing-limits]]", "[[remotes-and-trust]]"]
 ---
 

@@ -6,4 +6,6 @@ Lasting knowledge about this game. Current work belongs in `HANDOFF.md`, and gen
 - [[taste]]: what the owner likes, as rules
 - [[lessons]]: mistakes and the rules they led to
 
+As a table, in Obsidian: [[notes.base]].
+
 What was made and how it was received goes in `results/`. Add one line here for each new note. Decisions go in `decisions/`.

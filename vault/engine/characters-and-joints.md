@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "TabooHarmony/roblox-brain", "slam-pilot"]
+docs: ["characters/index.md", "reference/engine/classes/AnimationConstraint.yaml"]
+docs_commit: 5ed90bf
 related: ["[[animation-playback]]", "[[physics-and-ownership]]"]
 ---
 
@@ -21,4 +23,4 @@ related: ["[[animation-playback]]", "[[physics-and-ownership]]"]
 - **Death knockback is tiny** → push one physics step after death, once, on the `AssemblyRootPart`. [reported]
 - **A frozen character breaks when released** → do not anchor the root. Set walk and jump to zero. [reported]
 - **A body part deleted on one client disappears for all** → hide it with `LocalTransparencyModifier`. [reported]
-- **R15 and R6 animations are not interchangeable.** Ask which one the game uses. [docs]
+- **R15 and R6 animations are not interchangeable.** Ask which one the game uses. [reported]

@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "EL4CTEO/roblox-skills"]
+docs: ["production/monetization/developer-products.md", "production/monetization/passes.md", "production/monetization/paid-random-items.md", "production/monetization/regional-pricing.md", "cloud-services/data-stores/player-data-purchasing.md"]
+docs_commit: 5ed90bf
 related: ["[[data-stores]]"]
 ---
 

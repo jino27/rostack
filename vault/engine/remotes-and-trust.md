@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "TabooHarmony/roblox-brain"]
+docs: ["scripting/events/remote.md", "scripting/security/client-server-boundary.md", "reference/engine/classes/RemoteEvent.yaml", "reference/engine/classes/RemoteFunction.yaml", "reference/engine/classes/UnreliableRemoteEvent.yaml", "reference/engine/classes/Workspace.yaml", "projects/server-authority/index.md"]
+docs_commit: 5ed90bf
 related: ["[[data-stores]]", "[[physics-and-ownership]]", "[[streaming]]", "[[hit-feedback]]"]
 ---
 

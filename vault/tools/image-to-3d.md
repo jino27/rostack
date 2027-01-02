@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "img2threejs/img2threejs", "Bingeljell/image-to-3dlab", "yoslo59/TRELLIS-Studio", "blender-image-to-3d", "video 22", "own trial"]
+docs: ["parts/model-generation.md", "reference/engine/classes/GenerationService.yaml", "assistant/guide.md", "studio/mcp.md"]
+docs_commit: 5ed90bf
 related: ["[[blender-to-roblox]]", "[[stylized-props-and-trees]]", "[[studio-connection]]"]
 ---
 

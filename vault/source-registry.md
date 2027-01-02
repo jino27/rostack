@@ -97,8 +97,9 @@ Creators keep their rights, so use these for study only. Dates come from `resear
 | 21 | [Stylized Terrain, Texture Painting](https://www.youtube.com/watch?v=26bcI5_Sfy8) | DatBoiEle | Environment art | 2025-01-12; 11:08 | `reviewed` | Full captions, 18 frames | **High**: [[stylized-props-and-trees]] |
 | 22 | [Before Your First Game With AI](https://www.youtube.com/watch?v=DdIe9pIyoy0) | Stefan 3D AI | Making games with AI | 2026-12-02; 30:36 | `transcript_only` | Full captions | Medium; promotes a generator |
 | 23 | [Claude + Obsidian for Roblox](https://www.youtube.com/watch?v=mHcXNpLnU5I) | slinkygood | Notes for Claude | 2026-11-19; 9:01 | `transcript_only` | Full captions | Medium: confirms the vault's design |
+| 24 | [AI Agent Brains Just Got INSANE](https://www.youtube.com/watch?v=dZ-Uj4bZBsY) | Tech With Tim | Notes that update themselves | 2026-11-27; 18:30 | `transcript_only` | Full captions | Medium; sponsored by the scraping service it uses |
 
-Video 3 appeared twice in the original list. It is registered once. The user sent 17 to 23 later, together with video 8 again.
+Video 3 appeared twice in the original list. It is registered once. The user sent 17 to 24 later, together with video 8 again.
 
 ## Image to 3D
 

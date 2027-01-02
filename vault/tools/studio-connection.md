@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["ohzw/roblox-dev-skills", "TabooHarmony/roblox-brain", "RoDesignerAI/roblox-skills", "Frxctured/roblox-vfxmith", "Roblox/creator-docs"]
+docs: ["projects/rojo/index.md"]
+docs_commit: 5ed90bf
 related: ["[[testing-limits]]", "[[building-in-studio]]"]
 ---
 

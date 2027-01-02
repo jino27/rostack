@@ -23,7 +23,7 @@ These come from the user's feedback on two versions of the slam. Meet all of the
 3. **Effects in layers,** each with its own start, length and job: a cue during the wind-up, the contact, the main shape, secondary debris and dust, and marks that stay.
 4. **Nothing stiff, mirrored or generic.** See the next two sections for how each was fixed once.
 
-**Who does it:** give animation work to a subagent on `sonnet`, and have a separate subagent on `opus` criticize the film strip against this list, without seeing the code. Repeat until the critic finds no broken rule. When a model is unavailable, use the session's own and say so.
+**Who does it:** give animation work to a subagent in the role `make`, and have a separate one in the role `critique` judge the film strip against this list, without seeing the code. Repeat until the critic finds no broken rule. The game's `.claude/rules/rostack-models.md` gives the model for each role; without it, Sonnet makes and Opus judges.
 
 ## Motion that looks alive
 

@@ -8,18 +8,23 @@
 
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join, parse, relative, resolve, sep } from "node:path";
+import { basename, delimiter, dirname, join, parse, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = realpathSync(fileURLToPath(new URL("..", import.meta.url)));
 const TEMPLATE = join(ROOT, "templates", "game");
+// Kept apart, because Git ignores every .obsidian folder, rostack's own included.
+const OBSIDIAN = join(ROOT, "templates", "obsidian");
+const OBSIDIAN_HOME = "vault/.obsidian/";
 const ROSTACK_FILES = new Set([
   "CLAUDE.md",
   "HANDOFF.md",
+  ".claude/rules/rostack-models.md",
   ".claude/settings.json",
   "vault/GLOSSARY.md",
   "vault/index.md",
   "vault/lessons.md",
+  "vault/notes.base",
   "vault/taste.md",
 ]);
 const NAMED_FILES = new Set(["CLAUDE.md", "default.project.json", "src/shared/GameInfo.luau", "vault/index.md"]);
@@ -83,6 +88,7 @@ function blockedBy(game, file) {
 }
 
 function contents(file, name) {
+  if (file.startsWith(OBSIDIAN_HOME)) return readFileSync(join(OBSIDIAN, file.slice(OBSIDIAN_HOME.length)));
   const source = readFileSync(join(TEMPLATE, file));
   return NAMED_FILES.has(file) ? source.toString("utf8").replaceAll("my-game", () => name) : source;
 }
@@ -106,6 +112,29 @@ function missingIgnores(game) {
   const lines = (path) => readFileSync(path, "utf8").split(/\r?\n/).map((line) => line.trim());
   const present = new Set(lines(join(game, ".gitignore")));
   return lines(join(TEMPLATE, ".gitignore")).filter((line) => line && !line.startsWith("#") && !present.has(line));
+}
+
+// Programs that parts of rostack use. Looked up by place only; nothing is started.
+function programs() {
+  const env = process.env;
+  const on = (...names) => (env.PATH ?? "").split(delimiter).filter(Boolean).some((folder) => names.some((file) => existsSync(join(folder, file))));
+  const at = (...paths) => paths.some((path) => path && existsSync(path));
+  const under = (base, ...rest) => base && join(base, ...rest);
+  const blender = under(env.ProgramFiles, "Blender Foundation");
+  return [
+    ["Git", on("git", "git.exe"), "undo for every edit"],
+    ["Rokit", on("rokit", "rokit.exe") || at(join(homedir(), ".rokit", "bin")), "installs the code tools"],
+    [
+      "Obsidian",
+      on("obsidian", "obsidian.exe") || at(under(env.ProgramFiles, "Obsidian"), under(env.LOCALAPPDATA, "Programs", "Obsidian"), under(env.LOCALAPPDATA, "Obsidian"), "/Applications/Obsidian.app"),
+      "optional: read the vault as linked notes",
+    ],
+    [
+      "Blender",
+      on("blender", "blender.exe") || (at(blender) && readdirSync(blender).length > 0) || at("/Applications/Blender.app"),
+      "optional: 3D models, and image-to-3d",
+    ],
+  ].map(([program, found, use]) => `${found ? "found    " : "not found"} ${program} (${use})`);
 }
 
 function print(title, items) {
@@ -141,6 +170,15 @@ for (const file of templateFiles()) {
   } else if (obstacle) blocked.push(`${file} (${obstacle} is a link or a file, not a folder)`);
   else create.push(file);
 }
+// An existing layout is the user's own. Adding to it could change how their vault looks.
+if (stat(join(game, OBSIDIAN_HOME))) keep.push(OBSIDIAN_HOME);
+else {
+  for (const file of readdirSync(OBSIDIAN).sort()) {
+    const obstacle = blockedBy(game, OBSIDIAN_HOME + file);
+    if (obstacle) blocked.push(`${OBSIDIAN_HOME}${file} (${obstacle} is a link or a file, not a folder)`);
+    else create.push(OBSIDIAN_HOME + file);
+  }
+}
 
 console.log(`Folder: ${game}`);
 console.log(code ? `Type: has code (found ${relative(game, code)})` : `Type: no code yet. The game will be named "${name}"`);
@@ -175,4 +213,5 @@ print("Not added, because this folder has code. check.mjs needs them:", notAdded
 print("Cannot create:", blocked);
 if (keep.includes(".claude/settings.json")) print(".claude/settings.json lacks these safety rules:", missingRules(game));
 if (keep.includes(".gitignore")) print(".gitignore lacks these lines:", missingIgnores(game));
+print("On this computer:", programs());
 process.exitCode = blocked.length > 0 ? 1 : 0;

@@ -9,6 +9,8 @@ created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
 sources: ["Roblox/creator-docs", "TabooHarmony/roblox-brain", "EL4CTEO/roblox-skills"]
+docs: ["physics/network-ownership.md", "scripting/security/client-server-boundary.md", "reference/engine/classes/BasePart.yaml", "reference/engine/classes/BodyVelocity.yaml", "projects/server-authority/index.md"]
+docs_commit: 5ed90bf
 related: ["[[remotes-and-trust]]", "[[characters-and-joints]]", "[[performance-costs]]"]
 ---
 
