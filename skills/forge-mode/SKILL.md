@@ -12,7 +12,13 @@ Request: $ARGUMENTS
 
 ## Steps
 
-1. **Pick up.** Read `HANDOFF.md` and `CLAUDE.md` in the game folder. Check what the handoff claims against the files and `git status`. The files win; tell the user about any claim that was wrong. Search the game's `vault/`, if it exists, for words from the request, and read `vault/lessons.md`. If `HANDOFF.md` and `CLAUDE.md` are both missing, tell the user that `/forge-mode-arise` sets a folder up; only they can start it. Continue without it if they prefer.
+1. **Pick up.** Read `HANDOFF.md` and `CLAUDE.md` in the game folder. Check what the handoff claims against the files and `git status`. The files win; tell the user about any claim that was wrong. Search both vaults with words from the request, as shown below, and read the game's `vault/lessons.md`. If `HANDOFF.md` and `CLAUDE.md` are both missing, tell the user that `/forge-mode-arise` sets a folder up; only they can start it. Continue without it if they prefer.
+
+   ```
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/vault.mjs" "<what this task is about>" --game <game folder>
+   ```
+
+   It prints the matching lines from rostack's notes and the game's. Open a note only when a line matters to the task. Search again when the work turns to something new, or when something behaves strangely. A line marked `[reported]` is a lead: check it in Roblox's docs or Studio before the work depends on it.
    *Done when* you know the current state and every handoff claim this task relies on is checked.
 2. **Restate.** In the user's own terms: the goal, the smallest version that meets it, and done-checks. Each done-check is something that can be observed to pass or fail, including what must *not* happen. Choose reversible defaults yourself and name them. When something that changes behavior, architecture, cost or assets is still open and the files do not answer it, load the `rostack:forge-grill` skill. It asks the questions and returns with an approved summary.
    *Done when* each done-check could be failed by a wrong build.
@@ -54,6 +60,8 @@ Request: $ARGUMENTS
 7. **Learn.** When the user corrected you, or a check found a mistake of yours:
    - First time: one line in the game's `vault/lessons.md` with the date, the mistake and the rule. Use the user's words for taste.
    - Second time: make it impossible. Try structure first, then a type, a lint rule, a test. Show that the new check fails on the old mistake. A rule of taste becomes a line in the check list that the critic uses.
+
+   After larger work, also save what the next task would want to know. See "Lasting notes".
 8. **Hand off.** Load the `rostack:forge-handoff` skill to update `HANDOFF.md`, then report. Do the same after each finished milestone, when blocked and before stopping. Skip it when nothing the next session needs has changed.
 
 ## Principles
@@ -85,4 +93,12 @@ End with these, in under 15 lines:
 
 ## Lasting notes
 
-Write findings that outlive this task to the game's `vault/`. Secrets never go there.
+The game's `vault/` keeps what outlives this task: a cause that was hard to find, a tested engine fact, a pattern worth repeating, the user's words about feel. Skip what the code already shows. Secrets never go there.
+
+- One subject per note, short. Update the note that covers it before making a new one.
+- Copy the fields at the top from a note in `${CLAUDE_PLUGIN_ROOT}/vault/engine/`. Say how each fact is known: `[docs]`, `[tested]`, `[watched]`, `[reported]` or `[user]`. Tags have no spaces.
+- Link related notes as `[[note-name]]`, and add one line to `vault/index.md`. New words go in `vault/GLOSSARY.md`.
+- A note that is no longer true gets `status: deprecated`, a link to its replacement, and moves to `vault/_archive/`. Deleting asks first. When the vault is open in Obsidian, rename and move with its `obsidian` command, if there is one, so that links follow. Its errors start with `Error:` and still exit 0. Obsidian is never required.
+- Then run `node "${CLAUDE_PLUGIN_ROOT}/scripts/vault.mjs" --check --game <game folder>`.
+
+Do not write to rostack's own vault from a game: an update can replace it. Report which notes were added or changed.

@@ -107,8 +107,8 @@ The VFX craft rules go in `roblox-abilities/references/vfx.md`.
 
 ### Later, only if needed
 
-- **Milestone 2 (built 2027-01-01, not tested with a real model):** `/forge-grill`, `/forge-handoff`, `/forge-mode-arise`. `scripts/arise.mjs` does the setup, because a script can guarantee that no file is overwritten. `/forge-mode-arise` creates no `vault/`, as section 6 says. `/forge-grill` keeps its draft in the game's `docs/specs/`.
-- **When a vague request fails without it:** `intent-to-implementation`.
+- **Milestone 2 (built 2027-01-01, not tested with a real model):** `/forge-grill`, `/forge-handoff`, `/forge-mode-arise`. `scripts/arise.mjs` does the setup, because a script can guarantee that no file is overwritten. `/forge-grill` keeps its draft in the game's `docs/specs/`.
+- **Added 2027-01-02:** the core of `intent-to-implementation`, as a step in `forge-grill` instead of a skill of its own. Both ask the same kind of questions and write the same spec.
 - **Added 2027-01-02, at the user's request:** 15 more workflows in `forge-mode` and the `game-craft` skill. Until then, both were to wait for a real need. The user wants rostack to cover every kind of game work, as pstack covers every kind of software work. See `docs/research/04-game-craft.md`.
 - **Not planned:** a worker agent, automatic formatting hooks, knowledge-sync hooks.
 
@@ -277,9 +277,9 @@ Without Studio, the result is `PENDING_STUDIO` with a manual checklist. Feel is 
 | Game `HANDOFF.md` | The current task only |
 | Claude Code memory | Personal preferences |
 
-- **Reading:** `forge-mode` searches both vaults by keyword before larger work, and opens only matching notes.
+- **Reading:** `forge-mode` searches both vaults with `scripts/vault.mjs` before larger work, and opens only matching notes. The reasons are in `vault/decisions/ADR-0001-small-searchable-vault.md`.
 - **Writing:** in a game session, findings go in the game's vault. General ones are moved to rostack's vault later, from a rostack session. An installed plugin folder can be replaced on update, so nothing is written there.
-- **Created when first needed:** the game's `vault/` appears with its first decision or finding.
+- **Created at setup since 2027-01-02:** `/forge-mode-arise` adds an index, a glossary and a lessons file. Before, the vault was to appear with its first finding, and the user rightly missed it.
 - **Trade-off:** moving general findings is a manual step. The alternative, one shared vault, mixes game secrets and general advice.
 - **Validated by:** in Milestone 1, one real pilot finding is recorded and found again in a fresh session.
 
@@ -340,7 +340,7 @@ rostack/                         the plugin
 ├── hooks/hooks.json
 ├── scripts/                     guard.mjs, handoff.mjs, check.mjs, and guard tests
 ├── templates/game/              files copied into a new game
-├── vault/                       source-registry.md, index.md, notes as they appear
+├── vault/                       index.md, GLOSSARY.md, source-registry.md, engine/, craft/, tools/, decisions/
 ├── docs/                        this file, research and specs
 ├── CLAUDE.md                    rules for working on rostack itself
 ├── HANDOFF.md

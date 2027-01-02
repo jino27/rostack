@@ -35,6 +35,8 @@ Limits from Roblox's docs, checked 2027-01-02. Avatar items have their own, smal
 - **Reuse meshes.** Copies of the same mesh and texture are drawn together. Vary them by size, rotation and color.
 - Meshes live in `ReplicatedStorage/Content` or the map, not in Rojo's code folders. Importing uploads the asset, so ask first.
 
+**Steps for blades, leaves and rocks:** [stylized props and trees](../../../vault/craft/stylized-props-and-trees.md). **Checking an export:** [Blender to Roblox](../../../vault/tools/blender-to-roblox.md).
+
 ## Check
 
 - The black silhouette is recognizable at gameplay distance.

@@ -33,6 +33,8 @@ How a place looks. For how it plays, read [level-design.md](level-design.md) fir
 - Turn `CastShadow` off on small props and `Shadows` off on most lights.
 - Build in Studio, under the map or `Content`, never in Rojo's code folders.
 
+**Cartoon trees, rocks and sunny light, step by step:** [stylized props and trees](../../../vault/craft/stylized-props-and-trees.md).
+
 ## Check
 
 - A screenshot in grayscale still shows where to go.

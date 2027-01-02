@@ -46,7 +46,7 @@ if (options.paid && !options["max-cost-usd"]) {
 function stage() {
   const folder = mkdtempSync(join(tmpdir(), "rostack-stage-"));
   const copy = (path) => cpSync(join(ROOT, path), join(folder, path), { recursive: true, filter: (source) => !source.endsWith(".test.mjs") });
-  for (const path of [".claude-plugin", "skills", "agents", "hooks", "scripts", "templates", "evals/fixtures"]) copy(path);
+  for (const path of [".claude-plugin", "skills", "agents", "hooks", "scripts", "templates", "vault", "evals/fixtures"]) copy(path);
   cpSync(join(EVALS, "cases"), join(folder, "evals", "cases"), { recursive: true });
   return folder;
 }

@@ -15,3 +15,6 @@
 # Personal Claude Code settings
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Each person's own Obsidian layout
+.obsidian/

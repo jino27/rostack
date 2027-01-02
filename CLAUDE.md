@@ -6,6 +6,7 @@ A Claude Code plugin for building Roblox games. This file is for working on rost
 - Never commit `particle and model kit.rbxm` or `ui_skill.zip`, and take nothing from them.
 - Each skill, agent and hook must earn its place on a real game task. Keep skill text short.
 - Keep shared files in `templates/game/` and `slam-pilot` the same.
+- Before rostack work on a game topic, search the vault: `node scripts/vault.mjs "<words>"`.
 - Text adapted from another project needs its notice in `THIRD_PARTY_NOTICES.md`.
 
 ## Checks
@@ -16,5 +17,6 @@ A Claude Code plugin for building Roblox games. This file is for working on rost
 | The guard, hooks or permission rules | `node scripts/guard-live.mjs` |
 | `templates/game/` or `arise.mjs` | `node --test scripts/arise.test.mjs` |
 | Anything in `skills/` | `node --test scripts/links.test.mjs` |
+| Anything in `vault/`, `templates/game/vault/` or `vault.mjs` | `node --test scripts/vault.test.mjs` |
 | Any plugin file | `claude plugin validate .` |
 | `templates/game/` or `check.mjs` | `node scripts/check.mjs ../slam-pilot` |

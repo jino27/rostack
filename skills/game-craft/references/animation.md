@@ -26,10 +26,13 @@ Read [the "Always" list in the ability effects guide](../../roblox-abilities/ref
 - Priorities decide what wins when clips overlap: idle, then movement, then action.
 - A published game plays only uploaded animations. Uploading asks first.
 
+**What makes an attack look strong, with measured timing:** [attack animation](../../../vault/craft/attack-animation.md). **Why an animation is late, missing or half-strength:** [animation playback](../../../vault/engine/animation-playback.md).
+
 ## Check
 
 - Each key pose reads as a silhouette from the player's camera.
 - The wind-up can be pointed at on the film strip.
+- The torso faces a clearly different way in the wind-up and at contact.
 - No two body parts start and stop on the same frames through the whole move.
 - No planted foot slides or sinks. No joint bends the wrong way.
 - Left and right are not mirror copies, unless the move calls for it.

@@ -6,6 +6,7 @@ For an attack or ability, read [the ability effects guide](../../roblox-abilitie
 
 1. **Say what it communicates** before choosing how it looks: where, how big, how dangerous, whose, and when it ends.
 2. **Three stages.** Anticipation is small and warns. Climax is brief, with the most elements and contrast. Dissipation is quiet, low contrast, and gone before it distracts. Spend the brightness on the climax only.
+   Right before the climax, let the gathering vanish for 0.05 to 0.15 s. The gap makes the burst feel larger.
 3. **Primary and secondary.** The primary shape shows the real area or path: clear edge, strong value, high opacity. Secondary parts (embers, mist) are dimmer, softer and never compete.
 4. **Value before color.** It must read in grayscale. Keep most of it in the middle range and save the near-white for the instant of impact.
 5. **Color has a job.** One dominant hue and a small accent. Keep a fixed meaning for each color in the game, such as enemy danger or healing. Never rely on color alone.
@@ -33,12 +34,15 @@ For an attack or ability, read [the ability effects guide](../../roblox-abilitie
 - Keep lights few, short-lived and without shadows.
 - Full-screen flashes and shake follow Reduced Motion. Avoid fast repeated flashing.
 
+**Recipes and measured values:** [impacts](../../../vault/craft/impact-effects.md), [layers and color](../../../vault/craft/effect-layers-and-color.md), [projectiles, slashes, beams](../../../vault/craft/projectiles-slashes-beams.md), [limits of particles](../../../vault/engine/particles-and-highlights.md).
+
 ## Check
 
 - At normal speed, a viewer can say what happened and where it was dangerous.
 - The visible edge matches the real radius.
 - It reads in grayscale, in daylight and at night, and with four of them at once.
-- Anticipation, climax and dissipation can each be pointed at.
+- Anticipation, climax and dissipation can each be pointed at, and a near-empty moment comes right before the climax.
+- Each stage has shapes of its own. A loop swells, breaks and rests instead of flickering.
 - Nothing is left after ten uses.
 
 ## Sources

@@ -12,7 +12,22 @@ Request: $ARGUMENTS
 
 ## 1. Look before asking
 
-Read `HANDOFF.md`, `CLAUDE.md`, the code the request touches, any earlier spec in `docs/specs/`, and matching notes in `vault/`, including `GLOSSARY.md` and `decisions/` if they exist. Check engine facts in Roblox's current docs.
+Read `HANDOFF.md`, `CLAUDE.md`, the code the request touches, any earlier spec in `docs/specs/`, `vault/GLOSSARY.md` and `vault/decisions/` if they exist, and what this finds in both vaults:
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/scripts/vault.mjs" "<the subject>" --game <game folder>
+```
+
+Check engine facts in Roblox's current docs.
+
+**When the request names a feeling or a look** ("make it realistic", "more satisfying", "like this video"), first turn it into things that can be built:
+
+- The systems it touches: for example motion, effects, sound, camera, light, controls, rules.
+- For each, what would be seen or measured when it is right: a time, a size, a count, a state. Mark an untested number as a starting value.
+- **Needed** for the result, **helpful** and fitting, or **optional** with its cost. Never move an optional idea into the plan by yourself.
+- What a costly choice means for phones, and a cheaper way.
+
+Keep the user's direction. Leave out systems that do not matter here.
 
 Then list, for yourself, every open point and sort it:
 
@@ -28,7 +43,7 @@ A spec the user gives you is a draft. Keep what it settles, and look for contrad
 
 ## 2. Ask
 
-Before the first question, show in a few lines what you understood, what you found and the defaults you chose.
+Before the first question, show in a few lines what you understood, what you found, the defaults you chose, and for a feeling or look, the needed, helpful and optional parts.
 
 - One question per message, then wait. Ask first what other answers depend on.
 - Give two or three real options, what each one costs the player or the developer, and the one you recommend.
@@ -43,7 +58,7 @@ Stop when only safe defaults are left. If nothing needed asking, say so and go t
 
 After the first answer, create `docs/specs/<short-name>.md` in the game folder. Update it after every answer, so a new session can continue from it. If a file there has that name and another subject, choose another name.
 
-Headings: **Goal**, **Not included**, **Decisions** (with reasons), **Defaults**, **Open questions**, **Done-checks**. Each done-check is something that can be seen to pass or fail.
+Headings: **Goal**, **Not included** (with the optional ideas), **Decisions** (with reasons), **Defaults**, **Open questions**, **Done-checks**. Each done-check is something that can be seen to pass or fail.
 
 ## 4. Agree
 

@@ -1,0 +1,241 @@
+{
+	"nodes": [
+		{
+			"id": "6f0ad84f44ce9001",
+			"type": "text",
+			"x": 0,
+			"y": -240,
+			"width": 320,
+			"height": 150,
+			"text": "# Making an attack\nOrder of work, with the note for each step.",
+			"color": "4"
+		},
+		{
+			"id": "6f0ad84f44ce9002",
+			"type": "text",
+			"x": 0,
+			"y": 0,
+			"width": 320,
+			"height": 150,
+			"text": "## 1. Press\nThe client reacts at once. The server is asked."
+		},
+		{
+			"id": "6f0ad84f44ce9003",
+			"type": "file",
+			"x": 0,
+			"y": 210,
+			"width": 320,
+			"height": 320,
+			"file": "engine/input.md"
+		},
+		{
+			"id": "6f0ad84f44ce9005",
+			"type": "text",
+			"x": 400,
+			"y": 0,
+			"width": 320,
+			"height": 150,
+			"text": "## 2. Decide\nThe server checks cooldown, range and state.",
+			"color": "1"
+		},
+		{
+			"id": "6f0ad84f44ce9006",
+			"type": "file",
+			"x": 400,
+			"y": 210,
+			"width": 320,
+			"height": 320,
+			"file": "engine/remotes-and-trust.md"
+		},
+		{
+			"id": "6f0ad84f44ce9009",
+			"type": "text",
+			"x": 800,
+			"y": 0,
+			"width": 320,
+			"height": 150,
+			"text": "## 3. Wind-up\nThe torso turns away. A cue gathers, then a short gap."
+		},
+		{
+			"id": "6f0ad84f44ce900a",
+			"type": "file",
+			"x": 800,
+			"y": 210,
+			"width": 320,
+			"height": 320,
+			"file": "craft/attack-animation.md"
+		},
+		{
+			"id": "6f0ad84f44ce900d",
+			"type": "text",
+			"x": 1200,
+			"y": 0,
+			"width": 320,
+			"height": 150,
+			"text": "## 4. Hit\nFlash, new shapes, the ground answers."
+		},
+		{
+			"id": "6f0ad84f44ce900e",
+			"type": "file",
+			"x": 1200,
+			"y": 210,
+			"width": 320,
+			"height": 320,
+			"file": "craft/impact-effects.md"
+		},
+		{
+			"id": "6f0ad84f44ce9011",
+			"type": "text",
+			"x": 1600,
+			"y": 0,
+			"width": 320,
+			"height": 150,
+			"text": "## 5. Feel\nFreeze, camera push, the target reacts."
+		},
+		{
+			"id": "6f0ad84f44ce9012",
+			"type": "file",
+			"x": 1600,
+			"y": 210,
+			"width": 320,
+			"height": 320,
+			"file": "craft/hit-feedback.md"
+		},
+		{
+			"id": "6f0ad84f44ce9015",
+			"type": "text",
+			"x": 2000,
+			"y": 0,
+			"width": 320,
+			"height": 150,
+			"text": "## 6. Cost\nLimits of particles, phones, cleanup."
+		},
+		{
+			"id": "6f0ad84f44ce9016",
+			"type": "file",
+			"x": 2000,
+			"y": 210,
+			"width": 320,
+			"height": 320,
+			"file": "engine/particles-and-highlights.md"
+		},
+		{
+			"id": "6f0ad84f44ce9019",
+			"type": "text",
+			"x": 2400,
+			"y": 0,
+			"width": 320,
+			"height": 150,
+			"text": "## 7. Prove\nTwo players, five uses, delay, Reduced Motion."
+		},
+		{
+			"id": "6f0ad84f44ce901a",
+			"type": "file",
+			"x": 2400,
+			"y": 210,
+			"width": 320,
+			"height": 320,
+			"file": "engine/testing-limits.md"
+		}
+	],
+	"edges": [
+		{
+			"id": "6f0ad84f44ce9004",
+			"fromNode": "6f0ad84f44ce9002",
+			"fromSide": "bottom",
+			"toNode": "6f0ad84f44ce9003",
+			"toSide": "top",
+			"toEnd": "none"
+		},
+		{
+			"id": "6f0ad84f44ce9007",
+			"fromNode": "6f0ad84f44ce9005",
+			"fromSide": "bottom",
+			"toNode": "6f0ad84f44ce9006",
+			"toSide": "top",
+			"toEnd": "none"
+		},
+		{
+			"id": "6f0ad84f44ce9008",
+			"fromNode": "6f0ad84f44ce9002",
+			"fromSide": "right",
+			"toNode": "6f0ad84f44ce9005",
+			"toSide": "left"
+		},
+		{
+			"id": "6f0ad84f44ce900b",
+			"fromNode": "6f0ad84f44ce9009",
+			"fromSide": "bottom",
+			"toNode": "6f0ad84f44ce900a",
+			"toSide": "top",
+			"toEnd": "none"
+		},
+		{
+			"id": "6f0ad84f44ce900c",
+			"fromNode": "6f0ad84f44ce9005",
+			"fromSide": "right",
+			"toNode": "6f0ad84f44ce9009",
+			"toSide": "left"
+		},
+		{
+			"id": "6f0ad84f44ce900f",
+			"fromNode": "6f0ad84f44ce900d",
+			"fromSide": "bottom",
+			"toNode": "6f0ad84f44ce900e",
+			"toSide": "top",
+			"toEnd": "none"
+		},
+		{
+			"id": "6f0ad84f44ce9010",
+			"fromNode": "6f0ad84f44ce9009",
+			"fromSide": "right",
+			"toNode": "6f0ad84f44ce900d",
+			"toSide": "left"
+		},
+		{
+			"id": "6f0ad84f44ce9013",
+			"fromNode": "6f0ad84f44ce9011",
+			"fromSide": "bottom",
+			"toNode": "6f0ad84f44ce9012",
+			"toSide": "top",
+			"toEnd": "none"
+		},
+		{
+			"id": "6f0ad84f44ce9014",
+			"fromNode": "6f0ad84f44ce900d",
+			"fromSide": "right",
+			"toNode": "6f0ad84f44ce9011",
+			"toSide": "left"
+		},
+		{
+			"id": "6f0ad84f44ce9017",
+			"fromNode": "6f0ad84f44ce9015",
+			"fromSide": "bottom",
+			"toNode": "6f0ad84f44ce9016",
+			"toSide": "top",
+			"toEnd": "none"
+		},
+		{
+			"id": "6f0ad84f44ce9018",
+			"fromNode": "6f0ad84f44ce9011",
+			"fromSide": "right",
+			"toNode": "6f0ad84f44ce9015",
+			"toSide": "left"
+		},
+		{
+			"id": "6f0ad84f44ce901b",
+			"fromNode": "6f0ad84f44ce9019",
+			"fromSide": "bottom",
+			"toNode": "6f0ad84f44ce901a",
+			"toSide": "top",
+			"toEnd": "none"
+		},
+		{
+			"id": "6f0ad84f44ce901c",
+			"fromNode": "6f0ad84f44ce9015",
+			"fromSide": "right",
+			"toNode": "6f0ad84f44ce9019",
+			"toSide": "left"
+		}
+	]
+}

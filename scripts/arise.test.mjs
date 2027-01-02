@@ -92,7 +92,16 @@ test("a folder with notes and a place file but no code gets only what is missing
 test("a folder with code gets only rostack's own files", (t) => {
   const game = folder(t, { "game.project.json": "{}", "code/init.luau": "return 1" });
   const { output } = arise(game, "--apply");
-  assert.deepEqual(names(game), [".claude/settings.json", "CLAUDE.md", "HANDOFF.md", "code/init.luau", "game.project.json"]);
+  assert.deepEqual(names(game), [
+    ".claude/settings.json",
+    "CLAUDE.md",
+    "HANDOFF.md",
+    "code/init.luau",
+    "game.project.json",
+    "vault/GLOSSARY.md",
+    "vault/index.md",
+    "vault/lessons.md",
+  ]);
   assert.match(output, /Not added[^]*rokit\.toml/);
 });
 

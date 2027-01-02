@@ -19,6 +19,7 @@ These come from the user's feedback on two versions of the slam. Meet all of the
 
 1. **A wind-up that builds anticipation.** The player sees the power gather before it is released: a slower draw back, a held beat at the peak, then a fast strike. If a viewer cannot point at the wind-up on the film strip, it is missing.
 2. **Every movement eased.** Slow out of a pose, fast into the hit, overshoot and settle after it. This covers body parts, effect parts, the camera and the interface. Use linear only for fading out.
+   The body turns right away from the target in the wind-up, and right through to it in the strike. Compare both poses: if the torso faces the same way, it will look weak.
 3. **Effects in layers,** each with its own start, length and job: a cue during the wind-up, the contact, the main shape, secondary debris and dust, and marks that stay.
 4. **Nothing stiff, mirrored or generic.** See the next two sections for how each was fixed once.
 
@@ -54,17 +55,18 @@ A humanoid put into `FallingDown` by a script stayed down until it was put into 
 
 ## Timing that reads well
 
-Starting values, to be tuned by feel. None is a proven rule.
+Starting values, to be tuned by feel. None is a proven rule. The order comes from four effects measured frame by frame; see [the five beats](../../../vault/craft/impact-effects.md).
 
 | Part | Start with |
 |---|---|
 | Wind-up | 0.25 to 0.4 s, whole body leaning back |
-| Small cue just before contact | One or two frames |
+| Gathering cue during the wind-up | 0.1 to 0.35 s |
+| **Gap: the cue is gone, nothing new yet** | 0.05 to 0.15 s |
 | Flash at the marker | About 0.1 s |
 | Ring, settling at the true damage radius | 0.3 to 0.5 s, fast then slow |
 | Dust | 0.6 to 1.2 s |
 | Marks that stay, such as rocks | 1 to 2 s |
-| Held landing pose | Brief |
+| Held landing pose | 0.3 to 0.8 s for a heavy move; movement may cancel the end |
 
 - Weight comes from the body and the held pose more than from particles.
 - Keep the brightest area small, and use one or two bright moments. Less glow reads better.

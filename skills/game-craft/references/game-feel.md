@@ -40,6 +40,8 @@ Tune by feel. All are house defaults.
 - A pause at contact is a stopped animation and held velocity on screen. Never stop the server.
 - The server still decides the result. Forgiveness is a rule both sides know, not trust in the client.
 
+**Settings for a movement ability:** [wall running](../../../vault/craft/wall-running.md). **Freeze times, camera shake and who feels what:** [hit feedback](../../../vault/craft/hit-feedback.md).
+
 ## Check
 
 - From a recording, the time between press and first visible change is measured.

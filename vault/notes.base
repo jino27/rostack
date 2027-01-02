@@ -1,0 +1,53 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.hasProperty("id")'
+formulas:
+  days_since_check: 'if(verified_on, (today() - date(verified_on)).days, "")'
+properties:
+  file.name:
+    displayName: "Note"
+  note.domain:
+    displayName: "Subject"
+  note.verified_on:
+    displayName: "Checked on"
+  note.sources:
+    displayName: "From"
+  formula.days_since_check:
+    displayName: "Days since check"
+views:
+  - type: table
+    name: "All notes"
+    filters: 'status != "deprecated"'
+    groupBy:
+      property: domain
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - domain
+      - tags
+      - verified_on
+  - type: table
+    name: "Check again"
+    filters:
+      and:
+        - 'status != "deprecated"'
+        - 'type == "research"'
+    sort:
+      - property: verified_on
+        direction: ASC
+    order:
+      - file.name
+      - verified_on
+      - formula.days_since_check
+      - sources
+  - type: table
+    name: "Retired"
+    filters: 'status == "deprecated"'
+    order:
+      - file.name
+      - updated
+      - related

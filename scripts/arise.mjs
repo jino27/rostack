@@ -13,8 +13,15 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = realpathSync(fileURLToPath(new URL("..", import.meta.url)));
 const TEMPLATE = join(ROOT, "templates", "game");
-const ROSTACK_FILES = new Set(["CLAUDE.md", "HANDOFF.md", ".claude/settings.json"]);
-const NAMED_FILES = new Set(["CLAUDE.md", "default.project.json", "src/shared/GameInfo.luau"]);
+const ROSTACK_FILES = new Set([
+  "CLAUDE.md",
+  "HANDOFF.md",
+  ".claude/settings.json",
+  "vault/GLOSSARY.md",
+  "vault/index.md",
+  "vault/lessons.md",
+]);
+const NAMED_FILES = new Set(["CLAUDE.md", "default.project.json", "src/shared/GameInfo.luau", "vault/index.md"]);
 // Written last, so a run that stops halfway still counts as "no code yet" next time.
 const CODE_FILES = /^(src|tests)\/|^default\.project\.json$/;
 const NOT_THE_GAMES_CODE = new Set([".git", "node_modules", "types"]);

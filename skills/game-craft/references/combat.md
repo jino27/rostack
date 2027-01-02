@@ -20,6 +20,7 @@ Write the length of each phase for every attack in one table. Balance by changin
 4. **Every action has an answer:** block, dodge, interrupt, range or position. List it. If there is none, change the action.
 5. **Commitment creates decisions.** An action that can always be cancelled has no risk.
 6. **The visible shape is the real shape.** Favor the player when they differ.
+   Give each color one meaning in the whole game, such as gold for a successful defence and red for danger.
 7. **The hit is felt on both sides.** Flash, sound, knockback and pause for the attacker; a clear direction and amount for the target.
 8. **No endless lock.** After repeated stuns, the target becomes immune for a moment.
 9. **Roles.** Each weapon or class is best at one thing and weak at another.
@@ -41,6 +42,8 @@ Write the length of each phase for every attack in one table. Balance by changin
 - Enemies run from one manager on a timer, not one loop and one script each. Update far ones less often or not at all.
 - `Humanoid`s are costly in numbers. For crowds, measure, then consider simpler models moved by the clients.
 - Use `PathfindingService` for routes, and recompute only when the target has moved or the path is blocked.
+
+**Example of readable signals, with lengths:** [parry combat](../../../vault/craft/parry-combat.md).
 
 ## Check
 

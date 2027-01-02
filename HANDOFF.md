@@ -5,9 +5,11 @@ Updated 2027-01-02. Earlier details and the full "Watch out for" list: `docs/rec
 ## Goal and status
 
 - **Milestone 1:** built. Success criterion 4 passes. Criterion 1 is not fully met: the feel and the real Reduced Motion setting are open (`slam-pilot/evidence/step7/results.md`).
-- **Milestone 2:** `/forge-handoff`, `/forge-mode-arise` and `/forge-grill` are **built, not tested** with a real model. None of their done-checks is claimed.
-- **Craft and workflows (2027-01-02):** the `game-craft` skill (12 disciplines) and 15 new workflows are **written from research, not tried** on a real task. Background: `docs/research/04-game-craft.md`.
-- **Milestone 3:** closed without a measurement. The evaluation is built, and on 2027-01-01 the user chose not to run it. Nothing was removed from rostack, because nothing shows which parts help.
+- **Milestone 2:** `/forge-handoff`, `/forge-mode-arise` and `/forge-grill` are **built, not tested** with a real model.
+- **Craft and workflows (2027-01-02):** the `game-craft` skill (12 disciplines) and 15 new workflows are **written from research, not tried** on a real task.
+- **Vault (2027-01-02):** 25 notes, a glossary, a table and a map for Obsidian, and a search that `forge-mode` and `forge-grill` use. New games get a vault too. Scripts tested; use by Claude **not tried** (test 10).
+- **Videos (2027-01-02):** all 16 studied in about 840 frames and full captions: `docs/research/05-videos.md`. Its new effect timing is **not tried in Studio**.
+- **Milestone 3:** closed without a measurement. The evaluation is built; the user chose not to run it.
 
 | Success criterion | State |
 |---|---|
@@ -17,37 +19,31 @@ Updated 2027-01-02. Earlier details and the full "Watch out for" list: `docs/rec
 | 4. Syncing loses nothing | Passed |
 | 5. Works for beginner and expert | `UNVERIFIED` |
 
-- The user tests after rostack is finished, so the tests wait under **Unverified**.
 
 ## Completed and verified
 
-Milestone 3, stage 1, 2027-01-01 (details in `docs/record.md` and `evals/README.md`):
+Last run 2027-01-02, all passing:
 
-- `node --test evals/harness/harness.test.mjs`: all pass. Correct code in many styles passes, planted mistakes are caught.
-- `node evals/run.mjs --dry-run --runs 1`: all seven cases ran on both sides with a scripted model.
-
-Milestone 2, 2027-01-01:
-
-- `node --test scripts/arise.test.mjs`: 10 of 10.
-- A folder made by `arise.mjs` passes `check.mjs` once the type definitions are added. So does `slam-pilot`.
-- `claude plugin validate .` passes with warnings (no author; root `CLAUDE.md` not loaded) and lists all five skills.
+- `node --test` on `vault`, `arise` and `links` in `scripts/`, and on `evals/harness/harness.test.mjs`.
+- `node evals/run.mjs --dry-run --runs 1`: all seven cases on both sides, with a scripted model.
+- `node scripts/check.mjs ../slam-pilot`, and `claude plugin validate .` with warnings.
 
 ## Key decisions
 
 - Architecture and its ten decisions: approved 2027-01-01. Milestone 2 design: approved 2027-01-01.
-- Steps start without a go-ahead. Actions that always ask still ask: installs, the Studio plugin, connecting to Studio, uploads, publishing, paid runs.
+- Steps start without a go-ahead. Installs, Studio connection, uploads, publishing and paid runs always ask.
 - Models: Haiku for simple work, Sonnet for general work and animation, Opus for planning and critique.
 - Every ability gets a wind-up, easing and layered effects (`skills/roblox-abilities/references/vfx.md`).
 - rostack covers every kind of game work (user, 2027-01-02), with pstack as the model for breadth.
-- No paid evaluation runs (user, 2027-01-01). Ask again only if the user brings it up. How to run it: `evals/README.md`.
+- No paid evaluation runs (user, 2027-01-01). How to run one: `evals/README.md`.
 - Nothing is used from `particle and model kit.rbxm` or `ui_skill.zip`.
 
 ## Active context
 
-- Branch `main`, pushed to the private repository https://github.com/jino27/rostack. Milestones 2 and 3 are committed.
-- `slam-pilot` was not changed. Its place id is 91583559402139. Its `Workspace.Dummies` may be unsaved in Studio.
+- Branch `main`, public at https://github.com/jino27/rostack.
+- `slam-pilot`: only `.gitignore` changed. Its `vault/` has no index yet; `/forge-mode-arise` adds it. Its place id is 91583559402139. Its `Workspace.Dummies` may be unsaved in Studio.
 - Keep shared files in `templates/game/` and `slam-pilot` the same.
-- Before a public release: license, author, and a look at the personal paths and email in the files and history.
+- Still missing: a license, and the author in `plugin.json`. The Windows user name is in a few paths under `docs/` and `research_notes/`.
 
 ## Unverified
 
@@ -70,8 +66,10 @@ Start each test with `cd` to its folder, then `claude --plugin-dir $R`. Use a ne
 
 9. **A craft workflow** (`$T\slam`). "The slam's wind-up is weak. Show me some options." *Expect:* `forge-mode` opens the prototype or animation workflow and `game-craft`, reads only the animation file, and offers variants before building.
 
+10. **The vault** (`$T\slam`). "Other players don't see my attack animation. Why?" *Expect:* it runs `vault.mjs`, names the server-created `Animator`, and says which facts come from the docs.
+
 Also unverified: rostack on Mac or Linux, and real network delay or low-end devices.
 
 ## Exact next step
 
-The user runs tests 1 to 9 above when ready, starting with the setup block. Fix what fails.
+The user runs tests 1 to 10 above when ready, starting with the setup block. Fix what fails.

@@ -40,3 +40,19 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Facts in the vault
+
+The notes in `vault/` are written in rostack's own words, and no code was copied. Facts, measurements and recipes come from these projects. Each note names its sources.
+
+| Project | License |
+|---|---|
+| [Roblox/creator-docs](https://github.com/Roblox/creator-docs) | CC BY 4.0 |
+| [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) | MIT |
+| [EL4CTEO/roblox-skills](https://github.com/EL4CTEO/roblox-skills) and [blender-skills](https://github.com/EL4CTEO/blender-skills) | MIT |
+| [RoDesignerAI/roblox-skills](https://github.com/RoDesignerAI/roblox-skills) | MIT |
+| [Frxctured/roblox-vfxmith](https://github.com/Frxctured/roblox-vfxmith) | MIT; no asset ids or pack content used |
+| [adnvli/vfxskill](https://github.com/adnvli/vfxskill) | MIT |
+| [ohzw/roblox-dev-skills](https://github.com/ohzw/roblox-dev-skills) | MIT |
+| [lihfolk-cy/v2-vault](https://github.com/lihfolk-cy/v2-vault) | CC BY 4.0; only the idea of one search call over short notes |
+| [Willikk/Roblox](https://github.com/Willikk/Roblox) | None; ideas only |
