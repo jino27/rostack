@@ -1,0 +1,25 @@
+# Runs the tests on every pull request. It has no secrets and may only read.
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node --test scripts/guard.test.mjs scripts/arise.test.mjs scripts/links.test.mjs scripts/vault.test.mjs scripts/docs-changed.test.mjs scripts/contribute.test.mjs scripts/match.test.mjs
+      - run: node scripts/vault.mjs --check

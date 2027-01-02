@@ -22,7 +22,7 @@ Approving this document approves all ten. Name any you want changed.
 | # | Decision | Section |
 |---|---|---|
 | 1 | rostack is a plugin, and each game gets a small scaffold | 2 |
-| 2 | The pilot lives in its own new folder, `C:\Users\santo\Desktop\Gamedev\slam-pilot` | 2 |
+| 2 | The pilot lives in its own new folder, `C:\Users\you\Desktop\Gamedev\slam-pilot` | 2 |
 | 3 | Milestone 1 builds only the components in section 3 | 3 |
 | 4 | Claude may start `/forge-mode` itself on larger Roblox requests, not only when you type it | 4 |
 | 5 | Approval is enforced by ask and deny rules, a guard hook and Roblox's own limits | 4 |
@@ -114,6 +114,7 @@ The VFX craft rules go in `roblox-abilities/references/vfx.md`.
 - **Added 2027-01-02, at the user's request:** the `image-to-3d` skill. It chooses between a Blender script, Roblox's own generation and outside generators, and compares the result with the picture using `match.py`, which needs only Blender.
 - **Added 2027-01-02:** `docs-changed.mjs`, after a video the user sent. It reports when the Roblox pages behind the vault's `[docs]` lines change. At the user's request, `/forge-learn` has a refresh mode that then rewrites the changed facts without asking about each one. It may touch only `[docs]` lines; taste, results and tested facts stay as they are.
 - **Added 2027-01-02, at the user's request:** `/forge-mode-arise` also sets up Obsidian (only where no `.obsidian` exists), the models table, and a check for Git, Rokit, Obsidian and Blender.
+- **Added 2027-01-02, at the user's request:** `/forge-contribute`, GitHub forms, `CONTRIBUTING.md`, `docs/testing.md` and automatic checks on GitHub. People can report, test, share and change, each with proof. `contribute.mjs` looks for private data and sends nothing. Posting always asks, with the full text shown. The checks on GitHub run with read-only rights and no secrets.
 - **Not planned:** a worker agent, automatic formatting hooks, knowledge-sync hooks.
 
 `forge-mode` leaves open questions to `forge-grill` and the handoff to `forge-handoff`.

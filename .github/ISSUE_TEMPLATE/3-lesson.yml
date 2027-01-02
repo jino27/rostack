@@ -1,0 +1,43 @@
+name: Share a lesson
+description: A fact, rule or recipe that helps every Roblox game. It can become a note that rostack reads
+labels: [enhancement]
+title: "[Lesson] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        rostack learns from its notes. This does not train Claude itself. This page is public: leave out your game's name and private data.
+  - type: textarea
+    id: lesson
+    attributes:
+      label: The lesson
+      description: "In one or two sentences: what goes wrong or works, and what to do."
+    validations: { required: true }
+  - type: dropdown
+    id: known
+    attributes:
+      label: How do you know?
+      options:
+        - I tried it in Studio
+        - I tried it in a live game
+        - It is in Roblox's docs
+        - Someone else says so
+        - It is my taste
+    validations: { required: true }
+  - type: textarea
+    id: proof
+    attributes:
+      label: Proof
+      description: A small script with its output, numbers, before and after from the same camera, or the docs page.
+    validations: { required: true }
+  - type: textarea
+    id: limits
+    attributes:
+      label: When it does not hold
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I wrote this or may share it, and rostack may publish it under the MIT License
+          required: true

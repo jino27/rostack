@@ -1,0 +1,42 @@
+name: Something went wrong
+description: rostack did something wrong, or did not do what it says
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Remove names, emails, keys and folder paths with your user name. `/forge-contribute` in Claude Code does this check and fills in the form for you.
+        **Found a way around the safety guard?** Do not describe it here. Write only "security problem, please contact me".
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: The shortest way to make it happen, from a fresh folder. Include the exact words you typed.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations: { required: true }
+  - type: textarea
+    id: proof
+    attributes:
+      label: Proof
+      description: Output, a screenshot or a recording. Mark what you cut with [...]
+    validations: { required: true }
+  - type: input
+    id: often
+    attributes:
+      label: How often
+      placeholder: 3 out of 4 tries
+    validations: { required: true }
+  - type: textarea
+    id: facts
+    attributes:
+      label: Versions
+      description: "The output of: node <rostack folder>/scripts/contribute.mjs --facts"
+    validations: { required: true }
+  - type: textarea
+    id: unsure
+    attributes:
+      label: What you did not check

@@ -71,7 +71,7 @@ For the end of a task or a session, or when asked.
 2. Keep a finding only if it will still be true in half a year **and** would change what you do. Drop what a note already says.
 3. Sort each into taste, mistake, or a lasting note as in `forge-mode`. A guess stays a guess: write "not proven" and what would prove it.
 4. With three or more results that have ratings, compare the **first** ratings over time. Are first tries getting better? If not, say so: the notes are not being read, or they are wrong. Look for a complaint that came back; it needs a check, not another reminder.
-5. Mark with `(general)` what would help every Roblox game, so it can be moved to rostack later. An installed plugin is never edited from a game.
+5. Mark with `(general)` what would help every Roblox game, so it can be moved to rostack later. With proof, offer once to share it through `rostack:forge-contribute`. An installed plugin is never edited from a game.
 
 6. If the oldest `verified_on` among notes with a `docs` field is over 30 days ago, also do a [refresh](references/refresh.md).
 

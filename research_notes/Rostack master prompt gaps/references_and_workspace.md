@@ -47,8 +47,8 @@ Security and trust points:
 The prompt must name it. Among the linked repositories, vfxmith fits best, but this is unconfirmed. The user has said their other projects are off limits, so only they can supply the name or path.
 
 ### Cited Findings
-- Section 4.3 says the system is in "linked repositories and workspace references"; section 8.1 lists its goals. Neither gives a name, path or URL — `C:\Users\santo\Desktop\Gamedev\rostack\MasterPrompt.md`, lines 234-252 and 742-764
-- The rostack folder has no VFX code, schema or research: at first listing it held only the prompt, one `.rbxm`, one zip, `.claude/settings.local.json` and output folders — `C:\Users\santo\Desktop\Gamedev\rostack`
+- Section 4.3 says the system is in "linked repositories and workspace references"; section 8.1 lists its goals. Neither gives a name, path or URL — `C:\Users\you\Desktop\Gamedev\rostack\MasterPrompt.md`, lines 234-252 and 742-764
+- The rostack folder has no VFX code, schema or research: at first listing it held only the prompt, one `.rbxm`, one zip, `.claude/settings.local.json` and output folders — `C:\Users\you\Desktop\Gamedev\rostack`
 - vfxmith holds research, a knowledge archive, a vault, a kit, a catalogue and a feedback loop — [repository](https://github.com/Frxctured/roblox-vfxmith)
 
 ### Inferences
@@ -72,17 +72,17 @@ Yes, both. The `.rbxm` is a large particle-texture and model library; the zip ho
 
 ### Cited Findings
 
-**`C:\Users\santo\Desktop\Gamedev\rostack\.claude\`**
+**`C:\Users\you\Desktop\Gamedev\rostack\.claude\`**
 - Contains only `settings.local.json`, a five-entry permission allowlist for `rtk` and folder-listing commands. No skills, agents, hooks or CLAUDE.md.
 
-**`C:\Users\santo\Desktop\Gamedev\rostack\particle and model kit.rbxm`** (222,639 bytes; decoded with a custom read-only parser, never opened in Studio)
+**`C:\Users\you\Desktop\Gamedev\rostack\particle and model kit.rbxm`** (222,639 bytes; decoded with a custom read-only parser, never opened in Studio)
 - Root folder "PDS' Particles & Models Kit", 16,342 instances in 22 classes, version text "2.0.0".
 - It is mainly a texture catalogue: 2,228 Decals, about 1,091 distinct asset ids counted in string properties, in the categories Fogs, Shines, Sparkles & Debris, Shapes, Rings, Symbols, Beams, Nature and Miscellaneous, with flipbook sections. Only 34 ParticleEmitters.
 - Also 98 MeshParts, ore samples, and constraint and highlight samples. Most of the 11,388 Parts belong to display stands.
 - Four Scripts: ColourScript, SpinScript, EmitScript, MoveScript. A keyword search found no `require(`, `getfenv`, `loadstring`, `HttpService` or `InsertService` in them. That is a limited check, not proof of safety.
 - Its signs credit Quantack, Antimatter and B1GPIG, and say the makers "don't own 99%~ of these particles". They permit use anywhere if the kit was released, and ask people not to share it if it was not.
 
-**`C:\Users\santo\Desktop\Gamedev\rostack\ui_skill.zip`** (52.6 MB, 3,524 entries, no unsafe paths; only text files were extracted, to `C:\Users\santo\AppData\Local\Temp\claude\s\698324219094\scratchpad\zip_text`)
+**`C:\Users\you\Desktop\Gamedev\rostack\ui_skill.zip`** (52.6 MB, 3,524 entries, no unsafe paths; only text files were extracted, to `C:\Users\you\AppData\Local\Temp\claude\s\698324219094\scratchpad\zip_text`)
 - `roblox-stud-ui`: simulator-style UI in four kits, with a pack of about 3,000 icons (3,110 files), layout checks and an installer.
 - `roblox-ui-replica`: rebuilds a UI from a picture and compares it pixel by pixel. Includes 126 font files described as open source.
 - `StudKits.rbxmx`: 61 items, mostly ModuleScripts and LocalScripts.
@@ -173,7 +173,7 @@ Found but not recommended as source material:
 The links work. The failures are an unnamed dependency, no license rule in the reference sections, and a VFX label on mixed material.
 
 ### Cited Findings
-Prompt text is from `C:\Users\santo\Desktop\Gamedev\rostack\MasterPrompt.md`; evidence is in sections 1-5 above.
+Prompt text is from `C:\Users\you\Desktop\Gamedev\rostack\MasterPrompt.md`; evidence is in sections 1-5 above.
 
 | Prompt assumption | Result |
 |---|---|

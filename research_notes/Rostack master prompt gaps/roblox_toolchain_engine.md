@@ -1,6 +1,6 @@
 # Roblox toolchain and engine practice vs. the rostack master prompt
 
-Checked 2027-01-01. Line numbers refer to `C:\Users\santo\Desktop\Gamedev\rostack\MasterPrompt.md`. "Docs" means Roblox Creator Docs (source repo `Roblox/creator-docs`, last push 2026-12-31). Release dates come from the GitHub releases API or the DevForum post timestamp. Nothing was executed in Studio.
+Checked 2027-01-01. Line numbers refer to `C:\Users\you\Desktop\Gamedev\rostack\MasterPrompt.md`. "Docs" means Roblox Creator Docs (source repo `Roblox/creator-docs`, last push 2026-12-31). Release dates come from the GitHub releases API or the DevForum post timestamp. Nothing was executed in Studio.
 
 Priority order of findings:
 1. Studio verification is no longer inherently manual: an official MCP server is built into Studio and supports Claude Code. `PENDING_STUDIO` needs redefinition (L1543, L2038-2045, L2396-2402).

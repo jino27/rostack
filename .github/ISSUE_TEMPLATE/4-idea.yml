@@ -1,0 +1,30 @@
+name: Idea
+description: Something rostack should do, or do differently
+labels: [enhancement]
+title: "[Idea] "
+body:
+  - type: textarea
+    id: moment
+    attributes:
+      label: When did you miss it?
+      description: The real task you were doing, and what you had to do instead. This page is public, so leave out private data.
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should happen?
+    validations: { required: true }
+  - type: textarea
+    id: proof
+    attributes:
+      label: How would we know that it works?
+      description: Something that can be seen to pass or fail.
+    validations: { required: true }
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - I can test it
+        - I can send a pull request
+        - Not now

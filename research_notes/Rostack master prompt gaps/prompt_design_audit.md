@@ -1,6 +1,6 @@
 # Prompt design audit of MasterPrompt.md
 
-Method: all 2,439 lines read on 2027-01-01. "L123" means line 123 of `C:\Users\santo\Desktop\Gamedev\rostack\MasterPrompt.md`. Counts come from a script over the file. **[F]** = fact checked in the file, the workspace or a source. **[J]** = my judgment. Impact: H / M / L.
+Method: all 2,439 lines read on 2027-01-01. "L123" means line 123 of `C:\Users\you\Desktop\Gamedev\rostack\MasterPrompt.md`. Counts come from a script over the file. **[F]** = fact checked in the file, the workspace or a source. **[J]** = my judgment. Impact: H / M / L.
 
 Baseline [F]: 2,439 lines, 9,437 whitespace-separated words (Git Bash `wc` gives 9,215), 70,425 bytes, 645 blank lines, 1,053 list items. About 17-18k tokens at 4 bytes per token (estimate, no tokenizer was available).
 

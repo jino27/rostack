@@ -1,5 +1,8 @@
 {
   "name": "rostack",
   "version": "0.1.0",
+  "author": { "name": "jino27", "url": "https://github.com/jino27" },
+  "license": "MIT",
+  "repository": "https://github.com/jino27/rostack",
   "description": "Builds Roblox games in small, checked steps: asks before risky actions, protects Studio content, and reports only what it has evidence for."
 }

@@ -104,6 +104,8 @@ End with these, in under 15 lines:
 - `PENDING_STUDIO` for anything that needs Studio when it is unavailable, with the manual steps. `PENDING_HUMAN` for feel and looks until the user decides. `UNVERIFIED` for anything else you could not check.
 - The next step.
 
+When rostack itself misled you or failed, such as a wrong note, a missing check or a skill that did not fit, say so in one line and offer `rostack:forge-contribute` once. Never post anything from here.
+
 ## Lasting notes
 
 The game's `vault/` keeps what outlives this task: a cause that was hard to find, a tested engine fact, a pattern worth repeating, the user's words about feel. Skip what the code already shows. Secrets never go there.

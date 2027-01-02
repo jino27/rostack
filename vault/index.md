@@ -17,6 +17,7 @@ As a table: [[notes.base]]. As a map: [[making-an-attack.canvas]]. Words: [[GLOS
 | `[tested]` | Seen in `slam-pilot` in Studio |
 | `[watched]` | Seen frame by frame in the master prompt's videos. True of that effect; a good start, not a rule |
 | `[reported]` | Another project's claim or measurement. Not checked here. Test it before relying on it |
+| `[shared]` | Tried by someone outside the project, with proof linked. Not repeated here |
 | `[user]` | The user's own rule |
 
 Is a `[docs]` line still true? `node scripts/docs-changed.mjs` names every note whose Roblox page has changed since it was checked. `/forge-learn refresh` corrects them.

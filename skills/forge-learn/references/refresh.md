@@ -21,7 +21,7 @@ Roblox changes its docs often. This rewrites the notes whose facts changed, with
    | `CUT`, moved or deleted | Open the page before deciding |
 
    Write only what you can point to in the page. When unsure, leave the line and report it.
-4. **Never rewrite by yourself:** lines marked `[user]`, `[tested]` or `[watched]`, `taste.md`, `results/`, and the user's own notes. When the docs now contradict a `[tested]` line, keep both, and report it: the test may need to be repeated.
+4. **Never rewrite by yourself:** lines marked `[user]`, `[tested]`, `[shared]` or `[watched]`, `taste.md`, `results/`, and the user's own notes. When the docs now contradict a `[tested]` line, keep both, and report it: the test may need to be repeated.
 5. **Mark the finished notes,** including those where nothing had to change. Leave out any note with an open question, so that it comes up again:
 
    ```

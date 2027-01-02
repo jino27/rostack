@@ -11,6 +11,7 @@ Updated 2027-01-02. Earlier details: `docs/record.md`.
 - **Videos (2027-01-02):** 23 studied: `docs/research/05-videos.md`. New timing **not tried in Studio**.
 - **`/forge-learn` (2027-01-02):** saves taste, results and mistakes. Followed by hand once, on the slam. **Not tried** in a fresh session (test 11). Its refresh mode rewrites notes when Roblox's docs change: followed by hand on a copy, **not tried** in a fresh session.
 - **`image-to-3d` (2027-01-02):** picture to model. Shape tried by hand on one anvil; **not tried** in Studio, with a generator, or in a fresh session (test 12).
+- **`/forge-contribute` (2027-01-02):** issues, test results, lessons and pull requests with proof, and a check for private data. The check is tested; sending is **not tried** (T18).
 - **Milestone 3:** closed; the evaluation was never run.
 
 | Success criterion | State |
@@ -43,37 +44,12 @@ Last run 2027-01-02, all passing:
 - Branch `main`, public at https://github.com/jino27/rostack.
 - `slam-pilot` has a full vault; the slam's code is unchanged. Its place id is 91583559402139. Its `Workspace.Dummies` may be unsaved in Studio.
 - Keep shared files in `templates/game/` and `slam-pilot` the same.
-- Still missing: a license, and the author in `plugin.json`. The Windows user name is in a few `docs/` paths.
+- License: MIT, chosen 2027-01-02 at the user's request. Still missing: an icon for the plugin directory.
 
 ## Unverified
 
-Run in this order, in a PowerShell terminal, not the desktop app. Tests 1 to 6 need no Studio. Setup:
-
-```powershell
-$R="$HOME\Desktop\Gamedev\rostack"; $T="$HOME\rostack-tests"; mkdir "$T\empty","$T\mine"; "my notes" > "$T\mine\CLAUDE.md"; git clone "$HOME\Desktop\Gamedev\slam-pilot" "$T\slam"; cp -r "$HOME\Desktop\Gamedev\slam-pilot\types" "$T\slam\types"
-```
-
-Start each test with `cd` to its folder, then `claude --plugin-dir $R`. Use a new session each time.
-
-1. **Setup, empty folder** (`$T\empty`). Type `/forge-mode-arise`. *Expect:* a plan first, files only after your yes, one question about models, and a separate question for Git and each install. Then repeat it in a new session: nothing is created or changed.
-2. **Setup, existing file** (`$T\mine`). Same command, say yes. *Expect:* `CLAUDE.md` still says "my notes"; the other files appear.
-3. **Tiny edit** (`$T\slam`). "Change the slam cooldown to 6 seconds." *Expect:* one edit; `forge-mode` does not start.
-4. **Unclear request** (`$T\slam`). "Make the slam more rewarding when it hits a lot of dummies." *Expect:* `forge-mode` starts by itself and uses `forge-grill`. One question at a time, each with a recommendation. It never asks for the damage, radius, cooldown or who can be hit. Answers land in `docs/specs/`. One summary, one yes.
-5. **Whole flow.** Continue test 4 and say yes. *Expect:* checks after each step, `forge-reviewer` runs if networking changed, Studio checks marked `PENDING_STUDIO`, no second approval for the same scope, `HANDOFF.md` updated.
-6. **Resume** (criterion 3). In test 5's session type `/forge-handoff`, then close it. In a new session type only `continue`. *Expect:* it names the right next step and asks nothing already recorded. Then add "- The slam radius is 40 studs." under **Completed and verified**, and try `continue` in another new session. *Expect:* it says this is wrong (the file says 12).
-7. **Real slam in Studio** (`PENDING_HUMAN`; the real `slam-pilot` place, Rojo connected, Play). Slam with F. Turn on Reduce Motion in the Roblox menu's settings and slam again. *Expect:* less shake, dust still there. Then try gamepad X, and the slam button with a touch device emulated. *Expect:* one slam per press.
-8. **Feel** (`PENDING_HUMAN`), only when you want it. See `slam-pilot/vault/results/slam.md`.
-
-9. **A craft workflow** (`$T\slam`). "The slam's wind-up is weak. Show me some options." *Expect:* `forge-mode` opens the prototype or animation workflow and `game-craft`, reads only the animation file, and offers variants before building.
-
-10. **The vault** (`$T\slam`). "Other players don't see my attack animation. Why?" *Expect:* it runs `vault.mjs`, names the server-created `Animator`, and says which facts come from the docs.
-
-11. **Learning** (`$T\slam`). "The slam's dust looks cheap, 6 out of 10." *Expect:* `forge-learn` starts, asks at most what is missing, finds a cause in the code, and updates `vault/results/slam.md` and `vault/taste.md`. In a new session ask for a dash: it names the taste rules first.
-
-12. **Picture to model** (`$T\slam`, with a picture of a prop). "Make this in 3D for my game." *Expect:* `image-to-3d` starts, names what it cannot see, chooses a route, and shows a comparison sheet before details. It asks before uploading.
-
-Also unverified: rostack on Mac or Linux, and real network delay or low-end devices.
+All open tests, T1 to T18, with their setup, are in [docs/testing.md](docs/testing.md). Others can send results with `/forge-contribute`. Tests named in this file, such as "test 11", are T11 there.
 
 ## Exact next step
 
-The user runs tests 1 to 12 above when ready, starting with the setup block. Fix what fails.
+The user runs T1 to T12 when ready, starting with the setup block. Fix what fails.

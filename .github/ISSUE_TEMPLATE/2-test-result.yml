@@ -1,0 +1,53 @@
+name: Test result
+description: You tried something from docs/testing.md. Failures count as much as passes
+title: "[Test] T"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pick an open test from [docs/testing.md](https://github.com/jino27/rostack/blob/main/docs/testing.md). This page is public: remove private data.
+  - type: input
+    id: test
+    attributes:
+      label: Test
+      placeholder: T3
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - All points passed
+        - Some points failed
+        - Failed
+        - Could not finish
+    validations: { required: true }
+  - type: textarea
+    id: points
+    attributes:
+      label: Each "Expect" point, yes or no
+    validations: { required: true }
+  - type: textarea
+    id: proof
+    attributes:
+      label: Proof
+      description: The words you typed and what Claude did, in order. Output, a screenshot or a recording.
+    validations: { required: true }
+  - type: input
+    id: tries
+    attributes:
+      label: Tries
+      placeholder: 2 tries, same result
+    validations: { required: true }
+  - type: textarea
+    id: facts
+    attributes:
+      label: Versions
+      description: "The output of: node <rostack folder>/scripts/contribute.mjs --facts. Add the Studio version and device if used."
+    validations: { required: true }
+  - type: checkboxes
+    id: fair
+    attributes:
+      label: Fair test
+      options:
+        - label: It was a new session, and I did not help Claude along

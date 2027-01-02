@@ -13,6 +13,7 @@ A [Claude Code](https://claude.com/claude-code) plugin for building Roblox games
 | `/forge-grill` | Settles an unclear request, one question at a time, after reading what the files already answer. |
 | `image-to-3d` | Turns a picture into a 3D model. Picks the best way (Blender, Roblox's own generator or an outside one) and compares the result with your picture. Starts by itself when you give a picture and want a model. |
 | `/forge-learn` | Learns your taste. Give your opinion on a result, or share a video or link you like, and it finds the cause and saves a rule that the next task reads first. `/forge-learn refresh` corrects notes when Roblox changes its docs. |
+| `/forge-contribute` | Reports a rostack problem, sends a test result, shares a lesson or opens a pull request on GitHub. It collects proof, looks for private data, and shows you everything before posting. |
 | `/forge-handoff` | Saves the current state to `HANDOFF.md` so a new session can continue. |
 
 Claude can also start every command except `/forge-mode-arise` by itself when a request fits. If another plugin uses the same name, type the full one, such as `/rostack:forge-mode`.
@@ -76,15 +77,21 @@ With the starter project, Rojo controls three folders: `Shared`, `Server` and `C
 | Setup, guard, check and vault search scripts | Automated tests pass |
 | Studio content survives a Rojo sync | Passed in Studio |
 | A ground slam built with rostack's rules | Server checks, effect timing and two-player damage passed in Studio. Its feel and the real Reduced Motion setting are still open |
-| The four commands with a real model | Not tested |
+| The commands with a real model | Not tested |
 | The vault's `[reported]` lines | Other projects' claims, not checked |
 | The `game-craft` principles and the workflows other than feature and bug | Researched and written, not tried on a real task |
 | Better than plain Claude Code | Not measured. The evaluation is ready in [`evals/`](evals/README.md) but has not been run |
 
+The open tests, and how to run one, are in [`docs/testing.md`](docs/testing.md).
+
+## Help rostack
+
+Try an open test, report a problem, share a lesson or send a fix: see [`CONTRIBUTING.md`](CONTRIBUTING.md). No code needed.
+
 ## Working on rostack
 
 - [`docs/architecture.md`](docs/architecture.md): the design and the reasons for it
-- [`HANDOFF.md`](HANDOFF.md): current state and remaining tests
+- [`HANDOFF.md`](HANDOFF.md): current state and next step
 - [`CLAUDE.md`](CLAUDE.md): which checks to run after a change
 
 Quick checks:
@@ -98,4 +105,4 @@ claude plugin validate .
 
 Parts of rostack are adapted from [pstack](https://github.com/cursor/plugins) by Lauren Tan, under the MIT License. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-rostack itself has no license yet, so others have no permission to reuse it.
+rostack is under the [MIT License](LICENSE). Parts and facts from other projects keep their own terms, listed in the notices.
