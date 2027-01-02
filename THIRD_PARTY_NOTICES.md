@@ -15,6 +15,7 @@ Parts of these files are adapted from [pstack](https://github.com/cursor/plugins
 | `skills/forge-mode/workflows/refactor.md` | `poteto-mode/playbooks/refactoring.md` |
 | `skills/forge-mode/workflows/research.md` | `poteto-mode/playbooks/investigation.md` |
 | `skills/forge-mode/references/studio-check.md` | `create-verification-skill/SKILL.md` |
+| `skills/forge-learn/SKILL.md` | `correct/SKILL.md`, `reflect/SKILL.md` |
 | `agents/forge-reviewer.md` | `interrogate/SKILL.md` |
 
 ```text
@@ -41,6 +42,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## roblox-vfxmith
+
+The questions and the taste file in `skills/forge-learn/SKILL.md` are adapted from `skills/vfx-feedback/SKILL.md` in [roblox-vfxmith](https://github.com/Frxctured/roblox-vfxmith), commit `593834d`. MIT License, Copyright (c) 2026 Frxctured. The license text is the same as the one above.
+
 ## Facts in the vault
 
 The notes in `vault/` are written in rostack's own words, and no code was copied. Facts, measurements and recipes come from these projects. Each note names its sources.
@@ -54,5 +59,9 @@ The notes in `vault/` are written in rostack's own words, and no code was copied
 | [Frxctured/roblox-vfxmith](https://github.com/Frxctured/roblox-vfxmith) | MIT; no asset ids or pack content used |
 | [adnvli/vfxskill](https://github.com/adnvli/vfxskill) | MIT |
 | [ohzw/roblox-dev-skills](https://github.com/ohzw/roblox-dev-skills) | MIT |
-| [lihfolk-cy/v2-vault](https://github.com/lihfolk-cy/v2-vault) | CC BY 4.0; only the idea of one search call over short notes |
+| [lihfolk-cy/v2-vault](https://github.com/lihfolk-cy/v2-vault) | CC BY 4.0; only two ideas: one search call over short notes, and reading past winners before a first draft |
 | [Willikk/Roblox](https://github.com/Willikk/Roblox) | None; ideas only |
+
+## image-to-3d
+
+`skills/image-to-3d/` and its script are written for rostack; no code or text was copied. The ideas come from [img2threejs](https://github.com/img2threejs/img2threejs) (Apache-2.0), [AssetFurnace](https://github.com/Bingeljell/image-to-3dlab) (Apache-2.0), [TRELLIS Studio](https://github.com/yoslo59/TRELLIS-Studio) (MIT) and `blender-image-to-3d` (MIT, Copyright (c) 2026 Majid Manzarpour), which measures outlines in a similar way.

@@ -8,6 +8,6 @@
 5. **Server.** Validate the request, then apply the rules.
 6. **Client.** Input and feedback, started by what the engine reports.
 7. **Studio check.** Run every done-check that needs the engine, including the refusals. With networking, run it with two players.
-8. **Feel.** Ask the user to play it. Record their words in the game's `vault/`. When they dislike it, name the cause before changing numbers: most bad feel comes from how the motion or effect is built.
+8. **Feel.** Ask the user to play it. Save their words with `rostack:forge-learn`. When they dislike it, name the cause before changing numbers: most bad feel comes from how the motion or effect is built.
 
 Skip a step only when the feature has nothing in it, and say so. Each step ends with a passing check before the next begins. If the scope grows, stop and restate the goal.

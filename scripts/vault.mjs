@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const OWN = fileURLToPath(new URL("../vault", import.meta.url));
 const FIELDS = ["id", "type", "status", "domain", "created", "updated", "sources", "related"];
 // Lists and indexes. They need no note fields.
-const PLAIN = new Set(["index", "GLOSSARY", "source-registry", "lessons"]);
+const PLAIN = new Set(["index", "GLOSSARY", "source-registry", "lessons", "taste"]);
 const NOTES_SHOWN = 3;
 const LINES_SHOWN = 6;
 // A note can fit while few of its lines repeat the words. Its first lines then say what it holds.

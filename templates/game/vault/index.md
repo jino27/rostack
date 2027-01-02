@@ -3,6 +3,7 @@
 Lasting knowledge about this game. Current work belongs in `HANDOFF.md`, and general Roblox knowledge is in rostack's own vault.
 
 - [[GLOSSARY]]: this game's words
+- [[taste]]: what the owner likes, as rules
 - [[lessons]]: mistakes and the rules they led to
 
-Add one line here for each new note. Decisions go in `decisions/`.
+What was made and how it was received goes in `results/`. Add one line here for each new note. Decisions go in `decisions/`.

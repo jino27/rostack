@@ -1,6 +1,6 @@
 # 3D model workflow
 
-For props, weapons, characters and kits. Load the `rostack:game-craft` skill and read `modeling.md`.
+For props, weapons, characters and kits. When a picture is the starting point, load `rostack:image-to-3d` for steps 1 to 7. Load the `rostack:game-craft` skill and read `modeling.md`.
 
 1. **Brief.** Use, size in studs, camera distance, style, must it bend, how many are on screen, and who makes it: parts in Studio, Blender, a generator, or an artist. Simple shapes may only need parts.
 2. **References** from the front, the side and in use. For a character, a front and side drawing first.

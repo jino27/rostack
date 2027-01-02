@@ -90,7 +90,27 @@ Creators keep their rights, so use these for study only. Dates come from `resear
 | 15 | [Mastering Roblox Animation in 7 Days](https://www.youtube.com/watch?v=n8DAYzxTEO8) | StudioErrors | Animation | 2025-11-02; 8:27 | `reviewed` | Full captions, 14 frames, some black | Low |
 | 16 | [3D Game VFX. AI is evolving](https://www.youtube.com/watch?v=fShAmliAlWg) | Hovl Studio | Game VFX, not labeled Roblox | 2026-10-28; 0:07 | `reviewed` | 26 frames | Medium |
 
-Video 3 appeared twice in the original list. It is registered once.
+| 17 | [Adapt or die](https://www.youtube.com/watch?v=Y2gq9W4xXHQ) | Rosociety | VFX, plain against rich | 2027-01-01; 0:17 | `reviewed` | 24 frames | Medium: an advert, perhaps redrawn by a video AI |
+| 18 | [Blender Effects with Geo Nodes](https://www.youtube.com/watch?v=81UC5vppsM0) | GoodGood | Stylized VFX in Blender | 2026-09-19; 1:32 | `reviewed` | Most captions, 22 frames | Medium |
+| 19 | [A generic roblox fight animation](https://www.youtube.com/watch?v=dm5WJPQE738) | Nullscript | Animation, combat | 2026-06-15; 0:17 | `reviewed` | 96 frames | **High**: [[hit-feedback]] |
+| 20 | [SMOOTH Roblox Walk Animation](https://www.youtube.com/watch?v=ap1xFKg_VTU) | bizfr | Animation | 2025-10-01; 10:13 | `reviewed` | Full captions, 15 frames | Medium: [[walk-cycle]] |
+| 21 | [Stylized Terrain, Texture Painting](https://www.youtube.com/watch?v=26bcI5_Sfy8) | DatBoiEle | Environment art | 2025-01-12; 11:08 | `reviewed` | Full captions, 18 frames | **High**: [[stylized-props-and-trees]] |
+| 22 | [Before Your First Game With AI](https://www.youtube.com/watch?v=DdIe9pIyoy0) | Stefan 3D AI | Making games with AI | 2026-12-02; 30:36 | `transcript_only` | Full captions | Medium; promotes a generator |
+| 23 | [Claude + Obsidian for Roblox](https://www.youtube.com/watch?v=mHcXNpLnU5I) | slinkygood | Notes for Claude | 2026-11-19; 9:01 | `transcript_only` | Full captions | Medium: confirms the vault's design |
+
+Video 3 appeared twice in the original list. It is registered once. The user sent 17 to 23 later, together with video 8 again.
+
+## Image to 3D
+
+Read 2027-01-02 as shallow copies; nothing was run. Named files only.
+
+| Source | License | Commit | Status | Read | Value |
+|---|---|---|---|---|---|
+| [img2threejs](https://github.com/img2threejs/img2threejs) | Apache-2.0 | `f2a5f3d` | `reviewed`, in part | Much of the skill, image analysis, part construction, suitability rules | **High** for looking at a picture |
+| [AssetFurnace (image-to-3dlab)](https://github.com/Bingeljell/image-to-3dlab) | Apache-2.0 | `0d213f0` | `reviewed`, in part | Picture guide, prop sheets, pixel match | **High** for preparing a picture |
+| [TRELLIS Studio](https://github.com/yoslo59/TRELLIS-Studio) | MIT | `a77d361` | `reviewed`, in part | View generation, diagnostics, memory needs | Medium |
+| [charbaby](https://github.com/directed-games/charbaby) | MIT | `cc93f62` | `metadata_only` | File list | Realistic people, not our need |
+| `blender-image-to-3d`, installed on the user's computer | MIT | None given | `reviewed`, main file | Gates, tolerances, outline measuring | **High**; much larger than ours |
 
 ## Channel
 

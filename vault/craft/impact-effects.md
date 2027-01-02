@@ -35,6 +35,22 @@ Four effects by three artists, measured frame by frame, follow nearly the same o
 - **Bright parts last about 0.6 s, dark cracks 2 s and more** (Wind Moveset). [watched]
 - **A strong move can break something the player thought was solid.** In video 1 each punch leaves more cracks in the air, and only then does the scene fall apart. Show the damage growing before the break. [watched]
 
+## The same scene, plain and rich
+
+Video 17 shows a shark attack twice, with the same camera and movement. What the rich version adds, all `[watched]`:
+
+| Layer | Plain | Rich |
+|---|---|---|
+| Surface | Flat gray | Dark plates with glowing gaps |
+| Ground | Untouched | Slabs lift along the fin's path, then glowing cracks spread **before** the attack |
+| Sky and light | Same blue all the time | Changes by stage: blue, dark at 2.3 s, red with sparks at 6 s, fire behind the creature at 6.7 s |
+| Air | Empty | Debris, sparks, dust at every contact |
+| Character | White | Still plain white, so it stays readable |
+
+- **The world reacts first, the creature second.** The ground and sky tell the player that something is coming. [watched]
+- **Use it for a boss entrance or an ultimate,** not for a normal hit. [watched]
+- It advertises a skill. Surface detail changes between shots, so the rich half may have been drawn over by a video AI. Copy the order of events, not the quality as a promise. [watched]
+
 ## Details
 
 - **Flash, body, marks last about 1 : 4 : 10.** A flash of 0.05 to 0.1 s, a bright body of about 0.3 s, then marks that stay 0.6 to 1.5 s longer. [reported]

@@ -20,6 +20,7 @@ const ROSTACK_FILES = new Set([
   "vault/GLOSSARY.md",
   "vault/index.md",
   "vault/lessons.md",
+  "vault/taste.md",
 ]);
 const NAMED_FILES = new Set(["CLAUDE.md", "default.project.json", "src/shared/GameInfo.luau", "vault/index.md"]);
 // Written last, so a run that stops halfway still counts as "no code yet" next time.

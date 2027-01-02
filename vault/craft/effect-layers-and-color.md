@@ -8,7 +8,7 @@ aliases: ["Effect layers and color"]
 created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
-sources: ["videos 1, 4, 5, 12", "Frxctured/roblox-vfxmith", "adnvli/vfxskill", "RoDesignerAI/roblox-skills", "videos 2, 13, 16"]
+sources: ["videos 1, 4, 5, 12, 17, 18", "Frxctured/roblox-vfxmith", "adnvli/vfxskill", "RoDesignerAI/roblox-skills", "videos 2, 13, 16"]
 related: ["[[impact-effects]]", "[[projectiles-slashes-beams]]", "[[particles-and-highlights]]"]
 ---
 
@@ -38,4 +38,6 @@ related: ["[[impact-effects]]", "[[projectiles-slashes-beams]]", "[[particles-an
 - **One style for the whole game:** cartoon, stylized or realistic. A photo texture in a cartoon effect breaks it. [reported]
 - **Decide the tier before the color:** idle, basic attack, shield, damage, ultimate. Each is louder than the one before. [reported]
 - **A loop needs a life, not only movement.** In video 16 the artist's fire column swells, throws tongues out at the foot, pinches, tears into pieces and is gone for half a second before it returns, about every 2.5 s. The AI's column only flickers, so the eye stops looking. [watched]
+- **Hard-edged energy shapes** (video 18): take a cloudy noise picture, keep only what is brighter than a limit, and move that limit over the life of the effect, so the shape eats itself away. Bend the noise with a second noise for rough edges. Turn it more toward the middle for a swirl. Another color on the inner side. [reported] Roblox has no custom shaders, so bake this into a flipbook or a moving texture; not tried.
+- **One simple material per layer, many layers.** Timing and color are the hard part, not the technique. [reported]
 - **AI judges disagree with people about beauty.** Let an agent report only faults that can be measured; the user decides whether it is good. [reported]

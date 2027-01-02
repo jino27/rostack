@@ -30,3 +30,13 @@ related: ["[[attack-animation]]", "[[parry-combat]]", "[[impact-effects]]", "[[a
 - **`GuiService.ReducedMotionEnabled`:** much less shake, no full-screen flash. Add your own strength setting too. [docs]
 - **The attacker holds the end pose** for half a second or more after a heavy hit. The quiet body sells it more than extra smoke. See [[attack-animation]]. [watched]
 - **The target must react:** flash, be pushed, fall. [tested]
+
+## A long exchange of blows
+
+Video 19, a 14 s fight between two plain characters, all `[watched]`:
+
+- **The spark tells the result.** A white star when an arm or block is hit, a dark red burst when the body is hit. Each lasts about 0.1 s.
+- **Thin pale arcs stay about 0.3 s** after the spark and show the direction.
+- **The one who is hit changes the whole body:** head back, torso folded, feet moved. The attacker holds the end pose for about 0.3 s.
+- **Loud, then quiet.** Blows come every 0.3 to 0.7 s, then both step apart and wait for over 2 s. That pause gives the last blow its weight.
+- **The last blow is a close-up:** black background, one warm and one cold light around the edges, about a second of slow movement, then white.

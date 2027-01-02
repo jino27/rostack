@@ -42,7 +42,8 @@ As a table: [[notes.base]]. As a map: [[making-an-attack.canvas]]. Words: [[GLOS
 - [[effect-layers-and-color]]: why effects look generic, and what to add
 - [[projectiles-slashes-beams]]: recipes for moving and held effects
 - [[attack-animation]]: why one punch looks strong and another weak
-- [[hit-feedback]]: freeze, shake, flash
+- [[walk-cycle]]: a loop that bounces and does not jump
+- [[hit-feedback]]: freeze, shake, flash, and the rhythm of a fight
 - [[parry-combat]]: one color, one meaning
 - [[wall-running]]: settings for a movement ability
 - [[stylized-props-and-trees]]: blades, leaves, rocks
@@ -52,6 +53,7 @@ As a table: [[notes.base]]. As a map: [[making-an-attack.canvas]]. Words: [[GLOS
 
 - [[studio-connection]]: working through Studio's MCP connection
 - [[blender-to-roblox]]: checking an exported model
+- [[image-to-3d]]: from a picture to a model, and what each way costs
 
 ## Decisions
 

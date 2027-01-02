@@ -101,6 +101,7 @@ test("a folder with code gets only rostack's own files", (t) => {
     "vault/GLOSSARY.md",
     "vault/index.md",
     "vault/lessons.md",
+    "vault/taste.md",
   ]);
   assert.match(output, /Not added[^]*rokit\.toml/);
 });

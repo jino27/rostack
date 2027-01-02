@@ -39,3 +39,17 @@ Links such as `[[impact-effects]]` are notes in `vault/`.
 - **New checks** for animation and VFX that the critic agent can fail an effect on: the torso turns, there is a gap before the burst, each stage has its own shapes.
 
 `slam-pilot`'s slam was not changed. By these checks its next version should get a gathering cue and a gap. That also answers the user's last note: "it has no wind up, build anticipation".
+
+## Seven more videos, 2027-01-02
+
+Sent by the user. Same method. Videos 22 and 23 are mostly talk, so only their captions were read. In video 18 some captions were missed. The eighth link was video 8 again.
+
+| # | Observation | Interpretation | Proposal |
+|---|---|---|---|
+| 17. Adapt or die | The same shark scene twice. The rich one adds a surface pattern, a breaking ground, a sky that changes three times, and light behind the creature | The world around the creature does most of the work | A table in [[impact-effects]] |
+| 18. Blender Effects | Noise cut at a hard limit, moved over time, swirled; simple color; layers | The hard edge is what makes it look drawn | One line in [[effect-layers-and-color]]. Must be baked for Roblox |
+| 19. Fight animation | White spark on a block, red on a body hit. Fast blows, then over 2 s apart, then a close-up that ends in white | Contrast in rhythm, and a spark that means something | A part in [[hit-feedback]] |
+| 20. Walk animation | Half a cycle, mirrored; body low at 10, high at 15 to 20; cyclic curves | A small, repeatable recipe | [[walk-cycle]] |
+| 21. Stylized Terrain | Paints light, then planes, then color patches, then some edges, then grass | The picture carries the style, the shape stays simple | Steps in [[stylized-props-and-trees]] |
+| 22. First Game With AI | Build the riskiest mechanic first, without art. Level as a flat plan, then gray boxes, then art. Review each stage. Clear notes: with two options written down, the AI picks one at random | Agrees with our design, map and prototype workflows | Nothing new to add; the claims about income and tools are the speaker's |
+| 23. Claude + Obsidian | Save examples and what worked in linked notes, and have them read before the next try | The same loop as `/forge-learn` | New: keep the example picture itself beside the note |

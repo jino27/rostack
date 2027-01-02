@@ -8,13 +8,13 @@ aliases: ["Stylized props and trees"]
 created: 2027-01-02
 updated: 2027-01-02
 verified_on: 2027-01-02
-sources: ["video 6", "video 8"]
-related: ["[[blender-to-roblox]]", "[[building-in-studio]]"]
+sources: ["video 6", "video 8", "video 21"]
+related: ["[[blender-to-roblox]]", "[[building-in-studio]]", "[[image-to-3d]]"]
 ---
 
 # Stylized props and trees
 
-From two full tutorials (videos 6 and 8 in [[source-registry]]), captions read in full and frames seen. Everything here is the authors' method, `[reported]`, unless marked.
+From three full tutorials (videos 6, 8 and 21 in [[source-registry]]), captions read in full and frames seen. Everything here is the authors' method, `[reported]`, unless marked.
 
 **Blade or other symmetric prop**
 
@@ -44,6 +44,17 @@ From two full tutorials (videos 6 and 8 in [[source-registry]]), captions read i
 2. Flatten each plane by merging the points in its middle.
 3. A base picture of soft patches in nearly the same color.
 4. **Paint a lighter line on some of the edges, not all.** That line is what reads as "stylized". Moss or grass color on top.
+
+**Painting a rock or cliff by hand** (video 21)
+
+1. Keep some edges hard and some soft: smooth shading, then mark only the wanted edges as sharp.
+2. Paint in flat light, so that the viewport's shadows do not mislead you.
+3. Top brightest, sides darker. The flat shape now looks solid.
+4. Give each plane its own slightly different tone. Then break the gray with faint green and red patches.
+5. Thin light line on some edges, best where a dark plane meets a bright one. Paint it wide, then cut it back with the colors beside it.
+6. Grass on top in two greens: the dull one first, the bright one over it.
+7. In Studio, use `SurfaceAppearance` with a white roughness picture against shine.
+8. **Paint from every side.** The author painted from one angle only, and the other sides look unfinished. [watched]
 
 **Anything else, such as fences and crates:** simple model, base picture, light edges by hand, two or three variants, then build with them.
 

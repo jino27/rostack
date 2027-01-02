@@ -70,7 +70,7 @@ Decision 4 changes `docs/specs/commands.md`, which says only the user starts it.
 | Script `check.mjs` | Runs every static check with the pinned tools | Run by `forge-mode`; not loaded as text |
 | Folder `templates/game/` | The files each game needs | Copied by hand for the pilot; by `arise.mjs` since Milestone 2 |
 
-Studio's MCP server is connected through Studio's own Quick connect. rostack ships no MCP connection.
+Studio's MCP server is connected through Studio's own Quick connect. rostack ships no MCP connection. `forge-mode` may use any MCP the user has connected, and uses the one the user names (user, 2027-01-02). Approval and permission rules still apply.
 
 ### Principles
 
@@ -110,6 +110,8 @@ The VFX craft rules go in `roblox-abilities/references/vfx.md`.
 - **Milestone 2 (built 2027-01-01, not tested with a real model):** `/forge-grill`, `/forge-handoff`, `/forge-mode-arise`. `scripts/arise.mjs` does the setup, because a script can guarantee that no file is overwritten. `/forge-grill` keeps its draft in the game's `docs/specs/`.
 - **Added 2027-01-02:** the core of `intent-to-implementation`, as a step in `forge-grill` instead of a skill of its own. Both ask the same kind of questions and write the same spec.
 - **Added 2027-01-02, at the user's request:** 15 more workflows in `forge-mode` and the `game-craft` skill. Until then, both were to wait for a real need. The user wants rostack to cover every kind of game work, as pstack covers every kind of software work. See `docs/research/04-game-craft.md`.
+- **Added 2027-01-02, at the user's request:** `/forge-learn`. It collects opinions, mistakes and good examples in the game's vault: `taste.md` (rules with their evidence and a check), `results/` (each try and how it was received) and `lessons.md`. `forge-mode` reads them before making anything judged by eye, ear or feel. People judge beauty; agents report only faults that can be seen or measured. Built from pstack's `correct` and `reflect`, vfxmith's feedback loop, and two ideas from others: look at past winners before the first draft (v2-vault), and do not turn a guess into a rule (roblox-dev-skills).
+- **Added 2027-01-02, at the user's request:** the `image-to-3d` skill. It chooses between a Blender script, Roblox's own generation and outside generators, and compares the result with the picture using `match.py`, which needs only Blender.
 - **Not planned:** a worker agent, automatic formatting hooks, knowledge-sync hooks.
 
 `forge-mode` leaves open questions to `forge-grill` and the handoff to `forge-handoff`.

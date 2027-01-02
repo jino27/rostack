@@ -18,5 +18,6 @@ A Claude Code plugin for building Roblox games. This file is for working on rost
 | `templates/game/` or `arise.mjs` | `node --test scripts/arise.test.mjs` |
 | Anything in `skills/` | `node --test scripts/links.test.mjs` |
 | Anything in `vault/`, `templates/game/vault/` or `vault.mjs` | `node --test scripts/vault.test.mjs` |
+| `skills/image-to-3d/scripts/` | `node --test scripts/match.test.mjs` (needs Blender) |
 | Any plugin file | `claude plugin validate .` |
 | `templates/game/` or `check.mjs` | `node scripts/check.mjs ../slam-pilot` |
