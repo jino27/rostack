@@ -15,7 +15,7 @@
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, watch, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -613,14 +613,21 @@ function main(args) {
   if (command === "tested") return done(game, rest[0]);
   if (command === "update") return write(game) ?? 0;
   if (command === "watch") {
+    // Compares file times once a second. On Linux, fs.watch misses changes made right after it starts.
+    const state = () => walk(found).map((path) => `${path} ${statSync(path, { throwIfNoEntry: false })?.mtimeMs}`).join("\n");
+    let before = state();
     write(game);
     console.log("Watching the code. Stop with Ctrl+C.");
-    let waiting;
-    watch(found, { recursive: true }, (_, file) => {
-      if (!file || !/\.luau?$|\.model\.json$/.test(file) || file.split(/[\\/]/).some((part) => SKIP.has(part))) return;
-      clearTimeout(waiting);
-      waiting = setTimeout(() => write(readGame(found)), 500);
-    });
+    setInterval(() => {
+      try {
+        const now = state();
+        if (now === before) return;
+        write(readGame(found));
+        before = now;
+      } catch (error) {
+        console.error(`Not updated, trying again: ${error.message}`); // For example, a file was deleted while it was read.
+      }
+    }, 1000);
     return 0;
   }
   printOverview(game);
